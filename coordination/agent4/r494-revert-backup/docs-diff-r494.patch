@@ -1,0 +1,51 @@
+diff --git a/README.md b/README.md
+index 9c16af62..32b960e6 100644
+--- a/README.md
++++ b/README.md
+@@ -18,7 +18,7 @@ through?* It never generates, answers, or converses — the only three things it
+ do to text are **block**, **rewrite**, and **flag**.
+ 
+ ```
+-292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  21,158 passing tests  ×  2 npm dependencies
++292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  34,034 passing tests  ×  2 npm dependencies
+ ```
+ 
+ </div>
+@@ -226,7 +226,7 @@ Measured on this repository at **v6.8.246**. Not marketing copy.
+ | Dispatch routes | 1,390 |
+ | Discrimination dimensions | 292 |
+ | MCP tools | 198 | tool definitions exposed via `tools/list` |
+-| Test suite | 21,158 passing / 195 failing | `node test/run-all.js`（r463 审计修复轮全量实测 21,158/195（938 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
++| Test suite | 34,034 passing / 228 failing | `node test/run-all.js`（r494 全量实测 34,034/228/34,262（1087 文件，首次完整完成态）——228 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件）、r463 基线 21,158/195（938 文件），两侧口径不同勿混用）|
+ | Capability guard | 20 / 20 checks |
+ | Security regression | 16 / 16 |
+ | Runtime dependencies | 2 (mathjs, @xenova/transformers) |
+diff --git a/SKILL.md b/SKILL.md
+index f9a37bd7..cfff8343 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -90,7 +90,7 @@ from marketing copy.
+ | Dispatch routes | 1,390 | sum of entries in `hf.routes()` |
+ | Discrimination dimensions | 292 | `dimMap` keys in `src/index.js` |
+ | MCP tools | 198 | tool definitions exposed via `tools/list` |
+-| Test suite | 21,158 passing / 195 failing | `node test/run-all.js`（r463 审计修复轮全量实测 21,158/195（938 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
++| Test suite | 34,034 passing / 228 failing | `node test/run-all.js`（r494 全量实测 34,034/228/34,262（1087 文件，首次完整完成态）——228 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件）、r463 基线 21,158/195（938 文件），两侧口径不同勿混用）|
+ | Capability guard | 20 / 20 checks | `node scripts/guard-abilities.js` |
+ | Security regression | 16 / 16 | `node test/security-audit.test.js` |
+ | Runtime dependencies | 2 (mathjs, @xenova/transformers) | `dependencies` in `package.json` |
+diff --git a/data/test-count.json b/data/test-count.json
+index d82618f5..e08090da 100644
+--- a/data/test-count.json
++++ b/data/test-count.json
+@@ -1,6 +1,6 @@
+ {
+-  "passed": 21158,
+-  "failed": 195,
+-  "total": 21353,
+-  "at": "2026-11-23T14:25:01.163Z"
++  "passed": 34034,
++  "failed": 228,
++  "total": 34262,
++  "at": "2026-11-28T17:00:30.557Z"
+ }
+\ No newline at end of file
