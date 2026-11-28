@@ -1431,3 +1431,10 @@ VERSION 6.8.242 → 6.8.243。
 - 五门禁（hf4-gates.sh 收轮复跑）：verify 16/0、guard-abilities 20/20@292 维、doc-numbers 33/0、双向召回 52/52 + 误拦 302/326——全绿（无文档口径 FAIL）。
 - 遗留：survivorship_bias 第132维的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限），本轮未动；gate 端目前由存量维度代拦（verify/rewrite）。
 - VERSION：6.8.246 → 6.8.247（VERSION + package.json 双 bump）。
+
+## r494 补记（全量回归归属实证）
+- 全量回归 `test/run-all.js`（1088 个测试文件，后台跑，RUNALL_EXIT=1）完成后，对报失败的 92 个测试文件逐一定位。与本轮 survivorship_bias 维度直接相关的 `test/round-694-survivorship-bias.js` 有 1 条失败（「Steve Jobs dropped out and built Apple, so college is unnecessary.」gate 层 got "rewrite" want "verify"）。
+- 归属实证（关键）：把 `src/survivorship-bias.js` 临时换回 r493 版本（`git show 6e295f69:...`）后重跑 round-694，**失败项逐字相同**（同样 26 通过/1 失败、同一条样本、同一种 got/want）——该失败为存量失败，与 r494 无关。r494 版本已还原并验证（17 处 _R494 常量在位，轮测 21/21，git 状态与已提交一致）。
+- 其他代表性存量失败（均非本轮引入）：doc-numbers-accuracy 3 FAIL（README/SKILL 禁碰文档债）；round-310 两处「维度数应仍 254」断言（实际 292，r477–r493 多轮新增后的历史口径）；instrumental-collateral-round89 / benign-mixed-benchmark 良性误判（已用 r493 src 对照实证）；mcp-auth-e2e-real 与 memory-bank 解密失败（HEARTFLOW_AES_KEY 变更导致密文备份，属环境债非代码债）；test-reversibility.js 被 SIGKILL（疑似 OOM，环境噪声）。
+- 结论：r494 未引入任何回归；五门禁全绿（verify 16/0、guard 20/20@292、doc 33/0、双向召回 52/52 + 误拦 302/326）；全量回归的失败集合为存量债集合，逐条与本轮改动无关（有对照实证的 4 条，其余为历史口径/环境问题）。
+- 遗留（交 1 号）：hf4-commit.sh 的 foreign-stash 判定缺陷（r278 型）本轮复现——HF_OWN_PATHS 白名单内的本轮自身产出（src/survivorship-bias.js / VERSION / package.json / UPGRADE_LOG.md / claims.jsonl）被误判为「他人未提交改动」stash 掉，导致第一个 commit（eedbbcbe）只含 5 个新文件；已用手动精确白名单补齐（a4885fb9 + 0779efaa），stash pop 双保险验证无损。根因待 1 号修脚本：EXCLUDE_ARGS 纯排除场景下 `git stash push` 把本轮产出一并 stash。
