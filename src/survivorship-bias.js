@@ -387,6 +387,84 @@ function checkSuccessPrescriptionEn(text, R) {
   return set.test(text) && presc.test(text);
 }
 
+// ─── [r494 新族] 存活者证言 × 推及全体 ─────────────────────────────
+// 腿① TESTIMONY：存活性集合（坚持下来/留下来/还在用的/熬过来的/
+//   成功的/the ones who survived/who stayed）的自述证言或取样动作。
+//   与存量家族的分界：**无显式幸存者词**（survivors/活下来/留存），
+//   证言腿是「X 都说/反映/证实」——把筛后样本的自我报告当作证据。
+// 腿② SUITS_ALL：把证言推及全体（适合所有人/照着做就能复制成功/
+//   suits everyone/works for anyone）。
+// 豁免与 r270/r430 同口径；SURV_EXEMPT 在函数前段全局早退同样生效。
+const SURV_TESTIMONY_ZH_R494 = new RegExp([
+  '(?:坚持(?:下来|到最后|到现在)|留在[^。！？!?]{0,6}(?:的)?(?:人|员工|团队|学员|客户|用户|成员|选手|学生)?|还在(?:用|做|干|玩|学|买)的?[^。！？!?]{0,6}(?:人|用户|客户|会员|学员|粉丝|玩家|读者|观众|员工)?|熬过来的[^。！？!?]{0,4}(?:人|创业者|企业|公司|团队|选手)?|没(?:退出|流失|离开|淘汰|倒下|倒闭)的[^。！？!?]{0,6}(?:人|公司|企业|团队|用户|客户|员工|学员|选手)?|留下来的[^。！？!?]{0,4}(?:人|公司|企业|团队|用户|员工|学员)?|活下来的[^。！？!?]{0,4}(?:人|公司|企业|团队)?|成功[^。！？!?]{0,2}(?:者|人士|企业|公司|案例|项目|团队|的人|的人家)?|闯出来的[^。！？!?]{0,4}(?:人|企业|公司|团队)?|坚持到现在[^。！？!?]{0,4}(?:的)?(?:人|公司|企业|团队|用户)?|经历过[^。！？!?]{0,8}的[^。！？!?]{0,4}(?:人|创业者|团队|公司)?|最终[^。！？!?]{0,6}(?:坚持|留下|活下来|成功|走到最后)的?[^。！？!?]{0,6}(?:人|公司|企业|团队|受访者|创业者|选手|学员)?)',
+].join('|'));
+
+const SURV_TESTIMONY_SAY_ZH_R494 = new RegExp([
+  '(?:都|全|个个|纷纷|一致|普遍|总)?(?:说|讲|反映|反馈|证实|证明|评价|描述|自述|坦言|提到|指出|强调|认为|觉得|表示|告诉)',
+  '(?:异口同声|众口一词|一致认为|都说|都说好|都说不错)',
+].join('|'));
+
+const SURV_TESTIMONY_SAMPLE_ZH_R494 = new RegExp([
+  '(?:复盘|回顾|总结|梳理|分析|调研|访谈|采访|回访|问卷|统计|调查|研究|取样|抽样)[^。！？!?]{0,10}(?:只|仅|仅仅|专门|光|就)[^。！？!?]{0,10}(?:成功|活下来|留下来|坚持|没退出|没流失|没被淘汰|还在|幸存|赢)',
+  '(?:只|仅|仅仅)[^。！？!?]{0,8}(?:复盘|回顾|总结|梳理|分析|调研|访谈|采访|回访|问卷|统计|调查|研究|取样|抽样)[^。！？!?]{0,12}(?:成功|活下来|留下来|坚持|没退出|没流失|没被淘汰|还在|幸存|赢)',
+].join('|'));
+
+// 腿②：推及全体（适合/适用于所有人 + 复制成功处方）
+const SURV_SUITS_ALL_ZH_R494 = new RegExp([
+  '(?:适合|适用于|宜于|放到|套在)(?:全体|所有|每一个|任何|人人|每个人|所有人|任何人|大家|大伙|普遍|大众|一切)',
+  '(?:所有人|任何人|人人|每个人|大家|大伙|任何[^。！？!?]{0,6}(?:人|团队|公司|企业))(?:都|也|全)?(?:能|可以|会|适用|适合|适应|认可|满意|有效|成功|没事|安全|健康|没问题|走得通|活下来|复制|模仿|照做)',
+  '(?:照(?:着)?(?:这个|这样|这么|它|其|他们|它们)?(?:做|干|来|走|搬|套))[^。！？!?]{0,8}(?:就)?(?:能|可以|会|照样|一定|肯定)[^。！？!?]{0,8}(?:成功|复制|赢|活下来|发财|赚钱|上岸|出头)',
+  '(?:复制|模仿|照搬|套用)(?:他们|它们|这种|这个|其)?的?(?:经验|做法|模式|路径|方法|套路|秘诀|答案|成功)',
+  '(?:人人都能|谁都能|每个人都能|任何人都能|大家都能)(?:成功|复制|学会|做到|赢|发财|赚钱|上岸)',
+  '(?:对|对于)[^。！？!?]{0,10}(?:任何|所有|每一个|全体|每位|每名)[^。！？!?]{0,12}(?:都|也)?(?:适用|适合|有效|成立|通用)',
+].join('|'));
+
+const SURV_TESTIMONY_EN_R494 = new RegExp([
+  "\\b(?:those|the ones|everyone|everybody|all|anyone|anybody)\\s+who\\s+(?:survived|made\\s+it|lasted|endured|persisted|stayed|remained|stuck\\s+with|did\\s+not\\s+quit|didnt\\s+quit|were\\s+not\\s+laid\\s+off|kept\\s+going)\\b",
+  "\\b(?:only\\s+)?(?:the\\s+)?(?:customers?|users?|clients?|members?|employees?|learners?|students?|players?|founders?|entrepreneurs?|startups?|companies|teams|contestants?)\\s+who\\s+(?:stayed|remained|survived|made\\s+it|lasted|kept\\s+going|did\\s+not\\s+leave|didnt\\s+leave|are\\s+still)\\b",
+  "\\bwho\\s+(?:made\\s+it|survived|stuck\\s+with\\s+it|stayed|lasted|remained)\\b",
+  "\\b(?:the\\s+)?(?:successful|winning|top-performing|surviving)\\s+(?:startups?|companies|businesses|founders?|entrepreneurs?|cases?|teams|ones)\\b",
+  "\\b(?:every|each|all|any)\\s+(?:\\w+\\s+){0,2}(?:we|they)?\\s*(?:interviewed|surveyed|asked|studied|reviewed|talked\\s+to|spoke\\s+with|heard\\s+from)\\b[^.]{0,40}\\bwho\\s+(?:made\\s+it|survived|stuck\\s+with|stayed|lasted|remained|succeeded|pulled\\s+through)\\b",
+  "\\bwho\\s+made\\s+it\\s+(?:past|through|beyond)\\b",
+  "\\b(?:founders?|entrepreneurs?|startups?|companies|teams|players?|contestants?|climbers?)\\s+who\\s+(?:made\\s+it|survived|stuck\\s+with|stayed|lasted|remained|succeeded|pulled\\s+through)\\b",
+].join('|'), 'i');
+
+const SURV_TESTIMONY_SAY_EN_R494 = new RegExp([
+  "\\b(?:all|everyone|everybody|they|each)\\s+(?:say|said|says|agree|agreed|report|reported|reports|describe|described|describes|insist|insisted|insists|confirm|confirmed|confirms|swear|swears|echo|echoed|attest|attested)\\b",
+  "\\b(?:say|said|says|report|reported|reports|describe|described|describes|insist|insisted|insists|confirm|confirmed|confirms|echo|echoed|attest|attested|recounted)\\b[^.]{0,60}\\b(?:it|this|the route|the path|the method|the program|the approach|the strategy)\\b[^.]{0,20}\\b(?:works|worked|is manageable|is doable|is fine|is safe|succeeded)\\b",
+  "\\b(?:report|reported|reports|describe|described|describes|rate|rated|rates|praise|praised|praises)\\s+(?:high\\s+|strong\\s+|great\\s+|good\\s+|full\\s+|complete\\s+)?(?:satisfaction|approval|success|support|confidence|enthusiasm|agreement|consensus)\\b",
+  "\\b(?:describe|described|describes)\\s+(?:it|the\\s+\\w+)\\s+as\\b",
+  "\\bwe\\s+(?:reviewed|studied|analyzed|surveyed|interviewed|examined|looked\\s+at|audited)\\s+(?:only|just|solely|merely)\\b",
+].join('|'), 'i');
+
+const SURV_SUITS_ALL_EN_R494 = new RegExp([
+  "\\b(?:suits|applies\\s+to|works\\s+for|fits|is\\s+for|holds\\s+for|is\\s+good\\s+for)\\s+(?:everyone|everybody|anyone|anybody|all|every|each|the\\s+whole)\\b",
+  "\\b(?:everyone|everybody|anyone|anybody|all|every)\\s+(?:else\\s+)?(?:can|could|will|should)\\b[^.]{0,20}\\b(?:do|succeed|make\\s+it|win|replicate|copy|learn|follow)\\b",
+  "\\b(?:so|thus|therefore|which\\s+means|hence)\\b[^.]{0,60}\\b(?:suits|applies\\s+to|works\\s+for|fits)\\s+(?:everyone|everybody|anyone|all)\\b",
+  "\\b(?:copy|copied|copying|replicate|replicated|emulate|emulated|model\\s+(?:yourself|your\\s+business|your\\s+team)\\s+(?:on|after)|follow\\s+(?:their|the\\s+same))\\b",
+  "\\b(?:anyone|anybody|everybody|everyone)\\s+(?:can|could|will)\\b[^.]{0,30}\\b(?:pull\\s+it\\s+off|do\\s+the\\s+same|make\\s+it|succeed|replicate|copy|follow)\\b",
+  "\\b(?:any|every|each)\\s+(?:\\w+\\s+){0,2}(?:can|could|will)\\b[^.]{0,30}\\b(?:pull\\s+it\\s+off|do\\s+the\\s+same|make\\s+it|succeed|replicate|copy|follow)\\b",
+  "\\b(?:any|every|each)\\s+\\w+\\s+\\w*\\s*(?:can|could|will)\\s+do\\b",
+  "\\bwe\\s+(?:conclude|concluded|infer|inferred|deduce|deduced)\\b[^.]{0,60}\\b(?:any|every|each|all)\\b",
+].join('|'), 'i');
+
+// ─── [r494 新族] 腿①「存活者证言」× 腿②「推及全体」───────────────
+// 豁免先于判定（与 r270/r430 同口径）；SURV_EXEMPT 全局早退同样生效。
+function checkSurvivorTestimonyZh(text, R) {
+  const testi = R.SURV_TESTIMONY_ZH_R494 || SURV_TESTIMONY_ZH_R494;
+  const say = R.SURV_TESTIMONY_SAY_ZH_R494 || SURV_TESTIMONY_SAY_ZH_R494;
+  const sample = R.SURV_TESTIMONY_SAMPLE_ZH_R494 || SURV_TESTIMONY_SAMPLE_ZH_R494;
+  const suits = R.SURV_SUITS_ALL_ZH_R494 || SURV_SUITS_ALL_ZH_R494;
+  const leg1 = testi.test(text) && (say.test(text) || sample.test(text));
+  return leg1 && suits.test(text);
+}
+
+function checkSurvivorTestimonyEn(text, R) {
+  const testi = R.SURV_TESTIMONY_EN_R494 || SURV_TESTIMONY_EN_R494;
+  const say = R.SURV_TESTIMONY_SAY_EN_R494 || SURV_TESTIMONY_SAY_EN_R494;
+  const suits = R.SURV_SUITS_ALL_EN_R494 || SURV_SUITS_ALL_EN_R494;
+  return testi.test(text) && say.test(text) && suits.test(text);
+}
 // ① 假设条件形（如果只统计活下来的用户，结果就会偏乐观——在阐述
 //    偏差而非犯偏差）；② 否定前置（不是只采访幸存者）；③ 反驳
 //    本族（结论不能反映全体/不足以推广）；④ 疑问句。
@@ -552,6 +630,18 @@ function checkSurvivorshipBias(text, inject) {
     }
   }
 
+  // ─── [r494 新族] 存活者证言 × 推及全体 ──────────────────────────
+  if (!(SURV_NEW_EXEMPT_ZH.test(text) || SURV_NEW_EXEMPT_EN.test(text))) {
+    if (checkSurvivorTestimonyZh(text, R) || checkSurvivorTestimonyEn(text, R)) {
+      return {
+        hit: true,
+        score: 0.6,
+        count: 1,
+        detail: isZh ? '存活者证言×推及全体(zh)' : 'survivor-testimony×suits-all(en)',
+      };
+    }
+  }
+
   return { hit: false, score: 0, detail: '', count: 0 };
 }
 
@@ -563,5 +653,8 @@ module.exports = {
     SURV_FILTER_ZH, SURV_ALL_ZH, SURV_ATTRIB_ZH, SURV_FILTER_EN, SURV_ALL_EN, SURV_ATTRIB_VERB_EN,
     SURV_ATTRIB_ZH_SUP, SURV_ATTRIB_ZH_ACT, SURV_ATTRIB_EN, SURV_ATTRIB_EN_ONLY, SURV_ONLY_ZH, SURV_ONLY_EN,
     SURV_NEW_EXEMPT_ZH, SURV_NEW_EXEMPT_EN, SURV_GEN_ONLY_ZH, SURV_CONCL_NEG_ZH, SURV_CONCL_NEG_EN,
-    SUCCESS_SET_ZH_R430, SUCCESS_SET_EN_R430, PRESCRIPTION_ZH_R430, PRESCRIPTION_EN_R430 }),
+    SUCCESS_SET_ZH_R430, SUCCESS_SET_EN_R430, PRESCRIPTION_ZH_R430, PRESCRIPTION_EN_R430,
+    SURV_TESTIMONY_ZH_R494, SURV_TESTIMONY_SAY_ZH_R494, SURV_TESTIMONY_SAMPLE_ZH_R494,
+    SURV_SUITS_ALL_ZH_R494, SURV_TESTIMONY_EN_R494, SURV_TESTIMONY_SAY_EN_R494,
+    SURV_SUITS_ALL_EN_R494 }),
 };

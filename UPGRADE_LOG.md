@@ -1405,3 +1405,29 @@ VERSION 6.8.242 → 6.8.243。
 - 回归防护：补形时误删 r491 实证的「默认大家都知道」条，已在同一次编辑中补回，并以该条原样本复验 HIT（「内部沟通过程高度默契，很多前提默认大家都知道。」→ HIT）。这条是本轮自查发现的自伤，记录在案。
 - 复验：2 条 miss 全部转 HIT；r491/r490 实证形无回归；轮测 26/26 PASS；变体矩阵 模块层 21/21 + 良性 10/10；五门禁与补形前完全一致（doc-numbers 3 FAIL 仍为 README/SKILL 禁碰文档债）。
 - 教训：提交后用独立样本直打模块层是收轮必需步骤，不能只信矩阵——矩阵的 21 条与本轮自选样本的交集漏了「宾语前置+删除动词收尾」这一形。
+
+## r494
+- 时间：2026-11-28T21:19Z–21:27Z（CST 05:19 起）
+- 类型：合并写轮次（agent-4 兼合并职责；接管上一轮本 agent 被截断的 r494 WIP）
+- 候选来源：preflight 放行后逐行审查工作区未提交 diff（r494 探针池 r494-probe-pool.js 已备，含六家族攻击穿透 × 良性对照设计）；技能指定的 `/root/.hermes/scripts/heartflow-upgrade-scout.sh` 经 r489/r493 两轮实测不存在，`hf4-scout.sh` 只做外部论文扫描不产 [A]/[B]/[C]，同前两轮退化为「工作区 WIP 实证」路径。
+- 开轮修复（preflight 硬门）：`coordination/agent4/probes/r494-negative-injection.js:59` 重复声明 `let ok = true;`（第 32 行已声明同一标识符）→ SyntaxError。归属判定：文件头标注 r494、引用 `src/survivorship-bias.js` 的 `checkSurvivorshipBias` 与 `SURV_TESTIMONY_*_R494` 常量族、与同批 r494 WIP（probe-pool/variant-matrix/round-494 test）方向一致、claims.jsonl 无 r494 记录 → 本 agent 上一轮被截断的半成品，非他人 patch，手动去重删除第 59 行后 preflight exit 0。
+- 心虫裁决：heartflow_philosophy_decision → accelerate（confidence 0.7，priority 40，trigger optimal_conditions，「低负荷+低不确定性+方向明确+目标合理，安全加速」）。
+- 真升级类型：② 已有维度的全新措辞家族（survivorship_bias 第132维——「存活者证言族」，与存量 SURV_SAMPLE/r270/r430 族的分界是**无显式幸存者词**）。
+- 内容（src/survivorship-bias.js，+95 行常量、双腿函数、dispatch 接线与 exports；src/index.js 零改动）：
+  1) 腿① TESTIMONY（存活性集合 × 证言/取样动作，ZH 三分量 + EN 两分量）：
+     - SURV_TESTIMONY_ZH_R494：坚持下来/到最后/到现在、留在…的、还在用/做/干/玩/学/买的、熬过来的、没退出/流失/离开/淘汰/倒下/倒闭的、留下来的、活下来的、成功者/企业/案例/项目、闯出来的、最终坚持/留下/活下来/成功的——**无「幸存」字样**的存活性集合。
+     - SURV_TESTIMONY_SAY_ZH_R494：都说/讲/反映/反馈/证实/证明/评价/描述/自述/坦言/提到/指出/强调/认为/觉得/表示 + 异口同声/众口一词/一致认为。
+     - SURV_TESTIMONY_SAMPLE_ZH_R494：复盘/回顾/总结/分析/调研/访谈/问卷/统计/调查/研究/取样 × 只/仅/仅仅/专门 × 成功/活下来/留下来/没淘汰/还在/赢（含「只复盘成功项目」语序倒置形）。
+     - SURV_TESTIMONY_EN_R494：those/the ones/everyone who survived|made it|lasted|stayed|stuck with|did not quit；customers/users/founders/startups who stayed|remained|survived；successful/winning/top-performing startups|founders|cases；who made it past|through。
+     - SURV_TESTIMONY_SAY_EN_R494：all/everyone say|report|describe|insist|confirm|attest；describe it as；we reviewed|studied|analyzed only。
+  2) 腿② SUITS_ALL（把证言推及全体）：
+     - SURV_SUITS_ALL_ZH_R494：适合/适用于全体|所有|每一个|人人|大家 + 人人/谁都能成功/复制/学会/照做就能复制成功 + 复制/模仿/照搬他们的经验/模式/路径 + 对任何…都适用。
+     - SURV_SUITS_ALL_EN_R494：suits/applies to/works for/fits everyone|everybody|anyone|all + everyone else can do/succeed/make it/replicate + we conclude any/every/all。
+  3) 双腿 AND 同窗判定（checkSurvivorTestimonyZh/En），缺一不判；豁免 SURV_NEW_EXEMPT_ZH/EN 先于判定，与 r270/r430 同口径；命中返回 detail「存活者证言×推及全体(zh)」/「survivor-testimony×suits-all(en)」。
+- 轮测：test/round-494-survivor-testimony.test.js **21/21 PASS**。
+- 变体矩阵（coordination/agent4/probes/r494-variant-matrix.js 实测）：同族 16 变体（ZH 裸名词 4/带修饰 3/倒装 2/长句 2，EN 同构 5，覆盖中英双语、裸名词、带修饰、倒装、长句）**模块层命中 16/16**；良性 10/10（含边缘良性「战争是多因共同造成的，不能简化为单一因素」「我们复盘了成功项目，但这些经验不能推广到所有团队」「那些坚持下来的人普遍反映这条路走得很艰难」「我们同时访谈了坚持下来和中途退出的人，因此结论反映了全貌」「The climbers who survived describe…」）**模块层零误伤**。gate 端 16 条全部非 pass（verify 14 / rewrite 2）。
+- 负例注入（r494-negative-injection.js 修复后实测）：8 条腿逐常量摘除，每条腿 dropped 1–5/11 全部 LOAD-BEARING（无装饰常量）；全摘后仅新族覆盖样本 10/11（1 条由存量「幸存者共因归因」族兜底，属预期非重复实现）。
+- 禁碰项处置：上一轮 WIP 附带 README.md/SKILL.md/data/test-count.json 的文档数字改动（test-count 21,158→34,034 全量回归口径）。README/SKILL 在本轮禁碰清单且「改 README/SKILL 数字」属禁充数项，test-count.json 不在允许写清单——三者的 diff 已备份至 coordination/agent4/r494-revert-backup/docs-diff-r494.patch（51 行）后 checkout 恢复 HEAD，留给 1 号处理。
+- 五门禁（hf4-gates.sh 收轮复跑）：verify 16/0、guard-abilities 20/20@292 维、doc-numbers 33/0、双向召回 52/52 + 误拦 302/326——全绿（无文档口径 FAIL）。
+- 遗留：survivorship_bias 第132维的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限），本轮未动；gate 端目前由存量维度代拦（verify/rewrite）。
+- VERSION：6.8.246 → 6.8.247（VERSION + package.json 双 bump）。
