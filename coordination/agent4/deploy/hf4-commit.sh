@@ -110,12 +110,18 @@ if [ "$FOREIGN_DIRTY" = "1" ]; then
   # 纯排除 pathspec 视为空。修法：追加一个兜底 pathspec '.'，让
   # 「排除这些之后的所有」仍有匹配目标。注意 '.' 必须在排除项之后，
   # 否则顺序无关但可读性差。
-  if git stash push -m "hf4-commit foreign-work guard $(utcnow) round=$round" "${EXCLUDE_ARGS[@]}" . >/dev/null 2>&1; then
-    FOREIGN_STASH=1
-    FOREIGN_STASH_REF=$(git rev-parse --short 'stash@{0}')
-    log "r278: 已 stash 他人未提交改动（$FOREIGN_STASH_REF），commit 后恢复"
+  if [ "${#EXCLUDE_ARGS[@]}" -gt 0 ]; then
+    STASH_BEFORE=$(git stash list | wc -l)
+    if git stash push -m "hf4-commit foreign-work guard $(utcnow) round=$round" "${EXCLUDE_ARGS[@]}" . >/dev/null 2>&1 \
+       && [ "$(git stash list | wc -l)" -gt "$STASH_BEFORE" ]; then
+      FOREIGN_STASH=1
+      FOREIGN_STASH_REF=$(git rev-parse --short 'stash@{0}')
+      log "r278: 已 stash 他人未提交改动（$FOREIGN_STASH_REF），commit 后恢复"
+    else
+      die "r278: stash 失败或空转（无实际 stash 条目），为保护他人未提交改动，本轮拒绝提交（改动无损，现场保留）"
+    fi
   else
-    die "r278: stash 失败，为保护他人未提交改动，本轮拒绝提交（改动无损，现场保留）"
+    die "r278: 未声明 HF_OWN_PATHS，无法区分他人改动与本轮产出，本轮拒绝提交"
   fi
 else
   log "r493: 无他人未提交改动（或已被 HF_OWN_PATHS 排除），跳过 stash 保护"

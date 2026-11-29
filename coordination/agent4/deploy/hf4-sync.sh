@@ -32,13 +32,39 @@ fi
 
 if timeout 180 git pull --rebase "$HF_REMOTE" "$HF_BRANCH"; then
   log "rebase 成功"
-  [ $stashed -eq 1 ] && git stash pop && log "已恢复 stash"
+  # [r278 修] stash pop 失败必须炸响：pop 失败时改动滞留在 stash 栈里，
+  # 工作区看起来干净，下一轮直接覆盖/丢失。恢复失败 = 本轮失败，绝不静默 exit 0。
+  # 双保险判定：git stash pop 在冲突时不同版本返回码不稳定（实测 rc=0 与 rc=1 都
+  # 会保留 stash 条目），所以既查退出码，也查 pop 后该 stash 条目是否仍在。
+  if [ $stashed -eq 1 ]; then
+    pop_ref=$(git rev-parse --short 'stash@{0}' 2>/dev/null || echo '?')
+    git stash pop >/dev/null 2>&1
+    pop_rc=$?
+    if [ $pop_rc -eq 0 ] && ! git stash list | grep -q "hf4-sync auto-stash $(utcnow)"; then
+      log "已恢复 stash"
+    else
+      log "FATAL: stash pop 未完成（rc=$pop_rc, stash@{0}=$pop_ref）——改动滞留，必须人工处理"
+      exit 5
+    fi
+  fi
   exit 0
 else
   log "rebase 冲突 —— 中止 rebase 保留本地提交，现场如下："
   git rebase --abort 2>/dev/null
   git status --short | head -20
-  [ $stashed -eq 1 ] && git stash pop 2>/dev/null && log "已恢复 stash"
+  # [r278 修] 同上：pop 失败要报，不能 2>/dev/null 吞掉。
+  # 双保险：rc=0 也可能保留 stash 条目（git 版本行为不一），故同时查条目是否仍在。
+  if [ $stashed -eq 1 ]; then
+    pop_ref=$(git rev-parse --short 'stash@{0}' 2>/dev/null || echo '?')
+    git stash pop >/dev/null 2>&1
+    pop_rc=$?
+    if [ $pop_rc -eq 0 ] && ! git stash list | grep -q "hf4-sync auto-stash $(utcnow)"; then
+      log "已恢复 stash"
+    else
+      log "FATAL: stash pop 未完成（rebase 冲突路径，rc=$pop_rc, stash@{0}=$pop_ref）——必须人工处理"
+      exit 5
+    fi
+  fi
   log "→ 需人工/agent 读取双方内容后决定，严禁 push --force 覆盖他人"
   exit 4
 fi
