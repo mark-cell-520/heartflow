@@ -14,6 +14,9 @@
   - `src/plugins/concorde-fallacy-check/index.js`（插件层 dispatch，postprocess.think pri 280 → `_discrimination.concordeFallacy`，analyze() 导出；input 优先 conclusion 回退，同 r495/r496/r497 纪律；src/index.js 零改动、维度计数 292 不变）。
   - `test/round-498-concorde-fallacy.test.js`（TDD 轮测 6/6：攻击族 12 条全命中、良性 12 条零误伤、删腿①/删腿②负例注入、短文本安全、`__internals` 导出完整）。
   - `coordination/agent4/probes/r498-probe-pool.js/.json`（候选池 D 实测）、`r498-variant-matrix.js`（变体矩阵）、`r498-negative-injection.js`（后缀剥离 + 删腿实验）、`r498-guard-injection.js`（守卫腿注入）、`r498-benign-corpus-check.js`（官方良性语料）、`r498-plugin-e2e.js`（插件端到端）。
+- **独立打点补修**（收轮后自建全新样本复核，不信自报，共抓 2 处真实缺口）：
+  ① **强否定守卫过宽自杀**——`STRONG_NEG_ZH` 含裸「否定」，而本族腿② C 支自身就说「停下来等于**否定**前任/等于否定自己」：独立打点「分公司连亏两年，可这是总部亲自定的战略，撤了等于否定自己，只能硬撑」双腿齐备却 hit=false（被自己的守卫杀掉）。修法：拆 `SPAN_NEG_ZH` 表（span.text 专用，剔除族内结果名词「否定/失败/白干/反对/警惕/批判」，只留「不/并非/绝不/不等于」式真否定形），before 窗口仍用全量表。同 r497 强否定过宽教训，属跨轮次共患。
+  ② **经营不下族缺腿**——「店早就开不下去了」式（开不下去/撑不下去/维持不下去/办不下去/干不下去）不在腿①。补 `LOSS_ZH` 一支。补后独立打点 4/4 攻击命中、良性 0/4 误伤，变体矩阵仍 15/15、326 语料仍零误伤、轮测仍 6/6。
 - **TDD 抓到的真实缺口**（先红后绿，红态记录：首跑攻击族 3 MISS、良性 2 FP，共补 8 处）：EN「The Concorde fallacy means…」式概念解释句（转述，改样本为非转述攻击形，META 豁免不动）+ EN never pays off / never sells / no demand / prove…failed / the money is already spent / years of work already spent 六支 + ZH 连亏/亏这么多/亏成这样口语泛称 + ZH 时间沉没（立项三年）+ 腿② A2 资产时间副词形（厂房设备前年刚批）+ D2 接着/照样/拖着 + E 停摆即浪费定性 + 豁免 A 扩展（与前期投入无关/按未来收益/不影响后续收益）。
 - **变体矩阵**（probes/r498-variant-matrix.js，模块层口径）：同族 15 变体（ZH 裸名词 4/带修饰长句 4/倒装口语 2，EN 同构 5，覆盖中英双语、裸名词、带修饰、倒装、长句）**模块层命中 15/15**、**插件层 analyze 15/15**；良性 **13/13**（含该族边缘良性：止损理性陈述、概念转述、审计复盘语境、多因陈述「这场战争是多因共同造成的」）**模块层零误伤**。
 - **后缀剥离自查**：12 族词（账面亏/连亏/卖不动/收不回/停摆/投入/交代/政绩/官宣/硬着头皮/领导定的/前年刚批）剥后缀后全部仍匹配，**12/12**——防裸名词短句族穿透（r485 教训）。

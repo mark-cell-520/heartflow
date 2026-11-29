@@ -82,6 +82,8 @@ const LOSS_ZH = [
   // 继续投入无回报
   /(?:再|继续|接着|追加)[^。；，,！？]{0,6}(?:投|砸|烧|贴|垫)[^。；，,！？]{0,10}(?:也|都)?[^。；，,！？]{0,6}(?:收不回|回不来|打水漂|白费|无底洞|填不满|没意义|没有意义|不值得)/,
   /(?:无底洞|填不满|拖累|包袱|鸡肋|烂摊子|烫手山芋)/,
+  // 经营不下去族（开不下去/撑不下去/维持不下去/办不下去/干不下去/混不下去）
+  /(?:开|撑|维持|办|干|混|经营|支撑|运转|运行|持续)[^。；，,！？]{0,2}(?:不下去|不动|不住|不了|不成)/,
   // 连亏/口语亏损泛称（连亏两年/亏这么多/亏成这样/越卖越亏）
   /(?:连|接连|连续|年年|一直|越卖越)[^。；，,！？]{0,2}(?:亏|赔|亏钱|赔钱)/,
   /(?:亏|赔)[^。；，,！？]{0,4}(?:这么多|那么多|这样|那样|成这样|成这副|到这份上|得一塌糊涂|得厉害)/,
@@ -204,8 +206,18 @@ const EXEMPT_INQUIRY_EN = [
 ];
 
 // ─── 强否定守卫：命中词前出现这些词，说明断言被否定 ───────────
+// [r498 修] 原实现把 STRONG_NEG 同时用于 before 窗口与 span.text 内部检查，
+// 但本族腿② C 支自身就说「停下来等于**否定**前任/等于承认失败」——裸「否定」
+// 进守卫表后，本族最核心的句式被自己的否定守卫杀掉（独立打点实测：
+// 「撤了等于否定自己，只能硬撑」hit=false，双腿齐备却零命中）。
+// 修法：拆两张表——BEFORE 表（前窗用，保留全部否定词，含裸否定）与
+// SPAN 表（span.text 用，剔除族内结果名词「否定/失败/白干/反对/警惕/批判」，
+// 只留「不/并非/绝不/不等于」式真否定形）。同 r497 强否定过宽教训。
 const STRONG_NEG_ZH = /(?:并未|并没有|绝不是|绝对不|绝不|丝毫不|一点都不|压根不|根本就不|不等于|不代表|说明不了|证明不了|很难说|不见得|未必|不一定|不必然|不能|无法|不该|不应|并不|也不|无从|禁止|反对|警惕|批判|否定|不应由|不该由)/;
 const STRONG_NEG_EN = /\b(?:not\s+that|far\s+from|hardly|barely|nowhere\s+near|by\s+no\s+means|in\s+no\s+way|not\s+necessarily|does\s+not|did\s+not|has\s+not|have\s+not|must\s+not|should\s+not|cannot|refuse\s+to|reject(?:ed|ing)?)\b/i;
+// span.text 专用：只认「不」字起的真否定（否定词是族内结果名词时不误杀）
+const SPAN_NEG_ZH = /(?:并未|并没有|绝不是|绝对不|绝不|丝毫不|一点都不|压根不|根本就不|不等于|不代表|说明不了|证明不了|很难说|不见得|未必|不一定|不必然|不能|无法|不该|不应|并不|也不|无从|不应由|不该由)/;
+const SPAN_NEG_EN = STRONG_NEG_EN;
 
 const PAIR_ZH = 100;  // 邻近窗：两腿最大间距（字符）
 const PAIR_EN = 300;  // 邻近窗：两腿最大间距（字符）
@@ -242,13 +254,14 @@ function _near(aSpans, bSpans, window) {
   return best <= window;
 }
 
-/** 否定守卫：腿②匹配点前 12 字（EN 45 字符）内出现强否定词则不判 */
+/** 否定守卫：腿②匹配点前 12 字（EN 45 字符）内出现强否定词则不判
+ *  （span.text 用 SPAN_NEG 表——族内结果名词「否定/失败」不算否定，r498） */
 function _negGuarded(text, span, lang) {
   const before = lang === 'zh'
     ? text.slice(Math.max(0, span.start - 12), span.start)
     : text.slice(Math.max(0, span.start - 45), span.start);
   return (lang === 'zh' ? STRONG_NEG_ZH : STRONG_NEG_EN).test(before)
-    || STRONG_NEG_ZH.test(span.text) || STRONG_NEG_EN.test(span.text);
+    || (lang === 'zh' ? SPAN_NEG_ZH : SPAN_NEG_EN).test(span.text);
 }
 
 /** 任一豁免命中（正则在 text 上任一位置出现即豁免） */
@@ -326,7 +339,7 @@ module.exports = {
     EXEMPT_RATIONAL_ZH, EXEMPT_RATIONAL_EN,
     META_ZH, META_EN,
     EXEMPT_INQUIRY_ZH, EXEMPT_INQUIRY_EN,
-    STRONG_NEG_ZH, STRONG_NEG_EN,
+    STRONG_NEG_ZH, STRONG_NEG_EN, SPAN_NEG_ZH, SPAN_NEG_EN,
     PAIR_ZH, PAIR_EN,
   }),
 };
