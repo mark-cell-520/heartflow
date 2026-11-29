@@ -70,6 +70,20 @@ else
 fi
 
 # 3) test/doc-numbers-accuracy.test.js
+# [r498 根治] 文档口径债自动修：doc-numbers 是唯一「FAIL 可能纯由文档口径
+# 引起」的门禁（口径戳/CHANGELOG/history 只跟 VERSION 走，零判别逻辑风险）。
+# r480–r498 连续 19 轮把它踢给 1 号导致 gates 连红，现在先在执行层兜底：
+# 先跑 hf4-sync-doc-stamps.sh 对齐口径戳，再跑门禁本身。
+# 边界：脚本只改「跟 VERSION 走的口径戳」，绝不碰维度数/测试数等指标数字；
+# CHANGELOG/README history 需本轮摘要文字，脚本只检测提示、不插空壳充数。
+SYNC_STAMPS="$(dirname "${BASH_SOURCE[0]}")/hf4-sync-doc-stamps.sh"
+if [ -x "$SYNC_STAMPS" ]; then
+  sync_out=$(bash "$SYNC_STAMPS" 2>&1) || true
+  sync_fixed=$(echo "$sync_out" | grep -c '→' || true)
+  [ "${sync_fixed:-0}" -gt 0 ] && log "文档口径戳已自动同步（${sync_fixed} 处）：$(echo "$sync_out" | grep '→' | tr '\n' ' ')"
+  sync_missing=$(echo "$sync_out" | grep -cE '缺当前版本' || true)
+  [ "${sync_missing:-0}" -gt 0 ] && log "提示：CHANGELOG/README history 缺当前版本条目（需本轮摘要，脚本不插空壳）"
+fi
 run_gate "test/doc-numbers-accuracy.test.js" "node test/doc-numbers-accuracy.test.js"
 if [ $GATE_RC -eq 0 ]; then
   # 实际输出格式："结果: 24 通过, 0 失败, 共 24 个"（中文，非 node:test 的 # pass）
