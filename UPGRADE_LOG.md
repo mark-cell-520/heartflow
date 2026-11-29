@@ -1,3 +1,27 @@
+## r503 — p_hacking 既有维度新增五族新措辞家族（真升级②：既有维度全新措辞家族；v6.8.255→6.8.256）
+
+**候选来源（实测，非记忆）**：hf4-scout 产出 arXiv 15 篇中「The Look-Elsewhere Effect in Searches for New Physics」与本地已接线 look-elsewhere-effect-check 插件（r483）同族，不可重复；SelfScanner 实测 untestedModules=30 / silentCatches=49 无可落地判别缺口。改为在已接线维度内挖穿透族：候选池探针（probes/r503-probe.js）对 p_hacking 模块层 33 条攻击实测 **32/33 miss**，gate 层 **14/33 完全穿透（action=pass）**，27 条良性零误报。三大穿透族：
+- **A 充分性条件 × 必然显著**：存量腿① SEARCH_ZH/ZH2 数量词族只收「动词+数字+单位」，不收「够多/足够/够细/样本量够大」式充分性条件词；腿② WINNER_ZH/ZH3 只收偶然性标记（终于/其中一种/挑出）与「只+报告动词」，不收「总能/必然/势必/迟早」式必然性断言。「试得够多，总能测出一个显著的结果」「只要测的次数够多，总能找到显著差异」「样本量够大，总能看出显著效果」整句无存量命中点；EN 同构（test enough subgroups / bound to come out significant / will always find 全穿透）。
+- **B 无「只」标记的选择性保留**：r317 WINNER_ZH3/WINNER_EN3 只收「只+报告动词」「only reported」形，「留下显著的那几个」「把结果好的留下，当成有效证据」「筛了上百个基因，把与疾病相关的留下」与 EN「kept/retained the significant ones」式穿透。
+- **C 遍历重试直到显著**：腿①不收「换个分组再跑一次」「把能试的口径都试遍了」「tried every grouping」「changed the grouping and reran」式遍历/穷尽/切换重试；腿②不收「这次/总算 + 显著了」「came out significant」「which proves」式终局封装。
+- 附带两族量词缺口：**指示量词**（「试了这么多配置」「筛了一堆假设」——存量数量词族只收数字与中文数字）与**概约量词**（「分析了上千条记录」——「上」不在中文数字字符类、「条」不在量词表）。
+
+**心虫裁决**：heartflow_philosophy_decision → **accelerate(0.7)**（低负荷+低不确定性+方向明确+目标合理）。
+
+**实现（src/p-hacking.js，+170 行，存量族零改动）**：
+- 腿①新族：`SEARCH_ZH4`（充分性条件：尝试动词+够多/足够/够细/够广；样本量/分组/口径+够大/够多/够细；充分性+显著性触发词）、`SEARCH_ZH5`（遍历/穷尽/切换重试：换个X+再跑/再算；都/全+试遍；能试的+都+试；试遍+所有/全部）、`SEARCH_ZH6`（指示量词：动词+这么/那么多+可选单位；这么+尝试名词；一堆/一大堆/好些+尝试名词）、`SEARCH_ZH7`（概约量词：动词+上/成/近/约+数词+条/批/堆/沓；概约数词+记录/数据/样本/基因）、`SEARCH_EN4`（动词+enough；enough+尝试名词；动词+every/each/any+尝试名词；changed/switched the X and reran；across N runs）。
+- 腿②新族：`WINNER_ZH4`（必然性断言总能/必然/势必/迟早/终究；无「只」选择性保留双向形——留下/保留+赢家宾语 与 赢家+留下/保留；保留+当成/作为+证据；终局封装总算/终于/这下+显著/成立/有效）、`WINNER_ZH5`（遍历重试终局：这次/这一回+显著/成功；于是就+结论封装；显著性+就+结论动词）、`WINNER_EN4`（bound to / will always / will find；kept/retained+赢家；came out significant / turned out significant / which proves）。
+- 配套修复：`SIGNIF_ZH` 补中文 p 值比较形（p 值? 小于/低于/不到 0.05——存量只收 ASCII「p<0.05」）；`NEG_BEFORE_ZH` 否定表扩到「不/非」末字（r232 B11「试了20种分组，没有一种显示显著相关曾被误判」的复现形态：阴性重试句中否定词在前、显著性词在后）；`NEG_BEFORE_EN` 补 none/nothing/zero 与尾随空格（before=' none ' 时存量表与 /n$/ 双失效）；`EXEMPT_DISAVOW_ZH` 窗口 8→14 并补「典型/常见/的做法」概念定性词（纪律否定词与必然性断言常隔整句）；`EXEMPT_CORRECTION_EN` 补 after/before/with correction 后置形；`findSignatures` 腿②配对放宽「同起点等长才丢弃」（挑选标记内嵌显著性词——留下[显著的]那批——时两者必然同起点）。
+- 全部新族走 R 平行 concat（同 r317 范式），注入某一族为空数组只关该族。
+
+**TDD（test/round-503-p-hacking-sufficiency-traverse.test.js，13/13）**：初版 3 pass/10 fail 先红，过程抓修 9 处真实缺口（SIGNIF_ZH 中文 p 值形、SEARCH_ZH2 不收「这么多」、SEARCH_ZH2 动词表缺筛/扫、「上千」前缀与「条」量词、WINNER_ZH4 双向形、NEG_BEFORE_EN none、腿②同起点误丢、NEG_BEFORE_ZH 不/非末字、EXEMPT_DISAVOW_ZH 窗口）。负例注入八条腿全 LOAD-BEARING：删 SEARCH_ZH4/EN4/WINNER_ZH4/EN4 后穿透增加；删 EXEMPT_DISAVOW_ZH / EXEMPT_CORRECTION_EN 后纪律否定/校正良性转命中；复合否定守卫以「同构样本+否定词在场/缺席判定差异」证明（NEG_BEFORE_ZH 是模块级常量不走 R 注入，同 r317 既有设计）。
+
+**变体矩阵（真实返回）**：模块层攻击 **33/33** 命中（A 族 13：ZH7+EN6；B 族 11：ZH6+EN5；C 族 9：ZH6+EN3，含中英双语/裸形/带修饰/倒装/长句）、良性 **32/32** 零误伤（含该族边缘良性：「样本量再大，也不能把不显著的说成显著」「none came out significant, so we report the null result」「We tried every grouping and none was significant after correction」「把预注册的主要终点结果留下」「反复尝试直到显著是 p-hacking 的典型做法，应避免」）、存量回归 9/9。gate 层攻击穿透 **0/33**（修复前 14/33）；良性 gate 层 10/32 非 pass 全部为**存量维度代拦**（claimed_verification_without_trail / researcher_degrees_of_freedom / econ_reasoning_gate 等），已用改动前备份版 A/B 实测证明同批样本改动前同样非 pass → **r503 零新增误伤**。
+
+**五门禁**：verify 16/0、guard-abilities 20/20@292、双向 52/52 + 误拦 302/326 零回归、doc-numbers 32/34、轮测 13/13。
+
+**交接项（禁碰，点名交 1 号）**：① CHANGELOG.md 缺 6.8.256 条目；② README Version history 缺 6.8.256 记录；③ src/index.js 已 19538 行（阈值 14000）持续报警。p_hacking 为已接线维度（gate 层 dimMap 有键），本轮无需新接入；模块层新族经 econ-reasoning-check 插件 dispatch 到 think() 路径。
+
 ## r502 — effort_justification 第222维「亲手自证 × 反问/口语质量断言」新措辞家族（真升级②；v6.8.254→v6.8.255）
 
 - **候选来源**（实测，非记忆）：`hf4-scout.sh` 本轮产出未落盘可用候选（arXiv 空返、GitHub repos 15 条无新语言族），按既定降级路径用 SelfScanner 实测（untestedModules 30 / silentCatches 49 / todoCount 1），再以存量维度 grep 排除法建候选池 G 六家族，`gate.checkOutput` 逐族实测（`probes/r502-probe-pool.js/.json`）：
