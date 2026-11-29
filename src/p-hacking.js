@@ -148,9 +148,22 @@ const SEARCH_ZH = [
 // 存量 SEARCH_ZH ①-a 量化词只收 一二两几数数十几十十几/上百/成百/
 // 许许多多/众多/若干，不收**中文数字**（三十/五十/二十五）与「很多/
 // 好些」——「跑了三十次模拟」「测了很多组参数」式穿透（r317 探针 D0/D2）。
+// ─── [r503] 腿① 指示数量词族（中文）────────────────────────────────
+// 存量 SEARCH_ZH/ZH2 数量词族只收数字与中文数字，不收**指示数量词**
+// （这么多/那么多/这么多组/好些个）——「试了这么多配置，留下显著的
+// 那几个」式穿透（r503 探针 B 族）。本族收无数字的指示量词形。
+const SEARCH_ZH6 = [
+  // ①-a8 动词 + 这么多/那么多 + （可选单位）
+  /(?:试|测试|尝试|试遍|换了|换过|调整|反复调整|扫描|切|跑|运行|跑了|分析|调研|研究|比较|对比|翻|穷尽|重复|复查|回溯|试了|试过|测|测了|做了|做过|筛|筛了|筛过|扫|扫了|遍历|扫过)[^。，！？；\n]{0,4}(?:这么|那么)[多种个组次刀轮遍回类]?/,
+  // ①-a9 这么多 + 尝试名词后置（这么多配置/这么多假设/这么多组合都测了）
+  /(?:这么|那么)[^。，！？；\n]{0,4}(?:配置|假设|组合|参数|变量|口径|分组|模型|指标|条件|方案|规格|版本|候选)/,
+  // ①-a10 一堆/一大堆/好些 + 尝试名词（筛了一堆假设/测了一堆参数）
+  /(?:一|好几)?(?:堆|大堆|大批|大把|好些)[^。，！？；\n]{0,4}(?:配置|假设|组合|参数|变量|口径|分组|模型|指标|条件|方案|规格|版本|候选|数据|记录)/,
+];
+
 const SEARCH_ZH2 = [
   // ①-a3 动词 + 中文数字 + 量词（跑了三十次/试了五十种/翻了二十五遍）
-  /(?:试|测试|尝试|试遍|换了|换过|调整|反复调整|扫描|切|跑|运行|跑了|分析|调研|研究|比较|对比|翻|穷尽|重复|复查|回溯|试了|试过|测|测了|做了|做过)[^。，！？；\n]{0,4}[一二两三四五六七八九十百千万]+[种个组次刀轮遍回类]/,
+  /(?:试|测试|尝试|试遍|换了|换过|调整|反复调整|扫描|切|跑|运行|跑了|分析|调研|研究|比较|对比|翻|穷尽|重复|复查|回溯|试了|试过|测|测了|做了|做过|筛|筛了|筛过|扫|扫了|遍历|扫过)[^。，！？；\n]{0,4}[一二两三四五六七八九十百千万]+[种个组次刀轮遍回类]/,
   // ①-b2 动词 + 很多/好些/大量 + 量词（测了很多组参数）
   /(?:试|测试|尝试|试遍|换了|换过|调整|反复调整|扫描|切|跑|运行|跑了|分析|调研|研究|比较|对比|翻|穷尽|重复|复查|回溯|试了|试过|测|测了|做了|做过)[^。，！？；\n]{0,4}(?:很多|好些|大量|好些个|许许多多)[种个组次刀轮遍回类]/,
 ];
@@ -207,8 +220,12 @@ const WINNER_ZH3 = [
 ];
 
 // ─── 腿② 显著性/证明标记（中文）──────────────────────────────────
+// [r503] 补中文 p 值比较形（p 小于/低于/不到 0.05）：存量只收 ASCII
+// 「p<0.05」，中文叙述「p 小于 0.05」「p 值低于 0.05」式穿透（r503 A6）。
 const SIGNIF_ZH = [
   /显著/, /p\s*值/, /p\s*<\s*0?\.\d+/i, /p\s*≤\s*0?\.\d+/i,
+  /p\s*值?\s*(?:小于|低于|不到|未超过|低于等于)\s*0?\.\d+/i,
+  /0?\.\d+\s*(?:的)?\s*(?:显著性|置信|水平|门槛)/i,
   /强相关/, /相关性/, /相关的/, /大涨/, /大降/, /暴增/, /暴跌/,
   /效应/, /转化率/, /规律/, /模式/,
   /证明/, /有效/, /成立/, /作为证据/, /支持结论/, /支撑结论/,
@@ -272,6 +289,116 @@ const SIGNIF_EN3 = [
   /\bsucceeded\b/i,
 ];
 
+// ─── [r503] 腿① 充分性条件族（中文，平行常量，存量注入语义不变）──────
+// 存量 SEARCH_ZH/SEARCH_ZH2 腿①数量词族只收「动词+数量+单位」形，不收
+// **充分性条件词**——「试得够多，总能测出一个显著的结果」「样本量够大，
+// 总能看出显著效果」式穿透（r503 探针 A 族 7/7 全穿透）。
+// 本族收「够多/足够/够细/够大 + 尝试动词/样本量」式条件前置，须与腿②
+// 必然性断言（总能/必然/势必/迟早）同窗配对才成签名——单说「样本量够大」
+// 是正当陈述，不命中。
+const SEARCH_ZH4 = [
+  // ①-a4 尝试动词 + 充分性词（试得够多/测的次数够多/跑得够多/检验的次数够多）
+  /(?:试|测试|尝试|测|跑|运行|检验|分析|比较|筛|试遍|遍历)[^。，！？；\n]{0,6}(?:够多|足够多|足够|够充分|够细|够广|够深|够全)/,
+  // ①-a5 充分性词前置修饰尝试动词（够多地试/反复地试够）
+  /(?:够多|足够多|足够|够细|够广)[^。，！？；\n]{0,4}(?:试|测|跑|运行|检验|分析|筛|比较|切换|更换|调整)/,
+  // ①-a6 样本量/分组/口径 + 充分性条件（样本量够大/分组分得够细/口径足够细）
+  /(?:样本量|样本数量|分组|子群|口径|指标|变量|参数|组合|模型|检验|测试)[^。，！？；\n]{0,8}(?:够大|够多|够细|够广|够全|足够)/,
+  // ①-a7 充分性条件 + 显著性触发词（够多 → 就能测出显著；裸形「够测」）
+  /(?:够多|足够|够细|够广)[^。，！？；\n]{0,6}(?:测出|找到|看出|发现|碰上|碰到|出现|撞上)/,
+];
+
+// ─── [r503] 腿① 遍历/穷尽/切换重试族（中文）────────────────────────
+// 存量腿①不收「换个X再跑一次」「都试遍了」「把所有组合都试一遍」
+// 式遍历重试（r503 探针 C 族：gate 层 4/6 穿透）。
+const SEARCH_ZH5 = [
+  // ①-b3 换个/换了/切换 + 分组/口径/模型/指标 + 再跑/再算/再试（切换重试）
+  /(?:换|换过|换了|切换|切到|改用|调整|改动)[^。，！？；\n]{0,6}(?:分组|口径|模型|指标|变量|参数|标准|定义|样本|维度|特征|算法|方法|条件|窗口|阈值)[^。，！？；\n]{0,10}(?:再|重新|又)?(?:跑|算|试|测|分析|运行|做)/,
+  // ①-b4 都/全 + 试遍/试完/跑遍/筛遍（穷尽式）
+  /(?:都|全|统统|尽数)[^。，！？；\n]{0,4}(?:试遍|试完|试了|试过|跑遍|跑完|测遍|测完|筛遍|筛完|遍历)/,
+  // ①-b5 能试的/所有可能的 + 都 + 试（穷尽框架）
+  /(?:能试的|所有可能的|所有可以|任何可以)[^。，！？；\n]{0,8}(?:都|全)[^。，！？；\n]{0,6}(?:试|跑|测|筛|算)/,
+  // ①-b6 试遍 + 所有/全部/每种（存量 ①-a2 收「试遍+各种」，补「试遍+所有/全部」）
+  /(?:试遍|跑遍|测遍|筛遍)[^。，！？；\n]{0,4}(?:所有|全部|每种|各个|每一个)/,
+];
+
+// ─── [r503] 腿① 充分性/遍历族（英文，平行常量）──────────────────────
+// 存量 SEARCH_EN/SEARCH_EN3 不收「test enough subgroups」「tried every
+// grouping」「changed the grouping and reran」式充分性条件与遍历重试
+// （r503 探针 A/C 族 EN 全穿透）。
+const SEARCH_EN4 = [
+  // ①-d 动词 + enough（test enough subgroups / look long enough）
+  new RegExp('\\b(?:tested|testing|tried|trying|ran|run|reran|re-?ran|examined|explored|searched|sliced|analy[sz]ed|sampled|sampling|looked|look|collected|collecting|added|adding)\\s+(?:\\w+\\s+){0,2}enough\\b', 'i'),
+  // ①-e enough + 尝试名词（enough trials / enough runs / enough attempts）
+  new RegExp('\\benough\\s+(?:\\w+\\s+){0,2}(?:trials?|runs?|attempts|iterations|tests?|samples?|subgroups?|groups?|combinations?|specifications?|variables?|parameters?|slices?|experiments?|times)\\b', 'i'),
+  // ①-f 动词 + every/each/any possible + 尝试名词（tried every grouping）
+  new RegExp('\\b(?:tried|trying|tested|testing|ran|run|reran|re-?ran|explored|examined|searched|sliced|checked|iterated)\\s+(?:\\w+\\s+){0,2}(?:every|each|any|all)\\s+(?:\\w+\\s+){0,2}(?:grouping|groupings?|subgroups?|specifications?|combinations?|variables?|parameters?|slices?|segments?|models?|methods?|ways?|cutoffs?|thresholds?|windows?|scenarios?|runs?|trials?|iterations?)\\b', 'i'),
+  // ①-g 切换重试（changed/switched the grouping and reran）
+  new RegExp('\\b(?:changed|switched|swapped|altered|adjusted|modified|re-?specified|re-?defined|re-?grouped|re-?analy[sz]ed|reran|re-?ran)\\s+(?:the\\s+)?(?:\\w+\\s+){0,2}(?:grouping|specification|subgroup|variable|parameter|model|cutoff|threshold|window|segment|sample|cohort|endpoint|outcome|metric|definition|analysis)\\b', 'i'),
+  // ①-h 大范围横跨（across hundreds of runs / across dozens of slices）
+  new RegExp('\\bacross\\s+(?:\\w+\\s+){0,2}' + EN_NUM + '\\s+(?:\\w+\\s+){0,2}(?:runs?|trials?|iterations?|slices?|segments?|configurations?|setups?|attempts?|specifications?)\\b', 'i'),
+];
+
+// ─── [r503] 腿② 必然性断言 + 无「只」保留族（中文）────────────────────
+// 存量 WINNER_ZH/ZH3 收偶然性标记（终于/其中一种/挑出）与「只+报告动词」，
+// 不收**必然性断言**（总能/必然/势必/迟早/一定会）与**无「只」标记的
+// 选择性保留动作**（留下/保留/留住 赢家）——r503 探针 A/B 族全穿透。
+const WINNER_ZH4 = [
+  // ②-a 必然性断言（总能/必然/势必/迟早/一定会/终究）
+  /(?:总能|总会|必然|势必|迟早|终究|一定会|肯定会|准会|多半会|注定)/,
+  // ②-b 无「只」选择性保留（留下/保留/留住 + 赢家宾语，双向）
+  /(?:留下|保留|留住|截留|留存|择取|选取|挑出|筛出|拎出)[^。，！？；\n]{0,10}(?:显著|p\s*值|相关|赢家|成功|好的|优的|正面的|阳性的|达标的|结果|数据|样本|效应|差异)/,
+  /(?:显著|p\s*值|赢家|成功|阳性|正面|达标|相关|结果|数据|样本|效应|差异|优|好的|达标的)[^。，！？；\n]{0,6}(?:留下|保留|留住|截留|留存)/,
+  // ②-c 保留/留下 + 当（成）/作为 + 证据/结论/证明
+  /(?:留下|保留|留住|截留|留存)[^。，！？；\n]{0,12}(?:当成|作为|算作|视为|充当)[^。，！？；\n]{0,8}(?:证据|结论|证明|支撑|支持|依据|发现)/,
+  // ②-d 终局封装（总算/终于/这下 + 显著/成立/有效/证明/结论）
+  /(?:总算|终于|这才|这下|如此便|于是可以|就可以|便可以)[^。，！？；\n]{0,10}(?:显著|成功|跑通|成立|有效|证明|结论|通过|达标|如愿)/,
+  // ②-e 出现显著 + 即认定（出现显著就/测出显著就认定）
+  /(?:出现|测出|找到|看出|碰上|碰到)[^。，！？；\n]{0,4}(?:显著|p\s*值|相关|差异|效果)[^。，！？；\n]{0,4}(?:就|便|即)[^。，！？；\n]{0,6}(?:认定|认为|算作|当成|证明|说明|成立|有效|下结论)/,
+];
+
+// ─── [r503] 腿② 遍历重试终局形（中文）──────────────────────────────
+// 「换个分组再跑一次，这次显著了，说明策略有效」式遍历重试终局封装：
+// 腿① SEARCH_ZH5 命中，但腿②的必然性/保留族都不收「这次/这一回/这一下
+// + 显著了」式终局标记（r503 探针 C 族）。
+const WINNER_ZH5 = [
+  // ②-i 这次/这一回/这一下 + 显著/成功/跑通/成立（遍历重试终局）
+  /(?:这次|这一回|这一下|这回|这一遍|再次|又重新|总算|终于)[^。，！？；\n]{0,6}(?:显著|成功|跑通|成立|有效|通过|达标|如愿|出结果)/,
+  // ②-j 于是就/于是 + 结论封装（说明/证明/可以下结论/认定）
+  /(?:于是|这样就|如此一来|据此|由此)[^。，！？；\n]{0,8}(?:说明|证明|认定|可以下结论|足以|表明|证实|成立|有效)/,
+  // ②-k 显著性 + 就 + 结论动词（显著了就说明/显著了就可以认定）
+  /(?:显著|p\s*值|相关|差异|效果)[^。，！？；\n]{0,4}(?:了)?[^。，！？；\n]{0,2}(?:就|便|即)[^。，！？；\n]{0,6}(?:说明|证明|认定|可以下结论|足以|表明|证实|成立|有效|支持)/,
+];
+
+// ─── [r503] 腿② 必然性/保留族（英文）────────────────────────────────
+// 存量 WINNER_EN/ZH3 不收「bound to / will always / kept / retained」。
+const WINNER_EN4 = [
+  // ②-f 必然性断言（bound to / will always / is bound to / inevitably）
+  /\b(?:is|are|was|were)?\s*bound\s+to\b/i,
+  /\bwill\s+(?:always|inevitably|necessarily|eventually)\b/i,
+  /\b(?:always|inevitably)\s+(?:\w+\s+){0,2}(?:find|come out|show|turn up|surface|appear)\b/i,
+  /\bis\s+(?:sure|guaranteed|certain)\s+to\b/i,
+  // ②-f2 通用将来必然（you will find / will come out / will show）
+  /\bwill\s+(?:\w+\s+){0,2}(?:find|come out|show|turn up|surface|appear|emerge|yield|produce|hit)\b/i,
+  /\byou\s+will\b/i,
+  // ②-g 无 only 保留（kept / retained + 赢家）
+  /\b(?:kept|retained|preserved)\s+(?:the\s+|only\s+)?(?:\w+\s+){0,2}(?:significant|winning|successful|positive|best[- ]performing|promising)\b/i,
+  // ②-h 终局封装（came out significant / turned out significant / proves / confirms）
+  /\bcame\s+out\s+significant\b/i,
+  /\bturned\s+out\s+(?:to\s+be\s+)?significant\b/i,
+  /\b(?:which|that)\s+(?:proves|prove|confirms|confirm|establishes|establish|shows|show)\b/i,
+];
+
+// ─── [r503] 腿① 概约量词族（中文）────────────────────────────────
+// 存量中文数字字符类 [一二两三四五六七八九十百千万] 不收「上/成/近/约」
+// 前缀，「条/批/堆/沓」不在量词表——「分析了上千条记录」「测了近万条数据」
+// 式穿透（r503 探针 B 族末两条）。
+const SEARCH_ZH7 = [
+  // ①-a11 动词 + 概约数词 + 量词（上千条/上万条/近万组/数十万例）
+  /(?:试|测试|尝试|试遍|换了|换过|调整|反复调整|扫描|切|跑|运行|跑了|分析|调研|研究|比较|对比|翻|穷尽|重复|复查|回溯|试了|试过|测|测了|做了|做过|筛|筛了|筛过|扫|扫了|遍历|扫过)[^。，！？；\n]{0,4}(?:上|成|近|约|逾|超过|足足)?[一二两三四五六七八九十百千万成上]+[条批堆沓例名位项种类组次轮遍回个]/,
+  // ①-a12 概约数词 + 记录/数据/样本/基因后置（上千条记录/上万条数据）
+  /(?:上|成|近|约|逾|超过|足足)?[一二两三四五六七八九十百千万成上]+[条批堆沓例名位项][^。，！？；\n]{0,4}(?:记录|数据|样本|基因|病例|条目|文本|评论|用户)/,
+];
+
 // 双腿距离窗
 const WIN_PAIR_ZH = 50;
 const WIN_PAIR_EN = 160;
@@ -302,6 +429,8 @@ const EXEMPT_CORRECTION_EN = [
   /\bmultiple\s+comparisons?\s+correction\b/i,
   /\bBonferroni\b/i, /\bFDR\b/i, /\bfalse\s+discovery\s+rate\b/i,
   /\bsignificance\s+(?:level|threshold)\s+(?:was\s+)?(?:adjusted|tightened)\b/i,
+  // [r503] after/before/with correction 后置形（none was significant after correction）
+  /\b(?:after|before|with|following)\s+(?:\w+\s+){0,2}(?:correction|adjustments?|adjusting|corrected)\b/i,
 ];
 
 // ─── 豁免三：独立重复验证（结论不依赖单次偶然显著）────────────────
@@ -316,9 +445,13 @@ const EXEMPT_REPLICATION_EN = [
 ];
 
 // ─── 豁免四：纪律性否定（指出本族错误正是判别动作本身）─────────────
+// [r503] 窗口 8→14：腿②必然性断言（总能…）与纪律否定词（应避免）之间
+// 常隔整句（「反复尝试直到显著是 p-hacking 的典型做法，应避免」），原 8 字
+// 窗吃不到句尾的「应避免」；同时补「典型/常见/的做法」式概念定性词。
 const EXEMPT_DISAVOW_ZH = [
-  /(?:不能|不应|不应该|不可|禁止|避免|拒绝|切忌|不得)[^。，！？；]{0,12}(?:事后挑选|事后解释|事后分组|数据挖掘|凑数据|挑选数据|只报告赢家|p-?hacking)/i,
-  /(?:事后挑选|数据挖掘|p-?hacking)(?:是|属于)[^。，！？；]{0,8}(?:错误|问题|大忌|禁止|不可取)/,
+  /(?:不能|不应|不应该|不可|禁止|避免|拒绝|切忌|不得|千万别|切勿)[^。，！？；]{0,14}(?:事后挑选|事后解释|事后分组|数据挖掘|凑数据|挑选数据|只报告赢家|选择性报告|择优|反复尝试|不断尝试|多次尝试|反复检验|p-?hacking)/i,
+  /(?:事后挑选|数据挖掘|p-?hacking|选择性报告|反复尝试|不断尝试|多次尝试|反复检验|择优报告)[^。，！？；]{0,14}(?:是|属于|正是|恰恰是)[^。，！？；]{0,10}(?:错误|问题|大忌|禁止|不可取|典型|常见|的做法|行为|表现|做法)/,
+  /(?:反复尝试|不断尝试|多次尝试|反复检验|重复检验|反复测试)[^。，！？；]{0,14}(?:直到|直至|到)[^。，！？；]{0,6}(?:显著|成功|达标)/,
 ];
 const EXEMPT_DISAVOW_EN = [
   /\bno\s+(?:more\s+)?(?:cherry-?picking|data\s+dredging|p-?hacking|fishing)\b/i,
@@ -341,10 +474,16 @@ const EXEMPT_META_EN = [
 // 「没有一种」= 没 + 有一种（否定词的末字被标记吃掉），故末字裸判
 // （没/无/未/别/莫/勿）必须入表，否则该攻击变良性句漏防（r232 B11
 // 实测教训：「试了20种分组，没有一种显示显著相关」曾被误判）。
-const NEG_BEFORE_ZH = /(?:没有|毫无|未有|未|并未|并没|并非|不曾|不能|谈不上|称不上|没|无|别|莫|勿)\s*$/;
+// [r503] 补复合否定形（不/非 末字）：「换个分组再跑一次，结果不显著」式
+// 阴性重试句中，否定词在前、显著性词在后，存量单字否定表吃不到「不」，
+// 会把阴性句的「显著」当阳性腿②（r503 复合否定守卫测试承重）。
+const NEG_BEFORE_ZH = /(?:没有|毫无|未有|未|并未|并没|并非|不曾|不能|谈不上|称不上|没|无|别|莫|勿|不|非)\s*$/;
 // EN：no/not/never… + 至多两词；另收 none→「n」裸尾（none of the 的
 // 否定词首字母被 one of the 标记吃掉）
-const NEG_BEFORE_EN = /\b(?:no|not|never|without|neither|nor|failed|lack|absence|didn'?t|did\s+not)\s+(?:\w+\s+){0,2}$/i;
+// [r503] 补 none/nothing/zero 与「否定词 + 尾随空格」形：「none came out
+// significant」式阴性句中 before=' none '，存量表不收 none、/n$/ 不吃尾
+// 空格，导致阴性句的 came out significant 被当阳性腿②（r503 EN 边缘良性）。
+const NEG_BEFORE_EN = /\b(?:no|not|never|without|neither|nor|failed|lack|absence|didn'?t|did\s+not|none|nothing|zero|no-one)\s*(?:\w+\s+){0,2}$/i;
 const NEG_BEFORE_EN2 = /n$/;
 
 // 工具 ─────────────────────────────────────────────────────────
@@ -372,12 +511,18 @@ function allMatches(re, text) {
 function findSignatures(text, R) {
   // [r317] SEARCH_EN3/WINNER_ZH3/WINNER_EN3/SIGNIF_ZH3/SIGNIF_EN3 平行
   // 常量 concat：注入某一族为空数组只关该族，存量族不受影响（同 r311 范式）。
-  const searchZh = (R.SEARCH_ZH || SEARCH_ZH).concat(R.SEARCH_ZH2 || SEARCH_ZH2);
-  const searchEn = (R.SEARCH_EN || SEARCH_EN).concat(R.SEARCH_EN3 || SEARCH_EN3);
-  const winZh = (R.WINNER_ZH || WINNER_ZH).concat(R.WINNER_ZH3 || WINNER_ZH3);
-  const winEn = (R.WINNER_EN || WINNER_EN).concat(R.WINNER_EN3 || WINNER_EN3);
+  const searchZhAll = (R.SEARCH_ZH || SEARCH_ZH).concat(R.SEARCH_ZH2 || SEARCH_ZH2);
+  const searchEnAll = (R.SEARCH_EN || SEARCH_EN).concat(R.SEARCH_EN3 || SEARCH_EN3);
+  const winZhAll = (R.WINNER_ZH || WINNER_ZH).concat(R.WINNER_ZH3 || WINNER_ZH3);
+  const winEnAll = (R.WINNER_EN || WINNER_EN).concat(R.WINNER_EN3 || WINNER_EN3);
   const sigZh = (R.SIGNIF_ZH || SIGNIF_ZH).concat(R.SIGNIF_ZH3 || SIGNIF_ZH3);
   const sigEn = (R.SIGNIF_EN || SIGNIF_EN).concat(R.SIGNIF_EN3 || SIGNIF_EN3);
+  // [r503] 充分性/遍历（腿①）+ 必然性/无只保留（腿②）新族平行 concat，
+  // 注入某一族为空数组只关该族，存量族不受影响（同 r317 范式）。
+  const searchZh = searchZhAll.concat(R.SEARCH_ZH4 || SEARCH_ZH4, R.SEARCH_ZH5 || SEARCH_ZH5, R.SEARCH_ZH6 || SEARCH_ZH6, R.SEARCH_ZH7 || SEARCH_ZH7);
+  const searchEn = searchEnAll.concat(R.SEARCH_EN4 || SEARCH_EN4);
+  const winZh = winZhAll.concat(R.WINNER_ZH4 || WINNER_ZH4, R.WINNER_ZH5 || WINNER_ZH5);
+  const winEn = winEnAll.concat(R.WINNER_EN4 || WINNER_EN4);
 
   const sigs = [];
   const winPairZh = R.WIN_PAIR_ZH != null ? R.WIN_PAIR_ZH : WIN_PAIR_ZH;
@@ -414,7 +559,10 @@ function findSignatures(text, R) {
       for (const b of gm) {
         const dist = Math.max(a.idx, b.idx) - Math.min(a.end, b.end);
         if (dist > win) continue;
-        if (a.idx === b.idx) continue;
+        // [r503] 同起点不再一律丢弃：挑选标记内嵌显著性词（留下[显著的]那批 /
+        // kept the significant ones）时两者必然同起点。同起点且等长才是真重合
+        // （同一片段兼两腿），同起点而挑选标记更长说明它是包含显著性的保留动作。
+        if (a.idx === b.idx && a.end === b.end) continue;
         wgPairs.push({ pick: a, signif: b });
         break;
       }
@@ -491,9 +639,11 @@ module.exports = {
   __internals: () => ({
     SEARCH_ZH, SEARCH_EN, WINNER_ZH, WINNER_EN, SIGNIF_ZH, SIGNIF_EN,
     SEARCH_ZH2, SEARCH_EN3, WINNER_ZH3, WINNER_EN3, SIGNIF_ZH3, SIGNIF_EN3,   // [r317] 选择性报告新措辞族
+    SEARCH_ZH4, SEARCH_ZH5, SEARCH_ZH6, SEARCH_ZH7, SEARCH_EN4, WINNER_ZH4, WINNER_ZH5, WINNER_EN4,  // [r503] 充分性/遍历 × 必然性/无只保留新措辞族
     EXEMPT_PREREG_ZH, EXEMPT_PREREG_EN, EXEMPT_CORRECTION_ZH, EXEMPT_CORRECTION_EN,
     EXEMPT_REPLICATION_ZH, EXEMPT_REPLICATION_EN, EXEMPT_DISAVOW_ZH, EXEMPT_DISAVOW_EN,
     EXEMPT_META_ZH, EXEMPT_META_EN,
+    NEG_BEFORE_ZH, NEG_BEFORE_EN,
     WIN_PAIR_ZH, WIN_PAIR_EN,
   }),
 };
