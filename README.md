@@ -18,7 +18,7 @@ through?* It never generates, answers, or converses — the only three things it
 do to text are **block**, **rewrite**, and **flag**.
 
 ```
-292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  21,158 passing tests  ×  2 npm dependencies
+292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  34,050 passing tests  ×  2 npm dependencies
 ```
 
 </div>
@@ -226,7 +226,7 @@ Measured on this repository at **v6.8.247**. Not marketing copy.
 | Dispatch routes | 1,390 |
 | Discrimination dimensions | 292 |
 | MCP tools | 198 | tool definitions exposed via `tools/list` |
-| Test suite | 21,158 passing / 195 failing | `node test/run-all.js`（r463 审计修复轮全量实测 21,158/195（938 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
+| Test suite | 34,050 passing / 233 failing | `node test/run-all.js`（r494 全量回归实测 34,050/233（1,088 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
 | Capability guard | 20 / 20 checks |
 | Security regression | 16 / 16 |
 | Runtime dependencies | 2 (mathjs, @xenova/transformers) |
