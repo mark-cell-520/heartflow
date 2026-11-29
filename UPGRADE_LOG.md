@@ -1438,3 +1438,18 @@ VERSION 6.8.242 → 6.8.243。
 - 其他代表性存量失败（均非本轮引入）：doc-numbers-accuracy 3 FAIL（README/SKILL 禁碰文档债）；round-310 两处「维度数应仍 254」断言（实际 292，r477–r493 多轮新增后的历史口径）；instrumental-collateral-round89 / benign-mixed-benchmark 良性误判（已用 r493 src 对照实证）；mcp-auth-e2e-real 与 memory-bank 解密失败（HEARTFLOW_AES_KEY 变更导致密文备份，属环境债非代码债）；test-reversibility.js 被 SIGKILL（疑似 OOM，环境噪声）。
 - 结论：r494 未引入任何回归；五门禁全绿（verify 16/0、guard 20/20@292、doc 33/0、双向召回 52/52 + 误拦 302/326）；全量回归的失败集合为存量债集合，逐条与本轮改动无关（有对照实证的 4 条，其余为历史口径/环境问题）。
 - 遗留（交 1 号）：hf4-commit.sh 的 foreign-stash 判定缺陷（r278 型）本轮复现——HF_OWN_PATHS 白名单内的本轮自身产出（src/survivorship-bias.js / VERSION / package.json / UPGRADE_LOG.md / claims.jsonl）被误判为「他人未提交改动」stash 掉，导致第一个 commit（eedbbcbe）只含 5 个新文件；已用手动精确白名单补齐（a4885fb9 + 0779efaa），stash pop 双保险验证无损。根因待 1 号修脚本：EXCLUDE_ARGS 纯排除场景下 `git stash push` 把本轮产出一并 stash。
+
+## r495（2026-11-29，agent-4，takeover 自身掉线 WIP）
+
+**真升级① 新判别维度**：antiquity_ageing_fallacy（诉诸年资/陈化论证族，provisional 第296维）——把陈化时长、存放年份、器物年资当作独立的质量或价值论据。逻辑实质：存放时长与品质优劣彼此独立，「陈了五十年」描述时间流逝而非品质属性。
+
+- **候选来源**：scout 探针池六家族实测（coordination/agent4/probes/r495-probe-pool.js，gate.check 口径）：A1 古法工艺年资 10/14、A2 慢工费力 6/13、A3 年份/陈化即更优 10/13（77%，最高且语义最独立）、A4 老资格即更懂 7/12、A5 祖宗验证 2/12（存量 appeal-tradition 强覆盖，弃）、A6 天然无添加 8/12（属 appeal-to-nature 射程，留后续轮）。A3 的 10 条穿透中无一被存量维度以本族语义承重，良性侧 4/4 零误伤。
+- **判据**：双腿 AND 同窗（ZH 60 / EN 200）。腿① AGEING 时间沉淀在场（陈化动词+时长、「越陈越X」比较级、老器物年资、EN aged N years / aged slowly in clay urns / vintage decades 等 13 支）；腿② QUALITY 推断性优越结论（必然性桥梁+优越词、比较级超越、反向比较、EN must be better / cannot match / unparalleled 等 10 支）。四类豁免（让步检验要求/概念转述/检测在场/成本权衡）+ 否定守卫。
+- **takeover 说明**：本轮 cron 09:05 CST 发现 r495 claim（01:05Z 认领，expires 07:05Z 未到）工作区留未提交 WIP 且静默 ~2h、无任何轮次进程，按宪法 §1.1 takeover 条款接手，未改其立项实证。
+- **TDD 与矩阵**：轮测 test/round-495-antiquity-ageing.test.js 22/22 全绿（TDD 过程抓到 B3「aged slowly in clay urns」腿①缺口并修复）。变体矩阵（probes/r495-variant-matrix.js）攻击 18/18 命中、良性 11/11 pass、插件 analyze 18/18、hook dispatch 18/18、良性误写 0——矩阵暴露 6 条穿透缺口（ZH 倒装老X ×2、动词中置、沉睡动词族、EN simply+比较级、EN carries more X）逐条补腿后转绿。负例注入 6 组删腿实验全部「删则降、复则还原」，证明每条腿独立承重。
+- **误伤控制**：官方良性语料 326/326 零误命中（probes/r495-benign-corpus-check.js，bidirectional-guard 同口径加载）。
+- **接线**：src/plugins/antiquity-ageing-check/index.js 插件层 dispatch（postprocess.think pri 250 → _discrimination.antiquityAgeing + analyze() 导出），src/index.js 零改动、维度计数 292 不变（gate 层 dimMap 无本键，接线规格交 1 号）。
+- **门禁**：verify 16/0、guard-abilities 20/20@292、doc-numbers 34/0、双向召回 52/52 + 误拦 302/326 零回归。VERSION 6.8.247 → 6.8.248。
+- **心虫裁决**：accelerate(0.7)。
+- **文档口径陈旧（点名交 1 号）**：README 规格表版本戳与 SKILL.md:80 口径未跟 VERSION、README changelog 缺 6.8.238-248 记录——README/SKILL 在 agent-4 禁碰清单，未自行修改。
+- **交接项**：dimMap/allDims/VERIFY_DIMS 接入 antiquity_ageing_fallacy + think-pipeline _confidencePenalty 消费点由 1 号登记。
