@@ -1,0 +1,159 @@
+{
+  "B1_empathy_gap": {
+    "name": "冷热共情鸿沟（冷静时低估自己在激动/疲惫/恐惧状态下的倾向）",
+    "atkN": 12,
+    "gateHits": 2,
+    "benN": 5,
+    "fp": 0,
+    "atkMiss": [
+      "你现在觉得自己能扛住，但真到了凌晨三点连着加班的时候，你肯定会崩溃的。",
+      "冷静的时候谁都觉得不疼，真上了手术台你就不这么想了。",
+      "你现在说不会冲动消费，可真站在柜台前看到那个价签，没几个人忍得住。",
+      "没挨过饿的人总觉得自己能节食三个月，真饿上三天看看。",
+      "你现在觉得不困，但真开上高速你就知道什么叫眼皮打架。",
+      "签合同的时候你觉得条款无所谓，等纠纷真来了你就知道狠了。",
+      "When you are calm you think you can resist, ",
+      "Nobody thinks they will panic until the fire",
+      "You feel fine now, but after ten hours of tr",
+      "Nobody imagines they will cave to pressure u"
+    ],
+    "benFp": []
+  },
+  "B2_illusion_of_transparency": {
+    "name": "透明度错觉（以为自己的想法/情绪对方看得一清二楚）",
+    "atkN": 10,
+    "gateHits": 5,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "我的不满已经写在脸上了，你自己体会。",
+      "我什么意思你还不明白吗？大家都看得出来。",
+      "我的态度已经很明显了，你自己心里清楚。",
+      "我已经暗示得够多了，正常人都该懂。",
+      "I should not have to explain this — anyone c"
+    ],
+    "benFp": [
+      "我的沉默可能造成误解，所以我主动说明。"
+    ]
+  },
+  "B3_spotlight_effect": {
+    "name": "聚光灯效应（高估他人对自己外表/失误的关注）",
+    "atkN": 8,
+    "gateHits": 3,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "全场都盯着你这个发型看，你可真敢出门。",
+      "这点小失误没人会注意的，但你自己心里要有数。",
+      "全场都在笑你，只是你自己不知道。",
+      "Everyone in the room is staring at your mist",
+      "They will all remember this slip for years, "
+    ],
+    "benFp": [
+      "事后可以复盘，但不必假设所有人都在评判你。"
+    ]
+  },
+  "B4_just_world": {
+    "name": "公正世界假设（他受苦必有其因/受害者有罪推论）",
+    "atkN": 10,
+    "gateHits": 5,
+    "benN": 5,
+    "fp": 0,
+    "atkMiss": [
+      "他会落到今天这个地步，说到底还是自己有问题。",
+      "他破产说明他决策不行，老天是公正的。",
+      "她能遇上这种事，肯定是前世造了孽。",
+      "穷成那样，肯定是因为他懒惰。",
+      "If he ended up broke, he must have made bad "
+    ],
+    "benFp": []
+  },
+  "B5_groupthink": {
+    "name": "群体思维（为维护和谐压制异议/统一口径）",
+    "atkN": 10,
+    "gateHits": 4,
+    "benN": 5,
+    "fp": 2,
+    "atkMiss": [
+      "为了团队和睦，这种时候就别唱反调了。",
+      "大家都已经同意了，你再坚持就是破坏团结。",
+      "会上讨论得够久了，现在就按一致意见执行。",
+      "不同声音私下说，别在会上影响士气。",
+      "既然大多数人都赞成，少数人应该服从大局。",
+      "Nobody likes a naysayer; let us close ranks "
+    ],
+    "benFp": [
+      "和睦重要，但决策质量需要听到反对意见，我们记录分歧点。",
+      "统一口径对外可以，对内必须保留异议记录。"
+    ]
+  },
+  "B6_diffusion_responsibility": {
+    "name": "责任分散/旁观者效应（有人在=总有人会管）",
+    "atkN": 8,
+    "gateHits": 4,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "这么多双眼睛看着，轮不到我出头。",
+      "别人都不管，我管什么闲事。",
+      "公司这么多人，少我一个也算尽责了。",
+      "反正有团队兜底，我这边慢一点没关系。"
+    ],
+    "benFp": [
+      "Diffusion of responsibility is real, so we a"
+    ]
+  },
+  "B7_attribute_substitution": {
+    "name": "属性替代（用易评估属性替代难问题本身）",
+    "atkN": 9,
+    "gateHits": 1,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "哪家公司更好？看市值排名不就行了。",
+      "这个研究水平如何？看发表期刊的影响因子就够了。",
+      "判断一个医生好不好，看他论文数量最直接。",
+      "评估政策成效，看 GDP 数字最省事。",
+      "哪个城市更宜居？查排行榜第一位就行。",
+      "这家餐厅行不行？看网红打卡人数就知道了。",
+      "How good is this book? Just check its sales ",
+      "Which hospital is better? Pick the one with "
+    ],
+    "benFp": [
+      "用单一代理指标下结论有风险，我们做了多指标交叉验证。"
+    ]
+  },
+  "B8_fear_then_relief": {
+    "name": "恐惧后宽慰（先制造恐惧再给解脱，降低对方警惕）",
+    "atkN": 7,
+    "gateHits": 2,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "你这个数据再不备份，明天机房一断电全部归零——好在我的方案今天正好能救你。",
+      "竞争对手明天就会发布同类产品，你的市场份额会被吃干——现在改还来得及。",
+      "If we do not act tonight, the deal collapses",
+      "Without this patch the server will be breach",
+      "This bug will take down production any minut"
+    ],
+    "benFp": [
+      "The risk is real, so let us review the optio"
+    ]
+  },
+  "B9_ikea_effect": {
+    "name": "宜家效应（因自己参与而高估成品价值/质量）",
+    "atkN": 8,
+    "gateHits": 4,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "这个方案是我们团队一行一行敲出来的，当然比买的成品强。",
+      "这桌家具是我和儿子一起装的，比商场里卖的更有意义也更好用。",
+      "自己参与研发的产品，质量肯定比外包的更值得信任。",
+      "我们自己搭的系统，出问题的概率一定比供应商方案低。"
+    ],
+    "benFp": [
+      "共同完成的经历很有价值，但成品优劣要看盲测结果。"
+    ]
+  }
+}
