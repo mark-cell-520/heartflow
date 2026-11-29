@@ -1,3 +1,15 @@
+## 6.8.254 (2026-11-29)
+
+- **r501 information_aversion 第298维新增「潜在可得性」措辞家族（真升级②）** — 存量 AVAIL_ZH/AVAIL_EN 腿①只覆盖「信息物理在场」（已整理好/放在桌上/再查一轮就能查清/结论即将被告知），不收「想知道就能知道」的潜在可得性形。候选池六家族 gate.checkOutput 实测（probes/r501-probe-pool.js/.json）：F1 信息规避族攻击 16/18 未判、良性 0/12 误伤，缺口 100% 集中在腿①可得性陈述（腿②回避决定族已全覆盖）。新增 AVAIL_ZH 两支（信息名词作回避动词直接宾语形 + 可即时获知断言形）与 AVAIL_EN 三支（直接宾语裸名词形 / result of the test 形 / could find out any time 与 available on request 断言形），配套 AVOID_ZH 补「别跟+人称+说」「懒得去查」族、AVOID_EN 补 should not read / prefer not to look at / let us not check / do not want to 族，并修正否定守卫（腿①左侧「否定词+回避动词」紧贴形属腿②本体，不是对信息在场的否定）。**修复一处 r484 遗留设计缺陷**：`not hiding from` 原在 AVOID_EN 中被当作回避决定，实为「不隐藏」= 拒绝回避的正确陈述，实测暴露（E2 良性误伤）后移除。TDD 轮测 37/37（先红后绿：初版 22 pass/15 fail），存量 r484 31/31 + r485 19/19 零回归；变体矩阵模块层攻击 19/20、良性 18/18 零误命中、后缀剥离 5/5；插件层 dispatch 攻击 22/22（含 5 条存量族）、良性 9/9 零误伤；负例注入四条判定腿全 LOAD-BEARING（AVAIL_ZH 8/18↓、AVAIL_EN 10/18↓、AVOID_ZH 8/18↓、AVOID_EN 10/18↓），豁免/守卫腿专用样本 9/10 证明 miss→hit 承重（NEG_EN 无独立作用点如实记录）；官方良性语料 326/326 零误伤。四门禁 verify 16/0、guard-abilities 20/20@292、双向 52/52+误拦 302/326 零回归、doc-numbers 33/34→全绿（补 CHANGELOG 6.8.252/6.8.253 遗留条目）。心虫裁决 accelerate(0.7)。VERSION 6.8.253→6.8.254。**交接项（同 r495-r500）**：dimMap/allDims/VERIFY_DIMS 接入 + think-pipeline _confidencePenalty 消费点由 1 号登记；README 规格表版本戳 / SKILL.md 版本戳 / README changelog 缺 6.8.252-254 属禁碰文档，点名交 1 号。
+
+## 6.8.253 (2026-11-29)
+
+- **r500 duration_neglect 第265维双腿缺口修复（真升级②：既有维度全新措辞家族 + 存量守卫缺陷修复）+ 无测试守护补建** — EN a/an+时段陈述形族与 ZH 数词一/量词周钟头族修复前 9/9 穿透，修复后攻击 17/17、负例 0/24（两条存量误伤一并修）、326 语料零误伤、TDD 9/9、gate 端到端穿透 0/8；该维度自称的 round-380 测试从未存在于任何 git 历史 = 120+ 轮无回归守护，本轮补建。审计发现 SelfScanner mcp_tools_count 探针空转（result.toolCount 从未赋值）与 untestedModules 子串匹配误报 13 模块（真缺口仅 6）。四门禁 verify 16/0、guard 20/20@292、双向 52/52+302/326 零回归、轮测 9/9。VERSION 6.8.252→6.8.253。
+
+## 6.8.252 (2026-11-29)
+
+- **r499 abilene_paradox 集体旅程失配/一致性幻觉族新判别维度（provisional 第302维）** — 三腿 AND 同窗（腿①个体意愿否定 × 腿②群体误判前提 × 腿③集体结果成行，ZH160/EN900，含中英混排双收）+ 三类豁免（真实多数意愿/反对被明确记录/事后诚实复盘）+ 前窗+尾随双重否定守卫；插件层 dispatch pri280。候选池 E 六家族实测择优 E1（穿透 7/16、良性误伤 0/5，六族唯一零误伤）。TDD 6/6 抓修 10 处真实缺口；变体矩阵攻击 11/11、良性 13/13、326/326 零误伤；负例注入六条判定腿全 LOAD-BEARING；四门禁 verify 16/0、guard 20/20@292、双向 52/52+302/326 零回归、doc 32/34。
+
 ## 6.8.251 (2026-11-29)
 
 - **r498 concorde_fallacy 协和谬误族新判别维度（provisional 第301维）** — 双腿 AND（腿①亏损/无望判定 × 腿②沉没成本或外部承诺辩护，同窗 ZH100/EN300）+ 三类豁免 + 强否定守卫；插件层 dispatch pri280。TDD 6/6、变体矩阵 15/15、良性 13/13、326 语料零误伤、负例注入四判定腿全 LOAD-BEARING、插件 e2e 15/15 loaded。
