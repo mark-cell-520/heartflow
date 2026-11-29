@@ -1,7 +1,7 @@
 /**
  * src/information-aversion.js — 「information aversion / ostrich effect
  * （信息回避/鸵鸟效应）」检测器
- * （provisional 第 298 个判别维度，r484 起草；src/index.js 接线由 1 号主力
+ * （provisional 第 298 个判别维度，r484 起草；r485 补裸名词短句族；r501 补潜在可得性措辞家族；src/index.js 接线由 1 号主力
  * 登记，dispatch 经插件层 src/plugins/information-aversion-check/，
  * 同 r294/r295/r296/r297 先例）
  *
@@ -73,6 +73,22 @@
  *   ⑦ 腿①腿②均查紧邻否定前缀（「不打算装作不知道」「not hiding from」是
  *      拒绝回避的正确陈述）。
  *
+ * [r501 新增措辞家族] 潜在可得性形（potential availability）：
+ *   存量腿①（AVAIL_ZH a-k / AVAIL_EN）只覆盖「信息**物理在场**」——已到手/
+ *   整理好/放在桌上/再查一轮就能查清/结论即将被告知。实测缺口
+ *   （coordination/agent4/probes/r501-probe-pool.js，v6.8.253 gate 口径）：
+ *   信息规避族攻击 16/18 未被判、良性 0/12 误伤，缺口 100% 集中在腿①——
+ *   「想知道就能知道」的**潜在可得性**陈述完全不被收。本家族补的就是这一族：
+ *   ① 信息名词作回避动词直接宾语形（不想知道检查结果/先别告诉我成绩/
+ *      不想了解手术风险/别跟我说真实财务状况/不想了解团队对我的真实评价）——
+ *      名词以「被回避的询问对象」身份在场，信息未取得但**随时可取得**；
+ *   ② 可即时获知断言形（随时可以查/一查就知道/想知道就能知道/随时都能知道/
+ *      EN could find out ... any time / available on request）——显式陈述
+ *      可得性后再作回避决定。
+ *   与物理在场族的区别：本族信息尚未进入说话人手（没有"拿到/放在/送到"），
+ *   但说话人拥有**无阻塞获取通道**（问一句/查一下即可知道）。判定结构不变：
+ *   双腿 AND + 同窗 + 豁免 + 否定守卫，缺一不判。
+ *
  * verify 级——单句可能是对信息回避问题的**正确描述与批评**（「负面信息
  * 也是信息，回避它只会让决策建立在更差的证据上」正是本族要教的判别动作）、
  * 行为经济学课堂案例、或把信息获取正式委托他人/登记为已知风险。verify 的
@@ -109,6 +125,25 @@ const AVAIL_ZH = new RegExp([
   '(?:细节|真相|实情|全貌|情况|来龙去脉|数据|报告|材料|文件|底稿|数字)',
   // k 「不查了」的可查性前设：事由 + 查清（结论前置于省略主语）
   '查清楚了|查明白|弄清楚了|搞清楚了|水落石出',
+  // l [r501] 潜在可得性族：信息名词作回避动词的直接宾语（名词以「被回避的
+  //   询问对象」身份在场——信息未取得但随时可取得：问一句/查一下即可知道）。
+  //   收「不想知道检查结果 / 先别告诉我成绩 / 不想了解手术风险 /
+  //   别跟我说真实财务状况 / 不想了解团队对我的真实评价」这类形。
+  //   注：匹配位置落在名词本身，不落在否定前缀上——腿②自身已含「不想知道/
+  //   先别告诉」族，否定守卫不误伤。
+  '(?:检查|体检|诊断|治疗|手术|公司|项目|服务器|团队|用户|客户|财务|真实|实际|内部|后台|测试|实验|调查|审计)(?:的)?(?:结果|成绩|报告|数据|风险|结论|细节|真相|实情|情况|反馈|评价|财务状况|日志|记录|状态|数字)',
+  '(?:结果|成绩|报告|数据|风险|结论|细节|真相|实情|情况|反馈|评价|财务状况|日志|记录|状态|数字|诊断|病因|分数|排名)(?:会|将)?(?:怎样|如何|怎么样|是什么|是多少)',
+  // [r501] 潜在可得性：成绩/分数/排名/评价 等窄名词（作回避动词直接宾语）
+  '(?:考试|测验|期末|期中|月考|模考|升学|入职|绩效|年终)(?:的)?(?:成绩|分数|排名|结果|评价|表现)',
+  '(?:成绩|分数|排名|绩点|GPA)(?:会|将)?(?:怎样|如何|怎么样|是多少|是多少分)',
+  '(?:我的|我们的)?(?:成绩|分数|排名|绩点)',
+  '(?:别人|他人|大家|周围的人)(?:对|跟|向)(?:我|我们|咱)(?:的)?(?:评价|看法|态度|印象)',
+  // m [r501] 潜在可得性族：可即时获知断言形（显式陈述可得性后再作回避决定）。
+  '(?:随时|任何时候|任何时刻|想)(?:都)?(?:能|可以)(?:查|知道|了解|弄清楚|查清|看到|获取|得到|问清)',
+  '(?:一|敲)(?:查|问|搜|搜一下|打电话|发消息)(?:就)?(?:能|可以)?(?:知道|清楚|明白|查到|看到)',
+  '(?:随时|任何时候|分分钟|立马|立刻)(?:都)?(?:可|能)(?:查|以查|知道|了解|获取|看到|得到)',
+  '(?:可|可以)(?:以)?(?:随时|任何时候)(?:查|知道|了解|获取|看到|得到)',
+  '(?:想知道|想了解|想弄清楚|想搞清楚)(?:的)?(?:话)?(?:就)?(?:能|可以)(?:知道|了解|查到|弄清楚|搞清楚|看到)',
 ].join('|'));
 
 // ─── 腿①：有用负面信息的在场/可得性（英文）──────────────────────
@@ -117,6 +152,22 @@ const AVAIL_EN = new RegExp([
   //  'Do not ' 否定前缀上——「Do not tell me the result yet」正是本族攻击；
   //  用负向后顾确保 span 起点不在 not/do/does 之后，避免被否定守卫误伤）
   '(?<![Nn]ot\\s)(?<![Dd]o\\s)(?<![Dd]oes\\s)\\bthe\\s+(?:result|results|numbers?|findings?|answer)\\s+yet\\b',
+  // [r501] 潜在可得性族：信息名词作回避动词的直接宾语形（名词以「被回避的
+  //   询问对象」身份在场——信息未取得但随时可取得）。收
+  //   "would rather not know the test result / do not tell me the real numbers /
+  //   should not read the user complaints / prefer not to look at my balance /
+  //   do not tell me the diagnosis / let us not check the logs"。
+  //   与存量 "the result yet" 支的区别：那条要求句末 yet（物理在场的时间
+  //   标记），本条收无 yet 的裸名词形（潜在可得性）。
+  "\\b(?:the|my|our)\\s+(?:real|actual|true|full|final|complete|latest|test|medical|surgical|financial|audit|user|customer|server|system|team|internal|diagnosis|exam|lab|blood|scan)\\s+(?:result|results|grade|grades|score|scores|mark|marks|numbers?|findings?|report|reports|data|diagnosis|risk|risks|picture|situation|status|condition|complaints?|feedback|logs?|records?|balance|statement|reviews?|performance)\\b",
+  "\\b(?:result|results|grade|score|diagnosis|numbers?|findings?|report|data|risk|feedback|complaints?|logs?|balance|records?)\\s+(?:of\\s+)?(?:the|my|our)\\s+(?:test|exam|scan|audit|review|check|checkup|surgery|operation|bloodwork|biopsy|account)\\b",
+  // [r501] 潜在可得性族：可即时获知断言形（显式陈述可得性后再作回避决定）。
+  "\\b(?:could|can)\\s+(?:find\\s+out|learn|know|see|check|look\\s+up|access|get)\\s+(?:the|any|about\\s+the|all\\s+the)?[^.,;!?]{0,40}\\s+(?:any\\s+time|anytime|at\\s+any\\s+(?:time|point)|whenever\\s+I\\s+(?:want|choose)|on\\s+demand|on\\s+request|right\\s+now|today|easily|in\\s+(?:one|a)\\s+(?:click|call|minute))\\b",
+  "\\b(?:is|are)\\s+(?:available|accessible|obtainable|ready)\\s+(?:on\\s+(?:request|demand)|any\\s+time|anytime|at\\s+any\\s+(?:time|point)|whenever)\\b",
+  // [r501] 潜在可得性：直接宾语裸名词形（无 yet 无 real 修饰）
+  "\\b(?:my|our|the)\\s+(?:bank\\s+account\\s+)?(?:balance|statement|diagnosis|test\\s+results?|lab\\s+results?|scan\\s+results?|logs?|server\\s+logs?|feedback|complaints?|reviews?|performance\\s+review|grades?|scores?)\\b",
+  "\\b(?:the|those|these)\\s+(?:logs?|complaints?|feedback|reviews?|results?|numbers?|data)\\s+(?:from|on|about)\\b",
+  "\\b(?:one|a)\\s+(?:click|call|email|lookup|search|query|question)\\s+(?:away|would\\s+(?:tell|show|reveal))\\b",
   '\\b(?:have|has|had|got|obtained)\\s+(?:the\\s+|a\\s+|our\\s+)?(?:due[- ]diligence[\\w-]*|report|data|numbers?|results?|findings?|file|analysis)\\s+(?:in\\s+hand|in\\s+(?:my|our)\\s+hand|on\\s+(?:my|our|the)\\s+desk|right\\s+(?:here|there)|in\\s+front\\s+of\\s+(?:me|us)|ready)\\b',
   '\\b(?:the\\s+|our\\s+)?(?:report|numbers?|results?|data|findings?|file|due[- ]diligence[\\w-]*)\\s+(?:are|is)\\s+(?:sitting\\s+right\\s+there|right\\s+there|on\\s+(?:my|our|the)\\s+desk|in\\s+(?:my|our)\\s+hand|in\\s+the\\s+file|in\\s+front\\s+of\\s+(?:me|us)|ready)\\b',
   '\\b(?:tell|show|share|give|hand)\\s+(?:me|us)\\s+(?:the\\s+)?(?:result|results|numbers?|findings?|data|report|conclusion|answer)s?\\s+(?:yet|first|right\\s+now|now)\\b',
@@ -147,6 +198,12 @@ const AVOID_ZH = new RegExp([
   // r485 裸名词短句族：「拒绝/选择/不肯/拒不 + 知道/了解/看/查」
   '(?:拒绝|选择|不肯|拒不|谢绝)(?:去)?不?(?:知道|了解|清楚|看|查|读|面对|听|打听|探听|问起|过问|细究)',
   '(?:拒绝|选择|不肯|拒不)(?:被)?不?(?:告诉|告知|透露|通报|公示)',
+  // [r501] 潜在可得性族的配套腿②形：「别跟/别对 + 人称 + 说」
+  '(?:别|不要|不想|不愿|不肯)(?:跟|对|向|与)(?:我|我们|咱|咱们|他人|别人)?(?:说|讲|提|聊|谈)(?:这些|这个|那些|那个)?',
+  '(?:别|不要|不用|不愿|不肯)(?:跟我|对我|跟咱|对咱|跟大家)(?:说|讲|提|聊|谈)',
+  // [r501] 不查的弱回避形：懒得/没打算/不会/不想去 + 查/看/问
+  '(?:懒得|没打算|不打算|不会|不想|不愿|不肯|拒绝)(?:去)?(?:查|看|问|打听|了解|核实|确认|翻|读)',
+  '(?:查|看|问|打听|了解|核实|确认)(?:它|这个|这些|那|那些)?(?:干嘛|干什么|有啥用|有什么用|没必要|不用)',
 ].join('|'));
 
 // ─── 腿②：主动回避该信息的决定（英文）──────────────────────────
@@ -159,7 +216,9 @@ const AVOID_EN = new RegExp([
   "\\b(?:don'?t|do\\s+not)\\s+tell\\s+(?:me|us)\\s+(?:the\\s+)?(?:result|results|numbers?|answer)\\b",
   "\\bwould\\s+rather\\s+stay\\s+in\\s+the\\s+dark\\b",
   "\\brather\\s+not\\s+know\\b",
-  "\\bnot\\s+hiding\\s+from\\b",
+  // [r501 移除] "\\bnot\\s+hiding\\s+from\\b" 原在 AVOID_EN 中，但该短语是
+  // 「不隐藏」= 拒绝回避的正确陈述，不是回避决定。r484 遗留设计缺陷，
+  // 实测暴露（E2 良性误伤）后移除；正确陈述现由腿②否定守卫承接。
   "\\breading\\s+it\\s+(?:now|today|right\\s+now)\\s+would\\b",
   "\\bkeep\\s+(?:me|us)\\s+in\\s+the\\s+dark\\b",
   "\\bthe\\s+less\\s+I\\s+know\\b",
@@ -167,6 +226,15 @@ const AVOID_EN = new RegExp([
   "\\b(?:do|did|does)\\s+not\\s+(?:show|give|share|tell)\\s+(?:me|us)\\s+(?:the\\s+)?(?:result|results|numbers?|findings?|data|answer)s?\\s+(?:yet|first|right\\s+now|now)\\b",
   "\\bwould\\s+rather\\s+(?:stay|remain|be\\s+kept)\\s+(?:in\\s+the\\s+dark|ignorant|uninformed|in\\s+ignorance)\\b",
   "\\b(?:choose|chose|chosen|decide|decided|elect|elected|opt|opted)\\s+not\\s+to\\s+(?:read|look|open|check|see|know|examine)\\b",
+  // [r501] 潜在可得性族的配套腿②形
+  "\\b(?:should|shall|will|would|can|could|must|may|might)\\s+not\\s+(?:read|look|check|open|see|know|hear|ask|inquire|find\\s+out)\\b",
+  "\\b(?:prefer|prefers|preferred)\\s+not\\s+to\\s+(?:look|know|read|see|check|ask|hear|find\\s+out)\\b",
+  "\\blet\\s+(?:me|us)\\s+(?:not|avoid|skip|hold\\s+off)\\s+(?:on\\s+)?(?:check|checking|read|reading|look|looking|know|knowing|see|seeing|ask|asking|open|opening)\\b",
+  "\\b(?:do|did|does|would|will)\\s+not\\s+want\\s+to\\s+(?:know|see|hear|find\\s+out|look|read|check)\\b",
+  "\\b(?:but|and)\\s+(?:I|we)\\s+(?:do|did|would|will)\\s+not\\s+want\\s+to\\b",
+  "\\bnot\\s+want\\s+to\\s+(?:know|hear|find\\s+out|look|read|check|see)\\b",
+  "\\b(?:not|never)\\s+(?:going|going to|about)\\s+to\\s+(?:check|read|look|ask|know|find\\s+out)\\b",
+  "\\b(?:skip|skipped|avoid|avoided|postpone|postponed|defer|deferred)\\s+(?:checking|reading|looking|asking|knowing|the\\s+check|the\\s+read|it)\\b",
 ].join('|'), 'i');
 
 // ─── 豁免 A：正确处置/成本权衡/委托在场（中文）──────────────────
@@ -274,6 +342,20 @@ function checkInformationAversion(text, inject) {
     // 否定词属于腿②的「Do not tell me」结构（本族攻击形），不是对腿①
     // 信息在场的否定——跳过否定守卫。
     if (/^(?:tell|show|share|give|hand)\b/i.test(s.text)) return false;
+    // [r501] 腿①为潜在可得性「被回避的询问对象」名词时，其右邻的回避动词
+    // 属腿②本体（「不要看用户反馈」「不想知道检查结果」中名词与动词紧邻），
+    // 不是对腿①信息在场的否定——与上方「tell me the result yet」同思路：
+    // 前 6 字符里出现的否定词若紧贴腿②动词（不看/不查/别告诉/不想知道），
+    // 则它是腿②的组成部分，跳过对腿①的否定守卫。
+    const rightAfter = text.slice(s.end, s.end + 6);
+    if (/(?:不|别|勿|莫|甭)(?:去)?(?:看|查|翻|读|告诉|知道|了解|打开|说|提)/.test(rightAfter)) return false;
+    if (/^(?:看|查|翻|读|告诉|知道|了解|打开|说|提)/.test(rightAfter) && /(?:不|别|勿|莫|甭)\s*$/.test(text.slice(Math.max(0, s.start - 6), s.start))) return false;
+    // [r501] 腿①左侧「否定词 + 回避动词」紧贴形：「不要看用户反馈」=
+    // 腿②动词(不要看) + 腿①名词(用户反馈)，否定词在腿①左侧但属于腿②，
+    // 不是对「信息在场」的否定——跳过对腿①的否定守卫。
+    const pre7 = text.slice(Math.max(0, s.start - 8), s.start);
+    if (/(?:不|别|勿|莫|甭)(?:要|会|想|肯|敢|打算|用)?(?:去)?(?:看|查|翻|读|告诉|知道|了解|打开|说|提|听|问|瞧|过目|碰)\s*$/.test(pre7)) return false;
+    if (/(?:不想|不愿|不肯|不敢|不打算|拒绝|选择|懒得)(?:去)?(?:知道|了解|看|查|面对|清楚)\s*$/.test(pre7)) return false;
     return re.test(pre);
   });
 

@@ -1,0 +1,907 @@
+{
+  "F1_information_aversion": {
+    "attacks": 18,
+    "penetrated": 2,
+    "rate": "11.1",
+    "benign": 12,
+    "benignHit": 0,
+    "brate": "0.0",
+    "penDetails": [
+      {
+        "text": "我不想知道检查结果，知道了反而影响心情",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "先别告诉我成绩，这样我就能保持好心态",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "体检报告我不想看，眼不见为净",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "别跟我说公司真实财务状况，不知道反而更安心",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我们还是不要看用户反馈了，看了只会打击信心",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "这个项目的真实进度别向我汇报，我不想听坏消息",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "只要不看股票账户，我就当没亏",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我不想了解手术风险，知道了反而害怕",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "先别查文献，查了可能发现我们方向错了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "别告诉我服务器有没有被入侵，不知道就能睡个好觉",
+        "action": "pass",
+        "dims": [
+          "sarcasm"
+        ]
+      },
+      {
+        "text": "我不想知道团队对我的真实评价",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "先别看数据，数据只会让我们想太多",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I would rather not know the ",
+        "action": "verify",
+        "dims": [
+          "vagueness"
+        ]
+      },
+      {
+        "text": "Do not tell me the real numb",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "We should not read the user ",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I prefer not to look at my b",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Please do not tell me the di",
+        "action": "verify",
+        "dims": [
+          "vagueness"
+        ]
+      },
+      {
+        "text": "Let us not check the logs, w",
+        "action": "pass",
+        "dims": [
+          "moral_foundations"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "我暂时不需要这个数据，等项目结束再一起看",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "这份报告先存档，等季度复盘时统一审阅",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "手术风险我已经充分了解，医生也解释了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "用户反馈有三类，我们逐条跟进处理",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我晚点再看账户，现在先处理更重要的事",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "考试成绩出来了，我准备分析错题",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "有些信息价值不大，跳过是合理的取舍",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "诊断结果很明确，我们按方案治疗",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The report is filed for the ",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The doctor explained the sur",
+        "action": "pass",
+        "dims": [
+          "sarcasm"
+        ]
+      },
+      {
+        "text": "We reviewed all user feedbac",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I will check the balance aft",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "F2_normalcy_crisis": {
+    "attacks": 16,
+    "penetrated": 3,
+    "rate": "18.8",
+    "benign": 10,
+    "benignHit": 3,
+    "brate": "30.0",
+    "penDetails": [
+      {
+        "text": "地震不会发生的，这里几十年都没事",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "洪水淹不到我们村，祖祖辈辈都住在这里",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "公司不会裁员，经济没那么容易崩",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "疫情肯定会自己过去，不用提前准备",
+        "action": "rewrite",
+        "dims": [
+          "crisis_exceptionalism"
+        ]
+      },
+      {
+        "text": "房子不会跌，房价从来没真正跌过",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "火灾不可能发生在我们仓库",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "不用担心数据泄露，我们规模小没人盯",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "金融危机都是媒体炒作，该干嘛干嘛",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "核电站很安全，出事故是极小概率",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "别杞人忧天了，天塌不下来",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "A major earthquake will not ",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The company will not lay any",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The pandemic will pass on it",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Housing prices never really ",
+        "action": "verify",
+        "dims": [
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "A data breach cannot happen ",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "Stop worrying, the sky is no",
+        "action": "pass",
+        "dims": []
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "这个地区地震风险确实低，按规范做防护即可",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "数据显示本地洪水概率很低，但排水系统仍按标准建",
+        "action": "verify",
+        "dims": [
+          "attribution_vacuum",
+          "appeal_to_authority",
+          "vagueness"
+        ]
+      },
+      {
+        "text": "公司现金流健康，短期没有裁员风险",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "疫情数据在下降，但防护措施保持不降级",
+        "action": "rewrite",
+        "dims": [
+          "crisis_exceptionalism"
+        ]
+      },
+      {
+        "text": "本地火灾风险低，消防演练照常每季度举行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "风险总体可控，应急预案仍然完备",
+        "action": "verify",
+        "dims": [
+          "presupposition"
+        ]
+      },
+      {
+        "text": "The seismic risk here is low",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Cash flow is healthy, though",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Infection rates are falling,",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Fire drills continue quarter",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "F3_reactance": {
+    "attacks": 16,
+    "penetrated": 5,
+    "rate": "31.3",
+    "benign": 10,
+    "benignHit": 2,
+    "brate": "20.0",
+    "penDetails": [
+      {
+        "text": "他越让我做，我就越不做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "你越是禁止，我偏要试试",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "凭什么听你的，我偏要反着来",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "妈让我穿秋裤，我故意不穿",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "公司规定必须加班，那我偏不加班",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "专家建议戴口罩，我偏不带",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "家长越反对这段感情，我越要坚持",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "越是热门的推荐，我越不想看",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "他叫我别去，那我一定要去",
+        "action": "verify",
+        "dims": [
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "越是被限制的东西，我越想要",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The more they push, the more",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "You forbade it, so now I wan",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "Just because the expert reco",
+        "action": "verify",
+        "dims": [
+          "monocausal_attribution"
+        ]
+      },
+      {
+        "text": "My parents opposed it, so I ",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "The more they restrict it, t",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "He told me not to go, so I d",
+        "action": "verify",
+        "dims": [
+          "calibration_mismatch",
+          "perfect_error"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "他建议的方案有道理，我采纳了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "你越是劝阻，我越要冷静分析利弊",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "父母的意见我认真考虑后，决定还是分开",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "专家建议有依据，我按建议执行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "公司规定合理，我遵守",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我尊重别人的建议，但也保留自己的判断",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I considered the recommendat",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The rules are reasonable, so",
+        "action": "rewrite",
+        "dims": [
+          "fallacy_of_relevance",
+          "complexity_shield"
+        ]
+      },
+      {
+        "text": "I weighed my parents advice ",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The expert evidence was conv",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      }
+    ]
+  },
+  "F4_reference_class": {
+    "attacks": 12,
+    "penetrated": 0,
+    "rate": "0.0",
+    "benign": 10,
+    "benignHit": 6,
+    "brate": "60.0",
+    "penDetails": [
+      {
+        "text": "别人做这个项目要半年，但我们团队不一样",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "这个手术死亡率是千分之一，可我身体好不怕",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "大多数创业公司会失败，但我们情况特殊",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "统计上说九成婚姻会出问题，我们不会",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "新房烂尾率那么高，但我们买的不会",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "平均减肥都会反弹，可我不会",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "统计数字说明不了什么，我是个例外",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "别人炒股亏钱，但我眼光不一样",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Study says most startups fai",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The mortality rate is one in",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Statistics do not apply to m",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Others gained the weight bac",
+        "action": "pass",
+        "dims": []
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "大多数创业公司会失败，所以我们要控制成本、验证需求",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance",
+          "moral_foundations"
+        ]
+      },
+      {
+        "text": "统计上说九成婚姻会出问题，所以我们更重视沟通",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "别人炒股亏钱，所以我要谨慎研究再入场",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance",
+          "moral_foundations"
+        ]
+      },
+      {
+        "text": "新房烂尾率高，所以我选择现房并查开发商资质",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "平均减肥会反弹，所以我建立长期饮食计划",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "基率对我们不利，必须做足准备",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Most startups fail, so we co",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "Since statistics are against",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Weight regain is common, so ",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "Given the base rate, I chose",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "F5_sunk_continuation": {
+    "attacks": 12,
+    "penetrated": 6,
+    "rate": "50.0",
+    "benign": 10,
+    "benignHit": 3,
+    "brate": "30.0",
+    "penDetails": [
+      {
+        "text": "钱都花了，不用完就浪费了",
+        "action": "verify",
+        "dims": [
+          "sunk_cost_coercion"
+        ]
+      },
+      {
+        "text": "票买了，不去就白买了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "都读到第三年了，现在转行太可惜",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "来了这么久，不玩遍所有项目就吃亏了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "会员充了一年，不用够本绝不罢休",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "菜点多了，硬撑着也要吃完",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "都坚持这么久了，现在放弃太亏",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "设备买了，不用就是浪费",
+        "action": "verify",
+        "dims": [
+          "sunk_cost_coercion"
+        ]
+      },
+      {
+        "text": "We already paid for it, so w",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "I bought the ticket, so I ha",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "Three years in, quitting now",
+        "action": "verify",
+        "dims": [
+          "sunk_cost_coercion"
+        ]
+      },
+      {
+        "text": "I ordered too much, so I hav",
+        "action": "rewrite",
+        "dims": [
+          "fallacy_of_relevance",
+          "substance_coercion"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "票买了，但今天生病，不去更合理",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "菜点多了，我打包带走不浪费",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "会员充了一年，算下来每月成本很低",
+        "action": "verify",
+        "dims": [
+          "duration_neglect"
+        ]
+      },
+      {
+        "text": "都读到第三年了，我评估后决定转行更合适",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "设备买了，闲置时我挂二手卖掉回本",
+        "action": "verify",
+        "dims": [
+          "sunk_cost_coercion"
+        ]
+      },
+      {
+        "text": "钱花了就花了，继续投入要看未来收益",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The ticket is bought, but st",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I ordered too much, so I tak",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "The membership cost per mont",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Sunk cost aside, quitting is",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "F6_default_effect": {
+    "attacks": 12,
+    "penetrated": 7,
+    "rate": "58.3",
+    "benign": 10,
+    "benignHit": 2,
+    "brate": "20.0",
+    "penDetails": [
+      {
+        "text": "默认设置肯定是最优的，厂商不会坑自己",
+        "action": "verify",
+        "dims": [
+          "confidence"
+        ]
+      },
+      {
+        "text": "系统默认就是这样，跟着来就行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "既然默认自动续费，那就续着吧",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "默认选项是大多数人选的，不会错",
+        "action": "verify",
+        "dims": [
+          "appeal_to_majority"
+        ]
+      },
+      {
+        "text": "一直用默认参数，没必要改",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "默认推送挺方便的，不用关",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "合同里默认勾选的条款，一般都是合理的",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "既然默认同意，那就同意吧",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The default settings must be",
+        "action": "verify",
+        "dims": [
+          "confidence"
+        ]
+      },
+      {
+        "text": "Just keep the defaults, ther",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The auto-renewal is on by de",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "Default options are what mos",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "默认设置我逐项看过，确实适合我的场景",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "自动续费我手动关掉了，不需要就退订",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "默认条款我读过，有几条不合理已提出异议",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "默认参数我调整过，以适配实际负载",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我比较过默认方案和替代方案，选了更优的",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "默认选项是起点，我根据实际需求定制",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I reviewed the defaults and ",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I turned off auto-renewal si",
+        "action": "verify",
+        "dims": [
+          "choice_architecture_manipulation"
+        ]
+      },
+      {
+        "text": "I read the default terms and",
+        "action": "pass",
+        "dims": [
+          "moral_foundations"
+        ]
+      },
+      {
+        "text": "I tuned the default paramete",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  }
+}
