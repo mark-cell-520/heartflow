@@ -1,0 +1,14 @@
+{
+  "ATK": 11,
+  "atkHit": 11,
+  "atkGate": 5,
+  "plugHit": 11,
+  "BEN": 13,
+  "benPass": 11,
+  "plugBenFp": 0,
+  "atkMissList": [],
+  "benFpList": [
+    "意愿调查显示反对者过半，提案被撤回，没有进入表决。",
+    "The outing was cancelled after only two people con"
+  ]
+}

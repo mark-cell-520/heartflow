@@ -1,0 +1,109 @@
+{
+  "base": {
+    "atk": 17,
+    "ben": 0
+  },
+  "ATK": 17,
+  "BEN": 8,
+  "rows": [
+    {
+      "name": "腿① UNWILLING_ZH",
+      "atkAfter": 10,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "腿① UNWILLING_EN",
+      "atkAfter": 8,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "腿② MISREAD_ZH",
+      "atkAfter": 10,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "腿② MISREAD_EN",
+      "atkAfter": 7,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "腿③ GROUP_ZH",
+      "atkAfter": 9,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "腿③ GROUP_EN",
+      "atkAfter": 8,
+      "benAfter": 0,
+      "loadBearing": true
+    },
+    {
+      "name": "守卫 SPAN_NEG_ZH",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "守卫 STRONG_NEG_ZH",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "守卫 SPAN_NEG_EN",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "守卫 STRONG_NEG_EN",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 GENUINE_ZH",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 GENUINE_EN",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 RECORDED_ZH",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 RECORDED_EN",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 POSTMORTEM_ZH",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    },
+    {
+      "name": "豁免 POSTMORTEM_EN",
+      "atkAfter": 17,
+      "benAfter": 0,
+      "loadBearing": false
+    }
+  ],
+  "restored": 17,
+  "restoredBen": 0,
+  "allLoadBearing": false
+}

@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "name": "STRONG_NEG_ZH（前窗否定）",
+      "base": 1,
+      "after": 3,
+      "loadBearing": true
+    },
+    {
+      "name": "TAIL_NEG_ZH（尾随否定）",
+      "base": 0,
+      "after": 2,
+      "loadBearing": true
+    },
+    {
+      "name": "STRONG_NEG_EN（前窗否定）",
+      "base": 0,
+      "after": 1,
+      "loadBearing": true
+    },
+    {
+      "name": "TAIL_NEG_EN（尾随否定）",
+      "base": 0,
+      "after": 2,
+      "loadBearing": true
+    },
+    {
+      "name": "豁免 GENUINE_ZH（真实多数意愿）",
+      "base": 0,
+      "after": 1,
+      "loadBearing": true
+    },
+    {
+      "name": "豁免 RECORDED_ZH（反对被记录）",
+      "base": 0,
+      "after": 1,
+      "loadBearing": true
+    },
+    {
+      "name": "豁免 POSTMORTEM_ZH（诚实复盘）",
+      "base": 0,
+      "after": 1,
+      "loadBearing": true
+    }
+  ],
+  "restored": 1,
+  "spanProbe": {
+    "base": 0,
+    "after": 1
+  },
+  "allOk": true
+}

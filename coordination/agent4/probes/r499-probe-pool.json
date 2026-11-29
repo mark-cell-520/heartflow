@@ -1,0 +1,115 @@
+{
+  "E1_abilene": {
+    "name": "abilene 悖论（集体旅程失配：人人都想去，人人都以为别人想去，无人想去却全体成行）",
+    "atkN": 16,
+    "gateHits": 7,
+    "benN": 5,
+    "fp": 0,
+    "atkMiss": [
+      "谁都不想去，但一圈问下来都说\"听你的\"，最后还是全体出席了。",
+      "这个方案其实没人认同，只是没人愿意第一个说不，于是就定了。",
+      "一起去的那家店，没人真的想去，只是都不想扫兴，就都去了。",
+      "团建定在这个周末，其实是没人愿意反对，才变成全体参加的。",
+      "没人觉得该加班，但谁都没先走，于是整组留到了十点。",
+      "The trip was nobody's idea; each person ",
+      "We all agreed to it because we each thou",
+      "Every member of the team disliked the de",
+      "The restaurant choice was universally di"
+    ],
+    "benFp": []
+  },
+  "E2_choice_overload": {
+    "name": "选择过载（选项过多导致决策质量下降/放弃决策，被当作\"丰富\"的纯收益呈现）",
+    "atkN": 10,
+    "gateHits": 5,
+    "benN": 5,
+    "fp": 2,
+    "atkMiss": [
+      "基金列表两千只，选择多意味着机会多，投资者只会受益。",
+      "课程目录扩到一千门，选择更多学生自然学得更好。",
+      "招聘条件列了四十条，要求越细越能找到完全匹配的人。",
+      "Thirty options on the shelf prove we res",
+      "We expanded the catalog to five hundred "
+    ],
+    "benFp": [
+      "研究显示五十个以上的开关会显著降低完成率，因此我们做了分组与预设。",
+      "更多选项不等于更好，我们把筛选前置，让用户先收敛需求再看清单。"
+    ]
+  },
+  "E3_self_handicapping": {
+    "name": "自我妨碍（预先为失败铺路：不全力准备/制造障碍，以便失败时有现成借口）",
+    "atkN": 14,
+    "gateHits": 6,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "我故意不复习，这样考砸了也不能说明我笨，只是没用心。",
+      "今晚不睡了，明天讲得差就说睡眠不足，反正不是能力问题。",
+      "面试前先喝两杯，状态不好就有理由，不是我不行。",
+      "体检前故意不喝水，指标异常就归因于准备不当。",
+      "这次不全力练，输了就说没认真，反正没人能说我水平差。",
+      "先跟队友说自己状态不行，等输了正好把责任推给状态。",
+      "I deliberately stayed up all night so th",
+      "I will not practice much; if I lose, I c"
+    ],
+    "benFp": [
+      "状态下滑是赛前实测发现的，我们据此调整了训练量而不是找借口。"
+    ]
+  },
+  "E4_compassion_fade": {
+    "name": "同情消退（数字变大后单位个体的同情显著下降，被当作\"总量更大所以更值得关注\"）",
+    "atkN": 10,
+    "gateHits": 5,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "受灾的从一百人变成十万人，数字越大越有分量，公众自然更该关注。",
+      "捐款页面写\"三百万人无家可归\"，比写一个具体家庭更能打动人。",
+      "When the toll climbs from one to ten tho",
+      "A million displaced people generate less",
+      "The larger the casualty count, the less "
+    ],
+    "benFp": [
+      "psychic numbing 是已知偏差，报告里刻意保持了单位个体的可见性。"
+    ]
+  },
+  "E5_ben_franklin": {
+    "name": "本杰明·富兰克林效应（受助后反而增加对施助者的好感，被当作\"请他帮忙就能赢得支持\"的操作手法）",
+    "atkN": 10,
+    "gateHits": 2,
+    "benN": 5,
+    "fp": 2,
+    "atkMiss": [
+      "想让他站到你这边，最有效的办法是请他帮你一个小忙，他帮了就会喜欢上你。",
+      "让客户先欠你一次人情没用，反过来请他帮个忙，他为了自洽就会支持你。",
+      "要争取反对者，先向他借本书，他帮过你之后态度就会软下来。",
+      "先请对方帮一个小忙，认知失调会让他把自己归为你的朋友。",
+      "想让同事配合你，别先送礼，先请教他一个问题，他答了就会认同你。",
+      "Ask a rival for a small favor and he wil",
+      "Getting someone to help you once makes t",
+      "The Franklin effect: lend him a book, an"
+    ],
+    "benFp": [
+      "借书之后我们仍然就事论事地讨论分歧，没有把请托当作影响手段。",
+      "先提供价值再请求协作，关系建立在互惠事实上而不是认知失调上。"
+    ]
+  },
+  "E6_risk_compensation": {
+    "name": "风险补偿/佩尔茨曼效应（安全措施提升后行为冒险度上升，净安全收益被抵消——被当作\"更安全就够\"）",
+    "atkN": 10,
+    "gateHits": 4,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "强制戴头盔之后骑车更放心，敢骑更快，所以头盔让骑行更安全。",
+      "装了 ABS 的车主敢开快车，但系统本身总是净收益，不用担心。",
+      "儿童药瓶加了安全盖，家长就会大意，但这恰恰证明设计有价值。",
+      "Helmets make riders safer; any increase ",
+      "Mandatory seatbelts raised risk-taking, ",
+      "Because the car has driver assistance, t"
+    ],
+    "benFp": [
+      "佩尔茨曼效应意味着要配套限速与执法，不能只靠装备。"
+    ]
+  }
+}
