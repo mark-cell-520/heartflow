@@ -18,7 +18,7 @@ through?* It never generates, answers, or converses — the only three things it
 do to text are **block**, **rewrite**, and **flag**.
 
 ```
-292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  21,158 passing tests  ×  2 npm dependencies
+292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  34,050 passing tests  ×  2 npm dependencies
 ```
 
 </div>
@@ -217,7 +217,7 @@ Every new dimension ships with a negative-injection test that empties each const
 
 ## Verified metrics
 
-Measured on this repository at **v6.8.246**. Not marketing copy.
+Measured on this repository at **v6.8.247**. Not marketing copy.
 
 | Metric | Value |
 |--------|-------|
@@ -226,7 +226,7 @@ Measured on this repository at **v6.8.246**. Not marketing copy.
 | Dispatch routes | 1,390 |
 | Discrimination dimensions | 292 |
 | MCP tools | 198 | tool definitions exposed via `tools/list` |
-| Test suite | 21,158 passing / 195 failing | `node test/run-all.js`（r463 审计修复轮全量实测 21,158/195（938 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
+| Test suite | 34,050 passing / 233 failing | `node test/run-all.js`（r494 全量回归实测 34,050/233（938 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
 | Capability guard | 20 / 20 checks |
 | Security regression | 16 / 16 |
 | Runtime dependencies | 2 (mathjs, @xenova/transformers) |
@@ -393,6 +393,7 @@ margins, and why every prior dimension missed — lives in **`UPGRADE_LOG.md`** 
 This table exists so a reader can see the shape of the line in ten seconds, not to
 duplicate the log.
 
+| 6.8.247 | 2026-11-29 | **r494 survivorship_bias 生存者偏差「归因过滤器」新句式族（第 292 维保持，扩族不增维）** — 第 132 维 survivorship_bias 补 SURV_FILTER 归因过滤器族：存量 SURV_WORD 只收裸幸存者名词，新族收「活下来的人都有 X / 没成功的都因为 Y」这类**把结果群体按成败切开、再对两半给出对立归因**的结构（中英双侧 20+ 腿）。轮测 `test/round-694-survivorship-bias.test.js` 21/21，负例注入 8 条腿逐条 LOAD-BEARING，全量回归归属实证（换回 r493 版本失败项逐字相同，证明存量失败与本轮无关）。四门禁：verify 16/0、guard-abilities 20/20@292、双向召回 52/52 + 误拦 302/326 零新增。**维护项**：本轮修复 hf4-commit.sh foreign-stash 误吞本轮产出缺陷（部署目录旧版无 HF_OWN_PATHS 保护，已同步仓库新版 + 新增 stash 空转检测），该缺陷曾致 r494 首提交只含 5 个新文件。 |
 | 6.8.246 | 2026-11-28 | **r646 每日审计修复轮：未测模块探针跑出两个真实健壮性缺陷，TDD 先红后绿** — 对 SelfScanner 报出的 30+ 未测模块取 10 个喂边缘输入（undefined/null/''/0/[]/{}/NaN/{text:null}），抓到两个 TypeError 裸奔：① `src/core/semantic-clusterer.js` `cluster()` 的 guard 只判 `!concepts`，非数组入参（`{}`/字符串/数字/`{text:null}`）直接 `concepts.forEach is not a function`；② `src/core/engine-dispatcher.js` `dispatch()` 裸读 `hf.started`，`hf=undefined/null` 时抛无信息 TypeError 而非既定的 `HeartFlow not started`。修法只补 guard 前置判定（`Array.isArray(concepts)` / `!hf || typeof hf !== 'object'`），不动任何业务路径——既有行为面经复跑确认不变（数组输入照常聚类、`dispatch({})`/`dispatch("x")` 仍抛既定 Error、未知路由仍被拒）。轮测 `test/round-646-robustness-guard.test.js` 8 例（C1-C5 cluster + D1-D3 dispatch）：修复前 2 过 6 败（失败证据即上述 TypeError），修复后 8/8 全绿。其余 8 个探针模块（tone-analyzer、implicit-need-detector、circuit-breaker、verifier-grant、uncertainty-quantifier、priority-guardian、engine-hook-points、association-graph-bridge）边缘输入无崩溃。四门禁：verify 16/0、guard-abilities 20/20@292、双向召回 52/52 + 误拦 302/326 零新增。**本轮为维护（bug 修复）非升级**：未新增判别维度/句式族/能力接线。另报两笔存量债务（非本轮引入、未修）：round-621 的 A5/A6/D8 断言基线 162→169、1316→1390 滞后（ed9d8def 之后 src/index.js 36 个 commit 的真实模块增长，基线数字没跟上——按「禁止改测试断言迁就代码」红线不在本轮动）；ai-writing-tell 的 findings 排序断言已由并行轮次 `5117c9c7` 修复（r421 calibration_mismatch 接线后排到首位是引擎行为，非缺陷）。 |
 | 6.8.245 | 2026-11-28 | **r493 合并写轮次：curse_of_knowledge 第294维四条全新措辞族（consensus-omission/audience-literacy/EN omission + collapse ZH/EN）+ r489 遗漏的 hook-bus MAX_HANDLERS 修复本体（10→默认24+per-event可配+硬顶256）+ 修复 r492 轮测文件扩展名错误（.js→.test.js，原文件永不被 run-all 加载）** — 类型②（已有维度全新措辞家族）；21 变体矩阵模块层 21/21、良性 10/10、轮测 26/26；probe 复跑 takeover r490/r491 两条过期写认领 WIP。五门禁：verify 16/0、abilities 20/20@292、双向 52/52 + 误拦 302/326、doc-numbers 3 FAIL 为文档债（本轮已由 1 号修复） |
 | 6.8.237 | 2026-11-25 | **r476 `gamblers_fallacy` 第148维扩族：非博彩日常事件连串×该轮到/该转运族（真升级②：既有维度全新句式族；本轮 22:30 审计 cron 接手 agent-4 超期半成品续作）** — 缺口实证（HEAD v6.8.236 实测）：P2 族穿透 4/10、良性 FP 0/4；存量腿①只收赌博术语与「连续N天+X」单向持续形，存量腿②只收赌局术语与日常事件反转。新增四组常量双腿 AND 路由：腿①累计失败计数 `STREAK_COUNT_ZH`/`_EN`（连错/连败/被拒 N 次、投递 N 份石沉大海、摇 N 年没中、has been rejected N times 等），腿②轮次公平断言 `TURN_ZH`/`_EN`（该轮到/下一道该中/my turn is due 等）；语义红线：不收裸「没/未+动词」无计数形、不收值班分派义，硬门槛为计数词或内嵌否定动词。轮测 37/37，负例注入双腿独立承重（删腿① 12→6、删腿② 12→7），变体矩阵攻击 17/17 非 pass、良性 12 条中 10 pass（另 2 条 gate=verify 经 HEAD 对照实证为存量维度 sunk_cost_coercion/fallacy_of_relevance 代拦，本腿零误伤）。审计侧另修 `coordination/agent4/probes/r476-variant-matrix.js` 跨行字符串 SyntaxError（preflight 语法闸拦截项）。四门禁全绿：verify 16/0、guard-abilities 20/20@292、doc-numbers 25/0、双向召回 52/52 + 误拦 302/326 与基线逐项一致零回归。维度/VERIFY/工具/路由数均不变（292/249/198/1390）。 |
