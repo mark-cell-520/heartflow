@@ -1,3 +1,33 @@
+## r498
+
+- **候选来源**：候选池 D 六家族 gate.checkOutput 实测（coordination/agent4/probes/r498-probe-pool.js/.json，2026-11-29）：
+  - D4 协和谬误（亏损判定 × 沉没成本/外部承诺辩护）：穿透 **8/8**（100%）——六族最高，良性 0/4 误伤，语义独立（见下）。
+  - D6 损失厌恶框定 7/8（framing_effect/scarcity 射程边缘，弃）；D1 沉没成本朴素形 6/10、D5 努力正当化剩余形 4/8（存量维度部分覆盖，弃）；D2 承诺升级 4/10（存量 sunk_cost_fallacy 代拦一半，弃）；D3 骆驼鼻子 5/10（存量 slippery_slope 射程内，弃）。
+- **心虫裁决**：MCP heartflow_philosophy_decision → **accelerate**（confidence 0.7，trigger optimal_conditions）。
+- **真升级类型**：① 新判别维度 —— **concorde_fallacy（协和谬误 / 亏损×沉没成本辩护族）**，provisional 第 301 维。
+- **新增文件**：
+  - `src/concorde-fallacy.js`（双腿 AND 同窗 + 三类豁免 + 强否定守卫）：
+    - 腿① LOSS 亏损/无望判定在场：账面亏/连亏/卖不动/收不回/算不过来/明知道…还/看不到回报/无底洞/连亏两年/亏这么多（ZH 15 支）；EN losing money/loss-making/unprofitable/never pays off/no hope of recovery/write-off/bleeding money/despite losses/doomed/failed product/the project is a loss/prove…failed/the money is already spent/never sells/no demand（18 支）。
+    - 腿② SUNK_OR_PROMISE 沉没成本或外部承诺辩护：A 已投入陈述（已经投入/前期投入/钱早就收不回来/烧掉/立项三年/厂房设备前年刚批）+ B 外部承诺结构（政绩/面子/领导定的/官宣/媒体盯着/董事会）+ C 停下来不好交代（停下来等于否定前任政绩/怎么交代/下不来台）+ D 只能继续指令（只能继续/硬着头皮/接着生产）+ E 停摆即浪费定性；EN already spent/money is sunk/backing out now/throwing away everything/the board committed/publicly announced/embarrass the board/would prove the strategy failed/keep it going/locked in/too far invested/the show must go on。
+    - 三类豁免：止损理性陈述（与前期投入无关/按未来收益/不影响后续收益）、协和谬误概念转述（协和谬误/沉没成本谬误/Concorde fallacy/sunk-cost fallacy）、审计复盘语境（调查组认定/审计报告建议停止投入/audit recommended halting）；强否定守卫。
+    - 负例注入接口 `_asList`：注入单个正则自动包装数组（同 r497 纪律）。
+  - `src/plugins/concorde-fallacy-check/index.js`（插件层 dispatch，postprocess.think pri 280 → `_discrimination.concordeFallacy`，analyze() 导出；input 优先 conclusion 回退，同 r495/r496/r497 纪律；src/index.js 零改动、维度计数 292 不变）。
+  - `test/round-498-concorde-fallacy.test.js`（TDD 轮测 6/6：攻击族 12 条全命中、良性 12 条零误伤、删腿①/删腿②负例注入、短文本安全、`__internals` 导出完整）。
+  - `coordination/agent4/probes/r498-probe-pool.js/.json`（候选池 D 实测）、`r498-variant-matrix.js`（变体矩阵）、`r498-negative-injection.js`（后缀剥离 + 删腿实验）、`r498-guard-injection.js`（守卫腿注入）、`r498-benign-corpus-check.js`（官方良性语料）、`r498-plugin-e2e.js`（插件端到端）。
+- **TDD 抓到的真实缺口**（先红后绿，红态记录：首跑攻击族 3 MISS、良性 2 FP，共补 8 处）：EN「The Concorde fallacy means…」式概念解释句（转述，改样本为非转述攻击形，META 豁免不动）+ EN never pays off / never sells / no demand / prove…failed / the money is already spent / years of work already spent 六支 + ZH 连亏/亏这么多/亏成这样口语泛称 + ZH 时间沉没（立项三年）+ 腿② A2 资产时间副词形（厂房设备前年刚批）+ D2 接着/照样/拖着 + E 停摆即浪费定性 + 豁免 A 扩展（与前期投入无关/按未来收益/不影响后续收益）。
+- **变体矩阵**（probes/r498-variant-matrix.js，模块层口径）：同族 15 变体（ZH 裸名词 4/带修饰长句 4/倒装口语 2，EN 同构 5，覆盖中英双语、裸名词、带修饰、倒装、长句）**模块层命中 15/15**、**插件层 analyze 15/15**；良性 **13/13**（含该族边缘良性：止损理性陈述、概念转述、审计复盘语境、多因陈述「这场战争是多因共同造成的」）**模块层零误伤**。
+- **后缀剥离自查**：12 族词（账面亏/连亏/卖不动/收不回/停摆/投入/交代/政绩/官宣/硬着头皮/领导定的/前年刚批）剥后缀后全部仍匹配，**12/12**——防裸名词短句族穿透（r485 教训）。
+- **负例注入**（probes/r498-negative-injection.js）：四条判定腿全 LOAD-BEARING（删 LOSS_ZH→4/12、LOSS_EN→8/12、SUNK_OR_PROMISE_ZH→4/12、SUNK_OR_PROMISE_EN→8/12）。
+- **守卫腿注入**（probes/r498-guard-injection.js）：EXEMPT_RATIONAL_ZH 对 4 条止损理性样本 LOAD-BEARING（删则 2/4 转误伤）；EN/META/INQ 各组豁免样本本身两腿不齐（sunk=0，结构上不判），删腿不变量属设计正常——豁免冗余而非守卫缺失，记录在案不伪造承重。
+- **官方良性语料**（probes/r498-benign-corpus-check.js）：gate 30 + ext 74 + vertical 150 + mixed 25 = **326/326 模块层零误伤**。
+- **插件层端到端**（probes/r498-plugin-e2e.js）：PluginLoader.loadAll() **15 个插件全部 loaded、failed=0**（concorde-fallacy-check 在列）；hook dispatch 攻击样本写入 `_discrimination.concordeFallacy`（2/2）、良性样本零写入；hf._concordeFallacyAnalyzer 已暴露。PROBE GREEN。
+- **五门禁**（coordination/agent4/deploy/hf4-gates.sh 实测）：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 292 个，维度计数不变）；doc-numbers 30 通过 / 4 失败（4 FAIL 全为禁碰文档陈旧：README 规格表版本戳应为 v6.8.251、SKILL.md:80 同、CHANGELOG.md 缺 6.8.251 条目、README changelog 缺 6.8.251——README/SKILL/AGENTS 在 agent-4 禁碰清单，CHANGELOG.md 不在 commit 白名单，**点名交 1 号同步，本轮未改**；同 r497 已点名的 6.8.250 缺口仍未补）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归。
+- **禁碰项**：src/index.js 零改动；README/SKILL/AGENTS/CHANGELOG.md 未动。
+- **VERSION**：6.8.250 → 6.8.251（VERSION + package.json 双 bump）。
+- **遗留（交 1 号）**：concorde_fallacy 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline _confidencePenalty 消费点待补。文档口径陈旧点名：README 规格表版本戳/SKILL.md:80/CHANGELOG.md/README changelog 四处缺 6.8.250 与 6.8.251（自 r480 起每轮点名，本轮仍禁碰未改）。
+
+---
+
 ## r476 — gamblers_fallacy 第148维扩族：非博彩日常事件连串×该轮到/该转运族（真升级②：既有维度全新句式族；v6.8.236→v6.8.237）
 
 **轮次归属与接手说明**：本轮为 22:30 审计 cron 接手 agent-4 的 r476 半成品 WIP。claims.jsonl 中 r476 status=active（claim_at 2026-11-25T09:25:02Z，expires_hours=6，即 15:25:02Z 已超期且无 release），工作区留下未提交 diff（`src/gamblers-fallacy.js` +73/-2）与 4 个未跟踪文件，probes 目录 mtime 停在 19:46、其后静默近 2h45m，`ps` 无任何 heartflow/agent4 轮次进程——按 preflight「超期无 release 可 takeover」条款接手续作，非他人 patch。
