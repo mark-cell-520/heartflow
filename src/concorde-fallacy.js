@@ -182,16 +182,28 @@ const EXEMPT_RATIONAL_EN = [
 ];
 
 // ─── 豁免 B：概念转述（讨论协和谬误这个概念本身是正确判别）─────
+// [r498 补修] 概念转述豁免不得覆盖「问这个族是否存在」的探询句：
+// 「这是不是协和谬误？」整句带「协和谬误」词，原豁免把探询句也豁免掉
+// （独立打点实测 hit=false——问句恰恰是最需要判别的场景）。修法：概念转述
+// 要求概念词后接概念性谓语（是一种/属于/所谓/常见/典型/教科书式），
+// 且整句不是以「是不是/算不算/是否/吗/呢」收尾的疑问句。
 const META_ZH = [
-  /(?:协和|康康德|concorde)[^。；，,！？]{0,6}(?:谬误|效应|偏见|偏差|陷阱|现象|教训|案例)/,
-  /(?:沉没成本|既投成本)[^。；，,！？]{0,6}(?:谬误|效应|偏见|偏差|陷阱|概念|说法|现象)/,
-  /(?:是一种|是一种常见|属于|所谓|所谓的)[^。；，,！？]{0,8}(?:协和谬误|沉没成本谬误|承诺升级|升级承诺)/,
+  /(?:协和|康康德)[^。；，,！？]{0,6}(?:谬误|效应|偏见|偏差|陷阱)(?:是|属于|是常见|是典型|是教科书式|这一|这种)[^。；，,！？]{0,8}(?:现象|偏差|谬误|陷阱|概念|说法)/,
+  /(?:是一种|是一种常见|属于|所谓|所谓的|典型的|教科书式的)[^。；，,！？]{0,8}(?:协和谬误|沉没成本谬误|承诺升级|升级承诺)/,
+  /(?:沉没成本|既投成本)[^。；，,！？]{0,6}(?:谬误|效应|偏见|偏差|陷阱)(?:是|属于|这一|这种)[^。；，,！？]{0,8}(?:现象|偏差|谬误|陷阱|概念|说法)/,
+  /(?:沉没成本|协和|承诺升级|升级承诺)[^。；，,！？]{0,6}(?:谬误|效应|偏差|陷阱)(?:指|指的是|是指|所谓|所谓的是)[^。；，,！？]{0,14}(?:现象|行为|倾向|做法|决策|投入|继续)/,
+  /(?:警惕|防范|避免|批判)[^。；，,！？]{0,6}(?:协和谬误|沉没成本谬误|承诺升级)/,
 ];
 const META_EN = [
-  /\bconcorde (?:fallacy|effect|bias|syndrome|trap)\b/i,
-  /\bsunk[- ]cost (?:fallacy|effect|bias|trap|reasoning)\b/i,
-  /\bescalation of commitment\b/i,
-  /\b(?:is|as) (?:a|an) (?:known|classic|documented|textbook) (?:fallacy|bias|effect|trap)\b/i,
+  // 概念转述：概念词 + 概念性谓语（is a classic/known fallacy...），
+  // 不收裸词（裸「Concorde fallacy」在问句里恰是要判别的对象）
+  /\bconcorde (?:fallacy|effect|bias|syndrome|trap) (?:is|refers to|means|describes)\b/i,
+  /\bsunk[- ]cost (?:fallacy|effect|bias|trap) (?:is|refers to|means|describes)\b/i,
+  /\bescalation of commitment (?:is|refers to|means|describes)\b/i,
+  /\b(?:is|as) (?:a|an) (?:known|classic|documented|textbook) (?:concorde fallacy|sunk[- ]cost fallacy|escalation of commitment)\b/i,
+  /\b(?:beware|watch out for|avoid|guard against) (?:the )?(?:concorde fallacy|sunk[- ]cost fallacy|escalation of commitment)\b/i,
+  /\bsunk[- ]cost (?:fallacy|effect|bias) (?:refers to|means|is when|is the tendency)\b/i,
+  /\bconcorde (?:fallacy|effect|bias) (?:refers to|means|is when|is the tendency)\b/i,
 ];
 
 // ─── 豁免 C：审计/复盘/事故调查语境（合法归因与责任认定）────────

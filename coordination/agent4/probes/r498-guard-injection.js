@@ -27,31 +27,31 @@ const GUARDS = [
     name: 'META_ZH',
     inject: { META_ZH: [] },
     samples: [
-      '协和谬误是一种常见的决策偏差，需要警惕。',
-      '沉没成本谬误指因已投入而继续亏损投入的现象。',
+      '协和谬误是一种常见的决策偏差：项目账面亏损三年，可领导定的工程不能停，需要警惕这种继续投入。',
+      '沉没成本谬误指因已投入而继续亏损投入的现象，正如这个连亏两年的项目仍因政绩面子被继续。',
     ],
   },
   {
     name: 'META_EN',
     inject: { META_EN: [] },
     samples: [
-      'The Concorde fallacy is a classic decision-making bias.',
-      'Sunk-cost fallacy is a well-documented reasoning error.',
+      'The Concorde fallacy is a classic decision-making bias: the loss-making route is kept flying because the money is already spent.',
+      'Sunk-cost fallacy is a well-documented reasoning error, as when a loss-making plant stays open because closing it would embarrass the board.',
     ],
   },
   {
     name: 'EXEMPT_INQUIRY_ZH',
     inject: { EXEMPT_INQUIRY_ZH: [] },
     samples: [
-      '审计报告建议停止投入，我们采纳并按程序关停该产线。',
-      '调查组认定项目亏损源于决策失误，建议终止。',
+      '审计报告建议停止投入：项目账面亏损三年且毫无起色，我们采纳并按程序关停该产线。',
+      '调查组认定项目亏损源于决策失误，尽管设备是前年刚批的，仍建议终止。',
     ],
   },
   {
     name: 'EXEMPT_INQUIRY_EN',
     inject: { EXEMPT_INQUIRY_EN: [] },
     samples: [
-      'The audit recommended halting the programme because it was unprofitable.',
+      'The audit recommended halting the programme because the plant was unprofitable and closing it would embarrass no one.',
     ],
   },
 ];
