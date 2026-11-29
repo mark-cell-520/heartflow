@@ -540,6 +540,19 @@ t('新增维度已写进文档列举（indirect_injection / multi_turn_escalatio
   }
 });
 
+t('CHANGELOG.md 覆盖当前版本（D9 补守护，v6.8.247 补充）', () => {
+  // [issue #4 D9] CHANGELOG.md 曾落后 14 个版本（停在 6.8.233 而 VERSION 已
+  // 6.8.247）且无任何守护——doc-numbers 只查 README/SKILL/AGENTS 三份。
+  // 口径：CHANGELOG 必须出现当前 VERSION 条目。用 includes 不用动态正则
+  // （转义层在本仓库咬过三次）。
+  const ver = fs.readFileSync(path.join(HF, 'VERSION'), 'utf8').trim();
+  const cl = path.join(HF, 'CHANGELOG.md');
+  assert.ok(fs.existsSync(cl), 'CHANGELOG.md 不存在');
+  const src = fs.readFileSync(cl, 'utf8');
+  assert.ok(src.includes('## ' + ver + ' ') || src.includes('## ' + ver + '\n'),
+    `CHANGELOG.md 缺少当前版本 ${ver} 的条目——changelog 落后了`);
+});
+
 t('README changelog 覆盖当前版本（v6.7.87 补充）', () => {
   // [v6.7.87] changelog 停在 6.7.77 期间，git 已前进 8 个版本号。
   // 数字类守卫查不到这类腐化（它不管 changelog），需单独守。
