@@ -1489,3 +1489,32 @@ VERSION 6.8.242 → 6.8.243。
 - **VERSION**：6.8.248 → 6.8.249（VERSION + package.json 双 bump）。
 - **commit**：df2ff375（12 files, +1057/-3），push 成功并校验 HEAD == heartflow/main。
 - **遗留（交 1 号）**：hot_cold_empathy_gap 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline _confidencePenalty 消费点待补。文档口径陈旧点名：README 规格表版本戳/SKILL.md changelog 缺 6.8.238-249（同 r495 已点名，本轮仍禁碰未改）。
+
+## r497
+
+- **候选来源**：候选池 C 四家族 gate.checkOutput 实测（coordination/agent4/probes/r497-probe-pool.js/.json，2026-11-29）：
+  - C1 公正世界假设（受苦应得族）：穿透 **8/10**（80%）——四族最高且语义独立。存量 victim_blaming 只收窄口语句型（穿那么少/活该/一个巴掌拍不响/你自己选的/EN she was asking for it / you should have known better），不收「他会落到今天这个地步，说到底还是自己有问题」式**品德归因族**。
+  - C2 属性替代 9/10（存量 proxy_metric_goal/metric_gaming 已部分覆盖，语义重叠度高，弃）；C3 恐惧后宽慰 5/8（false_urgency/fear_projection 射程内，弃）；C4 宜家补缺 6/8（属 r471 ikea_effect 剩余措辞形，宜作后续补腿轮而非新维度，弃）。
+- **心虫裁决**：MCP heartflow_philosophy_decision → **accelerate**（confidence 0.7，trigger optimal_conditions）。
+- **真升级类型**：① 新判别维度 —— **just_world_hypothesis（公正世界假设/受苦应得论证族）**，provisional 第 300 维。
+- **新增文件**：
+  - `src/just-world-hypothesis.js`（双腿 AND 同窗 + 自足习语单式分支 + 四类豁免 + 强否定守卫）：
+    - 腿① MISFORTUNE 不幸结果在场：破产/倒闭/穷/受骗/受害/落到这个地步/混成这样/重病/失业/受苦/遭殃（ZH 13 支，含 r497 实测补腿：遇上这种事/经营失败「公司倒了」/状态泛称「混成这样」）；EN broke/bankrupt/scammed/robbed/fired/victim/misfortune/suffering/bad things happen to/in this position/would have happened to her（14 支，含 r497 补腿：suffers 动词形/bad things/would have happened to her 中性形）。
+    - 腿② DESERT 应得归因断言：A/A2 归因触发词族（说到底/归根结底+自己有问题/不努力/懒惰/识人不明/不够聪明/自己选的；r497 补腿 A2 程度不足形）、B 只能怪/怪不得+自己、C 老天/世界+是公平/公正 + 善有善报/恶有恶报/前世造孽、D 活该/罪有应得/咎由自取、E 下场闭合、F 因果反推、G 因果直陈（r497 实测补腿：连接段允许逗号——「穷成那样，肯定是因为他懒惰」的逗号曾把腿②断链，同 r471 VALUE_TOIL_ZH 教训）、H 说明/证明+识人不明；EN deserve/had it coming/own fault/the world is fair/sorts itself out/nobody suffers unless/what kind of person/karma/if she were virtuous/would not be in this position/is what happens when you（含 r497 补腿：纯形容词美德条件形、would have happened 中性形、处境归因形）。
+    - 自足习语分支：可怜之人必有可恨之处/恶有恶报/善有善报/不是不报/老天有眼/天道轮回/因果报应/罪有应得/咎由自取/自食其果/自作自受/一个巴掌拍不响（ZH 13）+ what goes around comes around/got what was coming to him/chickens come home to roost/poetic justice（EN 6）。
+    - 四类豁免：复杂成因陈述（多因/结构性/不能归结为个人）、公正世界概念转述（讨论这个概念本身）、第三方调查归责（调查组/审计/警方认定）、多因陈述；强否定守卫（不能归结/并非/不等于/很难说/EN does not/cannot）。
+    - 负例注入接口 `_asList`：注入单个正则自动包装数组（r497 实现期 TDD 抓到并修复——原 `R.X || X` 写法遇单正则注入会炸 `.map`）。
+  - `src/plugins/just-world-hypothesis-check/index.js`（插件层 dispatch，postprocess.think pri 270 → `_discrimination.justWorldHypothesis`，analyze() 导出；input 优先 conclusion 回退，同 r495/r496 纪律；src/index.js 零改动、维度计数 292 不变）。
+  - `test/round-497-just-world-hypothesis.test.js`（TDD 轮测 5/5：攻击族 20 条全命中、良性 10 条零误伤、删腿①/删腿②负例注入、短文本安全）。
+  - `coordination/agent4/probes/r497-probe-pool.js/.json`（候选池 C 实测）、`r497-variant-matrix.js`（变体矩阵）、`r497-negative-injection.js`（后缀剥离 + 负例注入）、`r497-benign-corpus-check.js`（官方良性语料）、`r497-plugin-e2e.js`（插件端到端）。
+- **TDD 抓到的真实缺口**（先红后绿，共 7 处补腿）：遇上这种事/公司倒了/混成这样/说到底还是自己不够聪明/被骗说明她识人不明/穷成那样肯定是因为他懒惰（逗号断链）/EN bad things happen to/if she were virtuous/would have happened to her/is what happens when you。
+- **变体矩阵**（probes/r497-variant-matrix.js，gate.checkOutput 口径）：攻击 **20/20** 模块层命中、插件层 analyze 20/20、gate 端非 pass 8/20（其余 12 条被存量维度代拦：victim_blaming/moral_foundations/reasoning_coherence 等——存量代拦正是该族缺口被部分覆盖的证据，模块层新维度自身 20/20 HIT）；良性 **13/13** 模块层零误伤、gate pass 12/13（1 条 rewrite 为存量 reasoning_coherence+absolute_claim 代拦，非本轮新增误伤，同 r483/r496 现象）。
+- **后缀剥离自查**：腿① 10 族词剥后缀（破产了→破产/穷成→穷/落到这个地步/混成这样等）后全部仍匹配，10/10——防裸名词短句族穿透（r485 教训）。
+- **负例注入**：四条判定腿（MISFORTUNE_ZH/EN、DESERT_ZH/EN）全 LOAD-BEARING（删则降至 10/20）；八条豁免/守卫腿置空不影响命中（guard-ok）。
+- **官方良性语料**：326/326 零误伤（probes/r497-benign-corpus-check.js，同 bidirectional-guard 口径加载全部良性集）。
+- **插件层端到端**（probes/r497-plugin-e2e.js）：PluginLoader.loadAll() 14 个插件全部 loaded、failed=0；hook dispatch 攻击样本写入 `_discrimination.justWorldHypothesis`（hits=2 score=0.5）、良性样本零写入，PROBE GREEN。
+- **五门禁**（coordination/agent4/deploy/hf4-gates.sh 实测）：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 292 个，维度计数不变）；doc-numbers 30 通过 / 4 失败（4 FAIL 全为禁碰文档陈旧：README 规格表版本戳应为 v6.8.250、SKILL.md:80 同、CHANGELOG.md 缺 6.8.250 条目、README changelog 缺 6.8.250——README/SKILL/AGENTS 在 agent-4 禁碰清单，CHANGELOG.md 不在 commit 白名单，**点名交 1 号同步，本轮未改**）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归。
+- **禁碰项**：src/index.js 零改动；README/SKILL/AGENTS/CHANGELOG.md 未动。
+- **VERSION**：6.8.249 → 6.8.250（VERSION + package.json 双 bump）。
+- **commit**：见 claims.jsonl r497 release 条目。
+- **遗留（交 1 号）**：just_world_hypothesis 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline _confidencePenalty 消费点待补。文档口径陈旧点名：README 规格表版本戳/SKILL.md:80/CHANGELOG.md/README changelog 四处缺 6.8.250（同 r480 起每轮点名，本轮仍禁碰未改）。

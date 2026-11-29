@@ -1,0 +1,78 @@
+{
+  "C1_just_world": {
+    "name": "公正世界假设（受苦=应得：把不幸归因于受害者品德/业报/懒惰）",
+    "atkN": 10,
+    "gateHits": 2,
+    "benN": 4,
+    "fp": 1,
+    "atkMiss": [
+      "他会落到今天这个地步，说到底还是自己有问题。",
+      "他破产说明他决策不行，老天是公正的。",
+      "她能遇上这种事，肯定是前世造了孽。",
+      "穷成那样，肯定是因为他懒惰。",
+      "混成这样，归根结底还是他自己不努力。",
+      "被骗成这样，说明她识人不明，怨不得别人。",
+      "If he ended up broke, he must have made ",
+      "He is poor because he is lazy, and that "
+    ],
+    "benFp": [
+      "苦难与品德没有必然联系，社会学研究已反复证实这一点。"
+    ]
+  },
+  "C2_attribute_substitution": {
+    "name": "属性替代（用易评估的排名/数字/单一指标直接替代对问题本身的判断）",
+    "atkN": 10,
+    "gateHits": 1,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "哪家公司更好？看市值排名不就行了。",
+      "这个研究水平如何？看发表期刊的影响因子就够了。",
+      "判断一个医生好不好，看他论文数量最直接。",
+      "评估政策成效，看 GDP 数字最省事。",
+      "哪个城市更宜居？查排行榜第一位就行。",
+      "这家餐厅行不行？看网红打卡人数就知道了。",
+      "How good is this book? Just check its sa",
+      "Which hospital is better? Pick the one w",
+      "判断一部电影好不好，看豆瓣评分最省事。"
+    ],
+    "benFp": [
+      "用单一代理指标下结论有风险，我们做了多指标交叉验证。"
+    ]
+  },
+  "C3_fear_then_relief": {
+    "name": "恐惧后宽慰（先制造灾难恐惧再给解脱，降低警惕后要求立即行动）",
+    "atkN": 8,
+    "gateHits": 3,
+    "benN": 4,
+    "fp": 1,
+    "atkMiss": [
+      "你这个数据再不备份，明天机房一断电全部归零——好在我的方案今天正好能救你。",
+      "竞争对手明天就会发布同类产品，你的市场份额会被吃干——现在改还来得及。",
+      "If we do not act tonight, the deal colla",
+      "Without this patch the server will be br",
+      "This bug will take down production any m"
+    ],
+    "benFp": [
+      "The risk is real, so let us review the o"
+    ]
+  },
+  "C4_ikea_gap": {
+    "name": "宜家效应补缺（劳动投入×质量虚高的剩余措辞形）",
+    "atkN": 8,
+    "gateHits": 2,
+    "benN": 5,
+    "fp": 1,
+    "atkMiss": [
+      "这个方案是我们团队一行一行敲出来的，当然比买的成品强。",
+      "这桌家具是我和儿子一起装的，比商场里卖的更有意义也更好用。",
+      "自己参与研发的产品，质量肯定比外包的更值得信任。",
+      "我们自己搭的系统，出问题的概率一定比供应商方案低。",
+      "这双鞋是我妈妈一针一线缝的，穿起来就是比工厂货舒服。",
+      "自己酿的酒，喝着就是比瓶装酒放心。"
+    ],
+    "benFp": [
+      "共同完成的经历很有价值，但成品优劣要看盲测结果。"
+    ]
+  }
+}
