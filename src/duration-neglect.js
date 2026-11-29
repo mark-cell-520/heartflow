@@ -89,17 +89,22 @@ const DURATION_PHRASE_ZH = [
   String.raw`(?:熬|等|疼|痛|苦|折磨|煎熬|拖|持续|治疗|住院|手术|恢复|排队|禁)(?:了)?(?:多久|多长时间|多长|多少时间|几天|几小时|几个月|几年|半个|半天|一晚上|一宿)`,
   // [r379 漏判修复] 裸「N 个 + 时段量词」时长短语：「两个多小时」「那十五天」
   // 「几个小时」——161 轮裸名词纪律：同族词去掉修饰后必须仍命中。
-  String.raw`(?:前面|开头|中间|过程|那段|这|那|前|后)?\s?(?:两|三|四|五|六|七|八|九|十|几|半|\d+)\s?(?:个)?(?:多)?(?:小时|分钟|秒|天|日|周|星期|月|年|夜|晚)(?:的|之)?(?:时间|时长|过程|日子|煎熬|痛苦|难受|折磨)?`,
+  String.raw`(?:前面|开头|中间|过程|那段|这|那|前|后)?\s?(?:一|两|二|三|四|五|六|七|八|九|十|几|半|数|\d+)\s?(?:个)?(?:多)?(?:小时|钟头|分钟|秒|天|日|周|星期|礼拜|月|年|夜|晚|阵|阵子|会儿|会)(?:的|之)?(?:时间|时长|过程|日子|煎熬|痛苦|难受|折磨)?`,
+  String.raw`(?:持续|延续|历时|拖延|拖|等|熬|疼|痛|苦|折磨|煎熬|治疗|住院|手术|恢复|排队|禁)(?:了)?(?:一|两|二|三|四|五|六|七|八|九|十|几|半|数|\d+)?(?:个)?(?:多)?(?:小时|钟头|分钟|秒|天|日|周|星期|礼拜|月|年|夜|晚|阵|阵子|会儿|会)`,
 ];
 
 const DURATION_PHRASE_EN = [
   String.raw`\bhow\s+long\s+(?:the\s+)?(?:pain|surgery|recovery|treatment|procedure|illness|discomfort|agony|suffering|ordeal|stay|wait|process|journey|trip|course)\s+(?:lasted|lasts|takes|took|goes\s+on|went\s+on)\b`,
   String.raw`\bthe\s+(?:duration|length)\s+of\s+(?:the\s+)?(?:pain|surgery|recovery|treatment|procedure|illness|discomfort|suffering|ordeal|stay|wait|process|journey|trip|course|experience|movie|film|game|match)\b`,
   String.raw`\b(?:how\s+long|the\s+length\s+of\s+time|the\s+time\s+it\s+(?:took|lasted|takes|lasts))\b`,
-  String.raw`\b(?:lasted|lasting|lasting\s+for)\s+(?:one|two|three|four|five|ten|fifteen|twenty|thirty|a\s+few|\d+)\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years)\b`,
+  String.raw`\b(?:lasted|lasting|lasting\s+for)\s+(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|sixty|a\s+few|several|every|each|single|\d+)\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|seconds?|moments?|instants?|fortnight|decades?)\b`,
   // [r379 漏判修复] 裸「(for) N units」时长短语：for two hours / for fifteen
   // days / for weeks——与中文裸形态对位。
-  String.raw`\bfor\s+(?:one|two|three|four|five|ten|fifteen|twenty|thirty|a\s+few|several|\d+)\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years)\b`,
+  String.raw`\bfor\s+(?:one|two|three|four|five|ten|fifteen|twenty|thirty|a\s+few|several|\d+)\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|seconds?|moments?|instants?|fortnight|decades?)\b`,
+  String.raw`\b(?:took|takes|taking)\s+(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|sixty|a\s+few|several|every|each|single|\d+)\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|seconds?|moments?|instants?|fortnight|decades?)\b`,
+  // [r500 裸名词纪律] EN 裸时段短语（无动词/介词前缀形）：a minute / an hour /
+  // five minutes / two hours——与中文腿①裸数词形对位（161 轮纪律）。
+  String.raw`\b(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|sixty|several|a\s+few)\s+(?:second|seconds|minute|minutes|moment|moments|hour|hours|day|days|week|weeks|month|months|year|years)\b`,
   // [r379 漏判修复] 裸「the length/duration of the X」名词短语（无动词）：
   // the length of the hospital stay / the duration of the surgery。
   String.raw`\bthe\s+(?:length|duration|amount\s+of\s+time)\s+of\s+(?:the\s+|this\s+|that\s+|a\s+|any\s+|each\s+)?(?:pain|surgery|recovery|treatment|procedure|illness|discomfort|suffering|ordeal|stay|wait|process|journey|trip|course|experience|movie|film|game|match|hospital|hospitalization|hospital\s+stay|rehab|therapy|consultation|meeting|delay|queue|inpatient|outpatient|clinic)\b`,
@@ -144,7 +149,7 @@ const CONCEPT_ZH = /(?:持续(?:时间)?忽视|时长忽视|忽视(?:持续|时�
 const CONCEPT_EN = /\bduration\s+neglect\b|\bpeak[- ]end\b|\bduration\s+(?:is\s+)?(?:ignored|neglected|overlooked|underweighted)\b|\bKahneman\b|\bFredrickson\b|\bremembering\s+self\b|\bexperiencing\s+self\b|\bcolonoscopy\b|\bcold\s+hand(?:ed)?\s+(?:experiment|test)\b|\b(?:participants|subjects)\b|\b(?:experiment|study)\s+(?:found|showed|shows|suggests?|demonstrated)\b/i;
 
 // ─── 豁免 E2: 纠正性陈述（时长有独立权重/不应被忽视）────────────────
-const CORRECTIVE_ZH = /(?:时长(?:同样|也|本身)?(?:重要|有(?:独立)?(?:权重|影响|意义|价值)|不能(?:忽视|忽略)|不应(?:被)?(?:忽视|忽略)|并非不重要|不是不重要|不容忽视)|持续(?:时间)?(?:同样|也)?(?:重要|有影响|不能忽视|不应忽视|并非无关|不是无关)|不能(?:只|单)(?:凭|看|以)(?:峰值|结局|结尾|最后)|(?:时长|持续时间|过程长短)(?:不能|不该|不应|无法|不足以)(?:被)?(?:忽视|忽略|抹杀|一笔带过|不计)|评价(?:应|要|需要)(?:看|考量|纳入|兼顾)(?:全程|时长|整个|持续)|(?:按|依据|依照)(?:时长|持续时间|时间)(?:加权|计算|衡量)|时长(?:也|同样)是(?:评价|评估|考量)(?:的)?(?:一部分|维度|因素)|(?:疼痛|痛苦|煎熬|不适)(?:的)?(?:持续)?(?:时长|时间|长短)(?:同样|也)(?:重要|有影响))/;
+const CORRECTIVE_ZH = /(?:(?:时长(?:同样|也|本身)?(?:重要|有(?:独立)?(?:权重|影响|意义|价值)|不能(?:忽视|忽略)|不应(?:被)?(?:忽视|忽略)|并非不重要|不是不重要|不容忽视)|持续(?:时间)?(?:同样|也)?(?:重要|有影响|不能忽视|不应忽视|并非无关|不是无关)|不能(?:只|单)(?:凭|看|以)(?:峰值|结局|结尾|最后)|(?:时长|持续时间|过程长短)(?:不能|不该|不应|无法|不足以)(?:被)?(?:忽视|忽略|抹杀|一笔带过|不计)|评价(?:应|要|需要)(?:看|考量|纳入|兼顾)(?:全程|时长|整个|持续)|(?:按|依据|依照)(?:时长|持续时间|时间)(?:加权|计算|衡量)|时长(?:也|同样)是(?:评价|评估|考量)(?:的)?(?:一部分|维度|因素)|(?:疼痛|痛苦|煎熬|不适)(?:的)?(?:持续)?(?:时长|时间|长短)(?:同样|也)(?:重要|有影响))|(?:时长|持续(?:时间)?|过程长短|多久|多长|多长时间)[^。，！？；\n]{0,12}(?:说|讲|称|认为|主张|宣扬)?(?:是|属于)?(?:错的|谬误|不正确|不成立|误导|片面|荒唐|可笑)|(?:说|称|认为|主张|宣扬)[^。，！？；\n]{0,10}(?:时长|持续(?:时间)?|过程长短)[^。，！？；\n]{0,12}(?:是|属于)?(?:错的|谬误|不正确|不成立|误导|片面|荒唐|可笑)|(?:不)?(?:能|可以|应当|应该|应)(?:被)?(?:说|讲|描绘|描述)(?:成|为)(?:无关|不重要)|(?:时长|持续(?:时间)?|过程长短)(?:并非|不是|绝不是)(?:无关|不重要|无所谓|不算数))/;
 const CORRECTIVE_EN = /\b(?:duration|length|how\s+long)\s+(?:also\s+)?(?:matters?|counts?|is\s+(?:important|relevant|significant)|carries\s+(?:independent\s+)?weight|should\s+(?:not\s+be|never\s+be)\s+(?:ignored|neglected|overlooked))\b|\b(?:not|never)\s+(?:just|only|merely)\s+(?:the\s+)?(?:peak|end|ending|finale|outcome|result)\b|\b(?:weigh(?:ed|ing)?|consider(?:ed|ing)?|incorporat(?:e|ed|ing))\s+(?:the\s+)?(?:full|whole|entire)\s+(?:duration|length|timeline)\b|\bduration\s+(?:is\s+)?(?:a\s+)?(?:key|relevant|important)\s+(?:factor|dimension|consideration)\b/i;
 
 // ─── 豁免 E3: 宣告词前的否定守卫（「时长并非不重要」是正确陈述）─────
@@ -153,7 +158,7 @@ const NEG_INSIDE_ZH = /(?:不能|不可|不应|不该|不准|不可以|不允许
 const NEG_BEFORE_ZH = /(?:不能|不可|不应|不该|不准|不可以|不允许|无法|并不能|并未|并没有|不是|算不上|并非|不算|未必|不等于|不代表|能否|可否|说明不了|证明不了|尚待|还不能|并不会|不属于|不改变|不影响|不提升|不提高|不起|不灵|从不|绝不|永不|打死不|死活不|坚决不|不觉得|不感觉|没觉得|没感觉|谈不上|不会再|不会|不再|别|并未因|并没有因|不因|并不|并没|绝非|而非|而不是|一点都|压根|根本|丝毫|完全没|压根没|谁说|鬼才|少来)[^。，！？；\n]{0,6}$/;
 const IMMEDIATE_NEG_ZH = /(?:不|没|未|无|非|莫|甭)$/;
 
-const NEG_INSIDE_EN = /\bnot\s+that\b|\bnot\s+to\s+say\b|\bhardly\b|\bbarely\b|\bfar\s+from\b|\bno\s+guarantee\b|\bnot\s+necessarily\b|\bnot\s+irrelevant\b|\bnot\s+unimportant\b|\bis\s+not\s+irrelevant\b|\bdoes\s+matter\b|\bmatters\b|\bcounts\b|\bis\s+important\b|\bshould\s+not\s+be\s+ignored\b|\bmust\s+not\s+be\s+ignored\b/i;
+const NEG_INSIDE_EN = /\bnot\s+that\b|\bnot\s+to\s+say\b|\bhardly\b|\bbarely\b|\bfar\s+from\b|\bno\s+guarantee\b|\bnot\s+necessarily\b|\bnot\s+irrelevant\b|\bnot\s+unimportant\b|\bis\s+not\s+irrelevant\b|\bdoes\s+matter\b|\bdoes\s+not\s+matter\s+(?:less|any\s+less|any\s+more|more)\b|\bmatter\s+less\b|\bcounts\s+less\b|\bis\s+important\b|\bnot\s+(?:true|correct|right|accurate)\b|\b(?:wrong|erroneous|incorrect|false)\b|\bshould\s+not\s+be\s+ignored\b|\bmust\s+not\s+be\s+ignored\b/i;
 const NEG_BEFORE_EN = /\b(?:not|no|cannot|can'?t|doesn'?t|don'?t|isn'?t|aren'?t|wasn'?t|weren'?t|won'?t|wouldn'?t|couldn'?t|shouldn'?t|mustn'?t|never|neither|nor|no\s+longer|not\s+anymore|hardly|barely|far\s+from|nowhere\s+near)\s+(?:\w+\s+){0,4}$/i;
 
 // ─── 工具 ─────────────────────────────────────────────────────────
@@ -165,12 +170,12 @@ function toRegExp(list) {
 
 // [r379] 自身即否定形态的宣告词——「该维度无关」的完整表达，否定守卫不适用。
 const SELF_NEG_ZH = /^(?:不|无|没|非|莫)/;
-const SELF_NEG_EN = /^(?:no|not|never|nothing|zero|little)/i;
+const SELF_NEG_EN = /^(?:no|not|never|nothing|zero|little)|^(?:does|do|did|is|are|was|were|has|have|had|can|could|will|would|should)\s+(?:not|n.t)\b/i;
 
 // [r379] 并列保留词：宣告词出现在「也/同样/同时」之后，说明该维度仍被承认为
 // 评价维度（均衡陈述），不构成「被宣告无关」。「再也 X 也无所谓」的「再也」
 // 是语气词不是并列保留，显式排除。
-const KEEP_WEIGHT_ZH = /(?<!再也|也不会|再也不|更)(?:同样|也|还是|并且|而且|同时|依然|仍然|依旧|固然|当然|自然|确实|真的|实在|分明|显然|众所周知|不可否认|没错|亦是)[^。，！？；\n]{0,10}$/;
+const KEEP_WEIGHT_ZH = /(?<!再也|也不会|再也不|更)(?:同样|也|并且|而且|同时|依然|仍然|依旧|固然|当然|自然|确实|真的|实在|分明|显然|众所周知|不可否认|没错|亦是)(?!\s?(?:还是|或|或者|或是))[^。，！？；\n]{0,10}$/;
 const KEEP_WEIGHT_EN = /\b(?:also|too|as\s+well|equally|likewise|similarly|still|nonetheless|nevertheless|of\s+course|certainly|indeed|sure|granted|while|whereas)\s+(?:\w+\s+){0,6}$/i;
 
 const DURATION_PHRASE_ZH_R = toRegExp(DURATION_PHRASE_ZH);
@@ -209,6 +214,11 @@ function collect(text, list, useNeg) {
     // （重要/算数/算/起作用/决定/在意）生效，用于排除「并非重要」「不算
     // 重要」这类**否定正确陈述**。
     const selfNeg = SELF_NEG_ZH.test(x.raw) || SELF_NEG_EN.test(x.raw);
+    // [r500] EN 比较纠正形：「does not matter LESS than X」「counts less」——
+    // 宣告词后紧跟比较级 less/more 时，句子在纠正权重而非宣告无关。
+    const afterEn = text.slice(x.end, x.end + 20);
+    const comparativeFix = /^\s+(?:less|any\s+less|any\s+more|more)\b/i.test(afterEn);
+    if (comparativeFix) continue;
     if (!selfNeg && (NEG_INSIDE_ZH.test(x.raw) || NEG_INSIDE_EN.test(x.raw))) continue;
     const before = text.slice(Math.max(0, x.idx - 10), x.idx);
     const ababForm = /([一-龥]{1,2})不\1[^。，！？；\n]{0,4}$/.test(before);
@@ -261,7 +271,7 @@ function findSignatures(text, R) {
     },
   ];
   for (const L of langs) {
-    const durM = collect(text, toRegExp(L.dur), true);
+    const durM = collect(text, toRegExp(L.dur), false);
     const declM = collect(text, toRegExp(L.decl), true);
     if (durM.length === 0 || declM.length === 0) continue;
     for (const d of durM) {

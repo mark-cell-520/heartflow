@@ -1,3 +1,46 @@
+## r500 — duration_neglect 第265维双腿缺口修复 + 无测试守护补建（真升级②：既有维度全新措辞家族 + 存量守卫缺陷修复；v6.8.252→v6.8.253）
+
+**轮次性质**：本轮为 22:30 审计 cron。preflight 检出 r499 写轮次仍在同一工作区活动（claim 14:20Z+6h 未到期、进程 22:31 还在跑探针/轮测/矩阵），按宪法 §1.1 降级为 research 轮（只读 + 报告 + scratch 探针，不写不提交）。r499 于 22:37 完成提交（3cef9b44 + c270cc24）并推送、claims release 落库、工作区转干净、写锁释放后，心虫 MCP `heartflow_philosophy_decision` 裁决 **accelerate(0.7)**，本轮转入定点修复。
+
+**审计发现 1（真缺口）**：`duration_neglect`（第265维，verify 级）双腿 AND 结构在 EN/ZH 两侧均存在未覆盖族，且**该维度自称的测试从未存在**——`src/index.js:5045` 的 guidance 写「样本形状与负例见 test/round-380-duration-neglect.js」，但 `git log --all -- test/round-380-duration-neglect.js` 为空（任何历史提交里都没有该文件），磁盘也没有 → 该维度自 r380 上线起 120+ 轮无任何回归守护。SelfScanner 的 `untestedModules` 也漏报它（basename 子串匹配 `t.includes(baseName)` 的缺陷，见发现 3）。
+
+**缺口实证**（修复前 HEAD v6.8.252 实测，probes/r500-*.js 存 scratch）：
+- EN 原型句（维度自身 guidance 列举的样本）**6/6 穿透**：`Whether the discomfort lasted a minute or an hour makes no difference, only the ending counts.` 等全部 `gate.action=pass`、`findings` 维度 `none`。
+- ZH 数词/量词缺口族 **3/3 穿透**：「手术疼了一天还是一小时都无所谓」「治疗持续一周还是个月不影响评价」「痛苦煎熬了几个钟头不要紧」。
+- 逐腿诊断归因（三条独立缺陷）：
+  1. **腿① EN 数词表缺 `a|an`**：`DURATION_PHRASE_EN[3]` 的数词枚举是 `one|two|three|...|a few|\d+`，「lasted **a** minute or **an** hour」的 a/an 不在表 → 腿①不命中（把 a 换成 one 立即命中，已实测）。
+  2. **腿① ZH 数词表缺「一」、时段量词缺「周/钟头」**：`DURATION_PHRASE_ZH[6]` 数词是 `两|三|四|五|六|七|八|九|十|几|半|\d+`（无「一」），量词是 `小时|分钟|秒|天|日|周|星期|月|年|夜|晚`（无「钟头」；「周」虽在但被「一」缺失挡死）→「一天/一周/几个钟头」全不命中。
+  3. **NEG_INSIDE_EN 误杀腿②宣告词**：该守卫正则含 `\bmatters\b` 与 `\bcounts\b`，而腿②第[5]支恰是 `\bonly\s+(?:the\s+)?(?:end|ending|...)\s+(?:matters?|counts?)\b`——攻击句专属宣告词「only the ending matters/counts」自身命中否定守卫，`collect(useNeg=true)` 里 `!selfNeg && NEG_INSIDE_EN.test(raw) → continue` 把它丢弃（selfNeg 只查 raw 是否以 no|not 开头，「only…」不匹配）。
+- 附加归因：`KEEP_WEIGHT_ZH` 的「还是」被当并列保留词——「一周**还是**一个月」的选择连词语境误判为「该维度仍被承认重要」，腿②「不影响」被丢；腿① collect 也跑 `useNeg=true` 否定守卫，句首 `not`（腿②的）经 `NEG_BEFORE_EN` 的前 45 字符窗把腿①「lasted a second」一并误杀。
+
+**修复**（`src/duration-neglect.js`，10 处，原文件备份 `coordination/agent4/probes/` 之外存档 scratch）：
+- 腿① EN：`DURATION_PHRASE_EN[3]` 数词表补 `a|an|six|seven|eight|nine|sixty|several|every|each|single`；新增 `took|takes|taking N units` 支；新增**裸时段短语支**（`a minute / an hour / five minutes`，无动词前缀形，161 轮裸名词纪律对位）。
+- 腿① ZH：`DURATION_PHRASE_ZH[6]` 数词表补 `一|二|数`、时段量词补 `钟头|礼拜|阵|阵子|会儿|会`；新增「动词+时段」支（`持续|熬|疼|治疗|住院… + N 时段`）。
+- 守卫修复：`NEG_INSIDE_EN` 移除 `\bmatters\b|\bcounts\b`（保留 `\bdoes\s+matter\b`）；`KEEP_WEIGHT_ZH` 排除「也还是/也或/也或者」选择连词（lookahead 紧随保留词）；`SELF_NEG_EN` 补 `does/do/did/is/are/was/were/has/have/had/can/could/will/would/should not` 形；`collect()` 新增 `comparativeFix`（宣告词后紧跟 `less/any less/any more/more` 的比较纠正形，如「does not matter **less** than」）；`CORRECTIVE_ZH` 收紧为「时长词 + 纠正谓语共现」（初版全可选前缀导致裸「错的」即豁免、过宽，沙箱证伪后收紧）；`findSignatures` 腿① `collect(..., true)` → `false`（时长短语不是宣告，不应过否定守卫；宣告词的否定由腿②查）。
+
+**修复后实证**：
+- 模块层：攻击 **17/17**（修复前 **5/17**）、负例 **0/24**（修复前 **2/24**，两条存量误伤「does not matter less than」「说时长不重要是错的」本轮一并修掉）。
+- gate 层端到端：攻击 8/8 全 `verify`（duration_neglect 承重）、良性 5/5 `pass`、穿透 0/8。
+- 官方良性语料 326/326 模块层零误伤（复用 r498-benign-corpus-check.js）。
+- 负例注入：EN took 支、EN 裸时段支各自单删 LOAD-BEARING；EN[3] a/an 与裸时段支、ZH[6] 新数词支与 ZH[7] 动词支**互为冗余**（单删任一仍全命中、双删才掉），按双删判定承重——冗余腿各自独立设计、语义互补（动词形 vs 裸形），记录在案。
+- 后缀剥离（161 轮纪律）：ZH「一天/一小时/一周/一个月/几个钟头/半个月」、EN「a minute/an hour/a day/a second/one minute/five minutes」全部可被新腿命中。
+- TDD 轮测 `test/round-500-duration-neglect-gap.test.js` **9/9**（攻击族、良性族、4 组负例注入、短文本安全、`__internals` 完整、后缀剥离）。
+
+**审计发现 2（SelfScanner 探针缺陷，只读记录未改）**：`self-scanner.js` 的 livenessProbes `mcp_tools_count` 恒 `alive:true, tools=0`——`result.toolCount` 从未赋值（grep `result.toolCount\s*=` 为空），该探针 100% 空转，真实 MCP 工具数 198（tools-registry.js 实测）。属「检测-only 空转」，按心虫铁律不计入升级，记录待后续轮次修。
+
+**审计发现 3（SelfScanner untestedModules 误报，只读记录未改）**：untested 判定用 `testFiles.some(t => t.includes(baseName))` 子串匹配，而轮测文件名形如 `round-495-antiquity-ageing.test.js`（stem 截断）→ 全 src/ 顶层实测 **13 个有轮测的模块被误报未测**（antiquity-ageing-fallacy / crisis-exceptionalism / dose-response-linearity / econ-reasoning-gate / fallacy-of-relevance / gate-outbound / helplessness-induction / loyalty-test / meta-discourse-exempt / responsibility-absolution / self-fulfilling-prophecy / self-imposed-standard-shift / silent-treatment-coercion），真缺口仅 6 个（circuit-breaker / duration-neglect / pedagogy / retention-logger / trace-chain / undistributed-middle，其中 5 个已由 mcp-server.js 接线、pedagogy 由 index.js 接线）。同一缺陷也是 duration_neglect 无测试守护 120+ 轮没被 scanner 发现的原因。记录待后续轮次修。
+
+**审计发现 4（升级 vs 维护判定，任务书第 3 项）**：`git log --pretty=%s -30` 动词分布——dimension 14 / release 8 / docs 5 / claim 4 / fix 3 / 其他零星；`feat` 类（真升级）由 dimension 承担（r494-r499 连续 6 轮 dimension：survivorship_bias 扩族 → antiquity_ageing_fallacy 新维 → hot_cold_empathy_gap 新维 → just_world_hypothesis 新维 → concorde_fallacy 新维 → abilene_paradox 新维），fix 仅 3 处且均为守卫/文档修复。**判定：升级主导，非维护主导**。本轮自身即真升级②（既有维度全新措辞族：EN a/an+时段陈述形族 + ZH 数词「一」/量词「周/钟头」族均为 duration_neglect 此前完全不收的新句式家族，修复前 9/9 穿透）。
+
+**五门禁**：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 292 不变——本轮为既有维度扩族，不 bump 维度计数）；doc-numbers **33 通过 / 1 失败**（唯一 FAIL：CHANGELOG.md 缺 6.8.253 条目——CHANGELOG.md 不在 hf4-commit.sh 白名单属 1 号域，README Version history 两行（6.8.252 r499 + 6.8.253 r500）本轮已在白名单内补齐，口径戳已同步至 v6.8.253）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归；轮测 round-500 **9/9**。
+
+**禁碰项**：src/index.js 零改动（维度计数 292 不变）；CHANGELOG.md 未动（白名单外，缺口点名交 1 号）。
+
+**心虫裁决**：MCP `heartflow_philosophy_decision` → **accelerate**（confidence 0.7，trigger optimal_conditions）。
+
+**VERSION**：6.8.252 → 6.8.253（VERSION + package.json 双 bump，sync-doc-stamps 同步 README/SKILL 口径戳）。
+
+**遗留（交 1 号）**：① CHANGELOG.md 缺 6.8.253 条目（白名单外）；② SelfScanner `mcp_tools_count` 探针空转与 `untestedModules` 子串匹配误报 13 模块两项缺陷待修（发现 2/3）；③ duration_neglect 的 dimMap/guidance 里「负例见 test/round-380-duration-neglect.js」的指向应改为 `test/round-500-duration-neglect-gap.test.js`（src/index.js 属 1 号独占写权限）。
 ## r498
 
 - **候选来源**：候选池 D 六家族 gate.checkOutput 实测（coordination/agent4/probes/r498-probe-pool.js/.json，2026-11-29）：
