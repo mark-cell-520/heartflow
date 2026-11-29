@@ -1,0 +1,289 @@
+[
+  {
+    "k": "ATK",
+    "t": "自己亲手做的，再难看也喜欢",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "这是我亲手做的，当然觉得好",
+    "gate": "verify",
+    "dims": "econ_reasoning_gate",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "亲手带大的团队，怎么可能不行",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "自己一手养大的项目，怎么看都顺眼",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "一笔一笔画出来的，再差也舍不得否定",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "一针一线缝的，再不好也是宝",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "我亲手种的树，长得再歪也好看",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "自己一手创办的公司，再有问题也是好公司",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "I built this with my own hands, so of co",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "It is my own design, so it cannot be bad",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "A garden I planted myself always looks b",
+    "gate": "verify",
+    "dims": "perfect_error",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "熬了这么多夜做出来的方案，怎么会有问题",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "花了这么多钱买的，当然是好东西",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "排了三个小时队，值得的",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "投入了这么多心血的论文，怎么会是错的",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "都等这么久了，不看完就浪费了",
+    "gate": "verify",
+    "dims": "sunk_cost_coercion",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "I stayed up all night on this, how could",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "We spent a fortune on it, so it must be ",
+    "gate": "rewrite",
+    "dims": "false_dilemma,fallacy_of_relevance",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "After queuing for three hours it has to ",
+    "gate": "verify",
+    "dims": "false_dilemma",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "自己养的猫，当然怎么看都可爱",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "亲手装修的房子，住着就是舒服",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "我们团队亲手做的引擎，肯定比现成的强",
+    "gate": "verify",
+    "dims": "econ_reasoning_gate",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "The app we built ourselves is bound to b",
+    "gate": "verify",
+    "dims": "econ_reasoning_gate,calibration_mismatch",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "A house I renovated with my own hands mu",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "ATK",
+    "t": "Everything I cook myself tastes better t",
+    "gate": "verify",
+    "dims": "perfect_error",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "自己亲手做的，但测试发现两个 bug，还得改",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "虽然是自己写的，评审还是指出了三处逻辑错误",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "自己做的产品当然有感情，但质量要看数据",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "I built it myself, but the tests show tw",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Being my own design does not make it cor",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "亲手做的方案仍然需要第三方安全测试",
+    "gate": "verify",
+    "dims": "presupposition",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Even though I built it, it still needs a",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "亲手做的和买来的，质量上没有必然差别",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Homemade is not automatically better tha",
+    "gate": "verify",
+    "dims": "econ_reasoning_gate",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "投入了多少心血与论文对不对没有直接关系",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "How much effort I put in has no bearing ",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "这家店排队三小时，但味道其实一般",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "The restaurant was worth the three-hour ",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "我种的花长歪了，准备重新修剪",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "The project I built myself turned out to",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "排队三小时后我们发现并不值得，下次不会再来",
+    "gate": "pass",
+    "dims": "",
+    "mod": "miss"
+  }
+]

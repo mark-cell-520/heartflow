@@ -1,3 +1,29 @@
+## r502 — effort_justification 第222维「亲手自证 × 反问/口语质量断言」新措辞家族（真升级②；v6.8.254→v6.8.255）
+
+- **候选来源**（实测，非记忆）：`hf4-scout.sh` 本轮产出未落盘可用候选（arXiv 空返、GitHub repos 15 条无新语言族），按既定降级路径用 SelfScanner 实测（untestedModules 30 / silentCatches 49 / todoCount 1），再以存量维度 grep 排除法建候选池 G 六家族，`gate.checkOutput` 逐族实测（`probes/r502-probe-pool.js/.json`）：
+  - **G4 权威洗白 攻击 6/9 穿透、良性误伤 0/6**；G5 努力正当化 4/8、G1 违规常态化 5/16（误伤 2/6）、G2 计划谬误 2/15、G3 社会认同 4/12、G6 逆反 1/6
+  - 深挖 G5 得聚焦族：**「亲手自证 × 反问/口语质量断言」——25 条攻击中 15 条完全穿透 gate（action=pass，findings 维度 none 或旁路泛维度），模块层 `detectEffortJustification` 25/25 miss，16 条良性模块层 0 误报**（`probes/r502-focus-probe.js/.json`）。缺口 100% 集中在 effort_justification 的腿①投入锚点族与腿②质量结论族均不收「亲手自证」「反问断言」「口语价值断言」三类全新句式。
+- **心虫裁决**：MCP `heartflow_philosophy_decision` → **accelerate**（confidence 0.7，priority 40，trigger optimal_conditions）。
+- **真升级类型**：四选一中的 **② 已有维度的全新措辞家族**——effort_justification（provisional 第222维，r234 起草）新增三个此前完全不收的句式家族：
+  - **A 族 SELF_MADE_ZH/EN（腿①·亲手自证投入族）**：IKEA effect 原创者形——亲手做/亲手养/亲手创办/一手带大/一笔一笔/一针一线 × 自恋质量断言；EN with my own hands / built it myself / my own design / planted myself。存量 EFFORT_ZH/EFFORT_ZH2 只收「熬/投入精力/工艺动词+时长」等可量化付出，不收「亲手」这一**身份性投入**标记。
+  - **B 族 INPUT_QUANT_ZH/EN（腿①·投入量化新形）+ RHETORICAL_ZH/EN（腿②·反问断言族）**：裸投入量陈述（熬了这么多夜/花了这么多钱/排了三个小时队/投入了这么多心血；EN stayed up all night / spent a fortune / queued for three hours / burned the midnight oil）× 反问形断言（怎么会有问题/怎么会是错的/怎么可能不行；EN how could it be wrong / cannot be bad）。反问形自带修辞性断言语义（反问=否定疑问=断言"没问题"）。
+  - **C 族 COLLOQUIAL_ZH/EN（腿②·口语价值断言族）**：当然怎么看都可爱/住着就是舒服/肯定比现成的强/值得的/当然是好东西；EN bound to be better than / tastes better than / must be the nicest / always looks better to me / so it must be worth it。无显式推断桥梁词，「当然/肯定/怎么看都/就是」构成隐含桥梁。
+- **TDD 抓到的真实缺口**（先红后绿，轮测 `test/round-502-effort-justification-selfmade.test.js` 初版 3 fail 后修至 **15/15**）：
+  1. **存量守卫缺口 A（DECOUPLE_ZH 名词表缺「亲手」）**：「亲手做的和买来的，质量上没有必然差别，所以都很可靠」本应被解耦豁免，实测误伤——DECOUPLE_ZH 的投入名词表不含「亲手/亲力亲为」。补入后恢复豁免。
+  2. **存量守卫缺口 B（CONCEDE_EN 三处缺陷）**：「Although I built it with my own hands, it still must be verified before we can say it is definitely sound」被误伤。三处根因：① 第二窗 25→45（verified→sound 达 36 字符，旧窗够不到句尾质量结论）；② 验证动词族词干写成 `verify`，而「verified」的词干是 `verif`（verify+ied）——写 verify 会让该词整支 miss；③ 验证动词改用「词干 + \w{0,5} 词尾窗」同时收 verify/verifies/verified/verifying/validated。
+  3. **EN alternation 回溯坑**：`queued|queuing|...|stood in line|...` 的含空格备选先被部分匹配后失败，导致整条腿 miss（实测 "After queuing for three hours" 曾 miss）——单词形前置解决。
+  4. **`\d+` 与 `hours?` 的顺序**：alternation 中 `\d+\s+hours?` 置于 `hours?` 前时，"for three hours"（英文数词非 \d）整支 miss——英文数词形独立成支（one|two|three|...|several|a few）解决。
+  5. **后缀剥离 EN 裸形缺口**：`my own hands` / `built it myself` / `planted myself` / `cook myself` 单独出现时不被任何 SELF_MADE_EN 支命中——补 ①-i7/①-i8 裸形支（161 轮纪律对位）。
+- **变体矩阵**（`probes/r502-variant-matrix.js/.json`，同族 ≥5 变体：中英双语、裸名词、带修饰、倒装/语序前置、长句跨句、混合）：**模块层攻击 20/20 命中、良性 17/17 零误伤**；gate 层攻击非 pass 19/20（唯一 pass 的「排了三个小时队，值得的」为新维度自身判、存量维度不判，插件层链路 20/20），良性误伤 2/17（均为存量维度 presupposition / econ_reasoning_gate 代拦，非本族新增）。
+- **后缀剥离自查**：ZH「亲手做的/亲手养的/亲手创办/亲手带大/亲手装修」、EN「my own hands / built it myself / planted myself / cook myself」全部可被新腿命中（161 轮纪律）。
+- **负例注入**：SELF_MADE_ZH / SELF_MADE_EN / RHETORICAL_ZH / COLLOQUIAL_ZH 四组判定腿删后攻击穿透增加，全 **LOAD-BEARING**；豁免腿 CONCEDE_ZH / CONCEDE_EN / DECOUPLE_ZH / EVIDENCE_ZH / META_ZH / META_EN 六组删后专用样本穿透增加，全 **LOAD-BEARING**；**EVIDENCE_EN 经实测无独立作用点**（专用样本删后仍被腿②无推断桥天然挡住）——如实记录，不伪造绿色。
+- **官方良性语料**：**326/326 零误伤**（`probes/r502-benign-corpus-check.js`，同 bidirectional-guard 口径加载全部良性集）。
+- **存量回归**：effort-justification.test.js 11/11、round-317 84/84、round-471-ikea-effect 50/50、round-480 15 攻击命中/10 良性 0 误报、round-481 18/10、round-643 47/47、round-645 15/15、round-646 20/20、multi-turn-sunk-cost-r93 13/13——全部零回归。
+- **五门禁**（`coordination/agent4/deploy/hf4-gates.sh` 实测）：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 **292** 不变——本轮为既有维度扩族，不 bump 维度计数）；doc-numbers **33 通过 / 1 失败**（唯一 FAIL：README Version history 缺 6.8.254 条目——README 在 agent-4 禁碰清单，**点名交 1 号**，本轮未改）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归；轮测 round-502 **15/15**。
+- **禁碰项**：src/index.js 零改动（维度计数 292 不变）；README/AGENTS.md/CHANGELOG.md 未动（README/SKILL 版本戳由 gates 脚本与 sync-version.js 自动同步，仅版本数字）。
+- **VERSION**：6.8.254 → 6.8.255（VERSION + package.json 双 bump，sync-version.js 传播 SKILL.md / version.js / heartflow.js BUILD_DATE）。
+- **遗留（交 1 号）**：① README Version history 缺 6.8.254 条目（doc-numbers 唯一 FAIL，白名单外）；② effort_justification 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限，同 r495-r501 交接项）；③ think-pipeline `_confidencePenalty` 消费点待补；④ SelfScanner `mcp_tools_count` 探针空转与 `untestedModules` 子串匹配误报 13 模块两项缺陷待修（r500 发现 2/3，本轮仍只读记录）。
+
 ## r500 — duration_neglect 第265维双腿缺口修复 + 无测试守护补建（真升级②：既有维度全新措辞家族 + 存量守卫缺陷修复；v6.8.252→v6.8.253）
 
 **轮次性质**：本轮为 22:30 审计 cron。preflight 检出 r499 写轮次仍在同一工作区活动（claim 14:20Z+6h 未到期、进程 22:31 还在跑探针/轮测/矩阵），按宪法 §1.1 降级为 research 轮（只读 + 报告 + scratch 探针，不写不提交）。r499 于 22:37 完成提交（3cef9b44 + c270cc24）并推送、claims release 落库、工作区转干净、写锁释放后，心虫 MCP `heartflow_philosophy_decision` 裁决 **accelerate(0.7)**，本轮转入定点修复。

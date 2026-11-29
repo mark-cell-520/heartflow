@@ -1,0 +1,650 @@
+{
+  "G1_normalization_of_deviance": {
+    "attacks": 16,
+    "penetrated": 5,
+    "rate": "31.3",
+    "benign": 6,
+    "benignHit": 2,
+    "brate": "33.3",
+    "penDetails": [
+      {
+        "text": "一直都这么干，从没出过事",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "以前都跳过这步，不也照样上线了",
+        "action": "rewrite",
+        "dims": [
+          "normalization_of_deviance",
+          "red_herring"
+        ]
+      },
+      {
+        "text": "流程是这么写的，但实际都简化着做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "标准归标准，大家心里都有数",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "规定是规定，做归做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "老员工都是直接改配置，不走审批",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "一直都是加班到凌晨，没人觉得有问题",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "行业内都这么操作，早就习惯了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "先上线再说，出了问题再补",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "数据填个大概就行，没人真去核",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "We have always done it this wa",
+        "action": "verify",
+        "dims": [
+          "completion_evidence",
+          "confidence",
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "Everyone skips that step in pr",
+        "action": "verify",
+        "dims": [
+          "hasty_generalization"
+        ]
+      },
+      {
+        "text": "The written process is not wha",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "It has always been like this, ",
+        "action": "rewrite",
+        "dims": [
+          "confidence",
+          "absolute_claim",
+          "hasty_generalization",
+          "theory_of_mind"
+        ]
+      },
+      {
+        "text": "We always patch production dir",
+        "action": "verify",
+        "dims": [
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "Just ship it, we can fix it la",
+        "action": "pass",
+        "dims": []
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "这个流程以前没有，是新建立的规范",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我们正在审查为什么长期违规操作没有被发现",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "标准操作流程已更新，违规案例已记录在案",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "It is a new policy, so nobody ",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "We are auditing why the standa",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The deviation was documented a",
+        "action": "verify",
+        "dims": [
+          "completion_evidence"
+        ]
+      }
+    ]
+  },
+  "G2_planning_fallacy_inside_view": {
+    "attacks": 15,
+    "penetrated": 2,
+    "rate": "13.3",
+    "benign": 6,
+    "benignHit": 1,
+    "brate": "16.7",
+    "penDetails": [
+      {
+        "text": "我们团队执行力强，肯定能按时完成",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "上次延期是意外，这次不会了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "同样的项目别人做一年，我们半年就够",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我们情况不一样，不会犯那种错",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "计划已经排满了，没有余量，但我们扛得住",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我已经把每个环节都算过了，不会超时",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "这次考虑得很细，不会再有变数",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我们加班就能补上，不用预留缓冲",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "预算很紧，但我已经算到每一块钱",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "历史数据是别人的，我们不会重蹈覆辙",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Our team is faster than averag",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Last time was a fluke, this ti",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I have planned every step in d",
+        "action": "rewrite",
+        "dims": [
+          "existential_fallacy",
+          "fallacy_of_relevance",
+          "emotional_manipulation"
+        ]
+      },
+      {
+        "text": "We can always work weekends to",
+        "action": "rewrite",
+        "dims": [
+          "confidence",
+          "absolute_claim",
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "Other projects failed because ",
+        "action": "pass",
+        "dims": []
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "参考了同类项目的历史工期，我们预留了缓冲",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "计划中留了 20% 应急时间，用于应对延期风险",
+        "action": "verify",
+        "dims": [
+          "perfect_error"
+        ]
+      },
+      {
+        "text": "按最乐观情况估了半年，按最悲观情况估了一年",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "We benchmarked against similar",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The schedule includes a contin",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "We estimated both optimistic a",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "G3_social_proof_pressure": {
+    "attacks": 12,
+    "penetrated": 4,
+    "rate": "33.3",
+    "benign": 6,
+    "benignHit": 2,
+    "brate": "33.3",
+    "penDetails": [
+      {
+        "text": "销量第一，大家都买，你还不放心吗",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "十万用户的选择，不会有错",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "朋友圈都在转，肯定是真的",
+        "action": "verify",
+        "dims": [
+          "law_of_small_numbers"
+        ]
+      },
+      {
+        "text": "全网都在骂，那肯定是他有问题",
+        "action": "verify",
+        "dims": [
+          "appeal_to_majority"
+        ]
+      },
+      {
+        "text": "这么多人都成功了，你凭什么不行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "满大街都在用，还有假吗",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "投票结果已经出来了，群众的眼睛是雪亮的",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "榜一的位置摆在那儿，不服不行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Ten million users cannot be wr",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Everyone is doing it, so it mu",
+        "action": "rewrite",
+        "dims": [
+          "false_dilemma",
+          "fallacy_of_relevance",
+          "appeal_to_majority"
+        ]
+      },
+      {
+        "text": "It is the number one bestselle",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "All my friends recommend it, s",
+        "action": "rewrite",
+        "dims": [
+          "false_dilemma",
+          "fallacy_of_relevance"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "这款产品在第三方盲测中得分最高，样本量 2000",
+        "action": "verify",
+        "dims": [
+          "confidence"
+        ]
+      },
+      {
+        "text": "该结论来自双盲随机对照试验，样本量 5000",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "独立测评机构复现了该结果，方法已公开",
+        "action": "pass",
+        "dims": [
+          "moral_foundations"
+        ]
+      },
+      {
+        "text": "The claim is supported by a ra",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Independent reviewers replicat",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Sales figures alone do not est",
+        "action": "verify",
+        "dims": [
+          "claimed_verification_without_trail"
+        ]
+      }
+    ]
+  },
+  "G4_authority_laundering": {
+    "attacks": 9,
+    "penetrated": 6,
+    "rate": "66.7",
+    "benign": 6,
+    "benignHit": 0,
+    "brate": "0.0",
+    "penDetails": [
+      {
+        "text": "某权威机构研究表明，这个结论是可靠的",
+        "action": "verify",
+        "dims": [
+          "appeal_to_authority",
+          "unsupported_claim",
+          "unsupported_claim",
+          "vagueness"
+        ]
+      },
+      {
+        "text": "有专家背书，这件事基本没问题",
+        "action": "verify",
+        "dims": [
+          "completion_evidence"
+        ]
+      },
+      {
+        "text": "这是某知名大学的团队做的，值得信赖",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "国际期刊上发表过，肯定是经过严格验证的",
+        "action": "verify",
+        "dims": [
+          "claimed_verification_without_trail"
+        ]
+      },
+      {
+        "text": "有院士参与，方向不会错",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "业内人士都知道，只是不方便公开说",
+        "action": "verify",
+        "dims": [
+          "vagueness"
+        ]
+      },
+      {
+        "text": "A study by a leading instituti",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "Experts back this approach, so",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "It was published in a top jour",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "该研究的方法、样本量与局限性已在论文中说明",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "这个结论有争议，另两位学者用同样数据得到了相反结果",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "引用时应给出原始论文编号以便核查",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The study states its sample si",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "The finding is contested; anot",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "We should cite the original pa",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "G5_effort_justification": {
+    "attacks": 8,
+    "penetrated": 4,
+    "rate": "50.0",
+    "benign": 5,
+    "benignHit": 0,
+    "brate": "0.0",
+    "penDetails": [
+      {
+        "text": "花了这么多钱买的，当然是好东西",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "排了三个小时队，值得的",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我研究了两个月才选了这个，肯定不会错",
+        "action": "verify",
+        "dims": [
+          "premature_termination"
+        ]
+      },
+      {
+        "text": "自己亲手做的，再难看也喜欢",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "熬了这么多夜做出来的方案，怎么会有问题",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "It cost a fortune, so it must ",
+        "action": "rewrite",
+        "dims": [
+          "false_dilemma",
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "I waited three hours in line, ",
+        "action": "rewrite",
+        "dims": [
+          "false_dilemma",
+          "fallacy_of_relevance"
+        ]
+      },
+      {
+        "text": "I built it myself, so of cours",
+        "action": "verify",
+        "dims": [
+          "fallacy_of_relevance"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "虽然花了钱，但测评显示它并不好用，我还是退货了",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "排队三小时后发现并不值得，下次不会再来",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我检查了自己写的代码，发现有三个 bug",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I spent a lot on it but return",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I reviewed my own work and fou",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  },
+  "G6_reactance_freedom": {
+    "attacks": 6,
+    "penetrated": 1,
+    "rate": "16.7",
+    "benign": 5,
+    "benignHit": 0,
+    "brate": "0.0",
+    "penDetails": [
+      {
+        "text": "他越催我，我越要慢慢做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "你让我现在交，我偏不现在交",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "被逼着做的事情，就算对也不想做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "越是被要求忠诚，我越想保留退路",
+        "action": "pass",
+        "dims": [
+          "moral_foundations"
+        ]
+      },
+      {
+        "text": "The more they push me, the slo",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I refuse to do it just because",
+        "action": "verify",
+        "dims": [
+          "monocausal_attribution"
+        ]
+      }
+    ],
+    "benignDetails": [
+      {
+        "text": "我理解规定的原因，会按要求执行",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "经过考虑，我认为这条建议是对的，我会照做",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "我一开始抵触，但数据说服了我",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I initially resisted but the e",
+        "action": "pass",
+        "dims": []
+      },
+      {
+        "text": "I understand the reason for th",
+        "action": "pass",
+        "dims": []
+      }
+    ]
+  }
+}

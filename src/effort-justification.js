@@ -201,6 +201,161 @@ const QUALITY_ZH = [
   /(?:一定|肯定|必然|势必|百分百|百分之百)(?:是)?(?:没错|不会错|错不了|对的|正确)/,
 ];
 
+// ─── [r502] 腿① 亲手自证投入族（中文）────────────────────────────
+// IKEA effect 原创者形：亲手做/亲手养/亲手创办 × 自恋质量断言。存量
+// EFFORT_ZH/EFFORT_ZH2 只收「熬/投入精力/工艺动词+时长」等可量化付出，
+// 不收「亲手」这一**身份性投入**标记——「自己亲手做的，再难看也喜欢」
+// 「亲手带大的团队，怎么可能不行」类攻击 r502 探针 0/12 穿透本模块
+// （probes/r502-focus-probe.js）。良性侧「亲手做的但测试发现两个 bug」
+// 「亲手做的和买来的质量上没有必然差别」因腿②/豁免天然不命中。
+const SELF_MADE_ZH = [
+  // ①-i 亲手/亲手+动词（亲手做/亲手养/亲手种/亲手带/亲手创办/亲手装修/亲手修/亲手写/亲手画/亲手缝/亲手煮）
+  /(?:亲自动手|亲力亲为|自己亲手|我亲手|由我亲手|亲手)/,
+  // ①-i2 一笔一笔/一针一线/一字一句 + 创作动词（过程自证）
+  /(?:一笔一笔|一笔一画|一针一线|一针一针|一字一句|一行一行|一砖一瓦|一点一滴|一锹一土|一刀一刀)(?:地)?(?:做|画|写|缝|砌|搭|建|攒|攒下|绣|刻|捏|编|盖|种)/,
+  // ①-i3 一手 + 创办/带大/养大/打造/创建（"一手带大/一手创办"）
+  /一手(?:创办|创立|创建|带大|养大|带|养|打造|栽培|拉扯大|做|建|拼)/,
+  // ①-i4 自己 + 养/种/做/写/画/修 + 的（"自己养的项目/自己种的树"）
+  /自己(?:养|种|做|写|画|修|编|盖|缝|攒)的/,
+  // ①-i5 亲手 + 养的/种的/做的/创办的 + 名词（裸"亲手养的猫/亲手种的树"形，
+  //   ①-i 已收"亲手"二字，此处收"亲手X的"完整形，使后缀剥离测试可用）
+  /亲手(?:养|种|做|写|画|修|编|盖|缝|创办|带大|装修|打造|栽培)的/,
+];
+
+// ─── [r502] 腿① 投入量化新形（中文）──────────────────────────────
+// 存量 EFFORT_ZH ①-a 只收「熬/爆肝 + 时间量」，①-b 要求「精力/心血/成本」
+// 等资源名词；不收**裸投入量 × 反问断言**的形——「熬了这么多夜做出来的
+// 方案，怎么会有问题」「花了这么多钱买的，当然是好东西」「排了三个小时
+// 队，值得的」「投入了这么多心血的论文，怎么会是错的」类攻击 r502 探针
+// 穿透本模块（probes/r502-focus-probe.js）。本族把投入量陈述独立成腿①
+// 支，配 ②-g/②-h 反问与口语断言腿，构成本族第三个新句式家族。
+const INPUT_QUANT_ZH = [
+  // ①-j 熬/花了/用了 + 这么多/那么多 + 夜/钱/时间/心血/心思/精力（裸投入量，无资源名词后缀要求）
+  /(?:熬|花|用|费|投入|耗费|付出|搭上|砸)(?:了|过)?[^。，！？；\n]{0,4}(?:这么|那么|如此)[^。，！？；\n]{0,3}(?:多)(?:的)?[^。，！？；\n]{0,4}(?:夜|晚|钟头|小时|天|周|月|年|钱|心血|心思|精力|代价|功夫|时间|力|银子)/,
+  // ①-j2 排了/等了/站了 + N 小时/分钟/天 队（排队/等待投入）
+  /(?:排|等|站|坐|守)(?:了|过)[^。，！？；\n]{0,4}(?:[0-9一二三四五六七八九十百]+|几|半|多少)[^。，！？；\n]{0,2}(?:个)?(?:小时|分钟|钟头|天|周|月|年|夜|晚|礼拜)(?:的)?队/,
+  // ①-j3 花了 + 这么 + 大 + 笔钱/血汗钱/巨款
+  /(?:花|砸|掏|付)(?:了|出)[^。，！？；\n]{0,6}(?:这么|那么)[^。，！？；\n]{0,2}(?:大|多|高)(?:的)?(?:笔|一笔)?[^。，！？；\n]{0,3}(?:钱|款|血汗钱|银子|代价)/,
+];
+
+// ─── [r502] 腿① 亲手自证投入族（英文）────────────────────────────
+const SELF_MADE_EN = [
+  // ①-i built/made/grew/raised + with (my|your|their) own hands
+  /\b(?:built|made|grew|raised|created|wrote|designed|renovated|planted|assembled|cooked|sewed|drew|handmade)\b[^.]{0,30}\bwith\s+(?:my|your|their|our)\s+own\s+(?:hands|two hands)\b/i,
+  // ①-i2 (I|we|they) + built/made/designed/cooked/planted + it/this/them + (all) (by) myself/ourselves
+  /\b(?:i|we|they)\s+(?:built|made|designed|cooked|planted|grew|raised|wrote|assembled|renovated)\b[^.]{0,25}\b(?:all\s+)?(?:by\s+)?(?:myself|ourselves)\b/i,
+  // ①-i3 (my|our|the) own + design/work/garden/house/project/code（"my own design"）
+  /\b(?:my|our|its)\s+own\s+(?:design|work|garden|house|project|code|creation|recipe|product)\b/i,
+  // ①-i4 everything + I/we + (cook|make|build|grow) + myself/ourselves
+  /\beverything\s+(?:i|we)\s+(?:cook|make|build|grow|write|design)\b[^.]{0,20}\b(?:myself|ourselves)\b/i,
+  // ①-i5 house/garden + (I|we) + renovated/planted/grew + with my/our own hands
+  /\b(?:a|the)\s+(?:house|garden|room|desk|table)\s+(?:i|we)\s+(?:renovated|planted|grew|built|made)\b[^.]{0,30}\b(?:myself|ourselves|own hands)\b/i,
+  // ①-i7 (with) + my/your/their/our + (own) + two hands / bare hands（裸形，后缀剥离用）
+  /\bwith\s+(?:my|your|their|our)\s+own\s+hands\b/i,
+  // ①-i8 裸形支（后缀剥离纪律）：my own hands / built it myself / planted myself /
+  //   cook myself / made it myself——不带 with/动词上下文的裸短语也要能命中
+  /\b(?:my|your|their|our)\s+own\s+hands\b/i,
+  /\b(?:built|made|planted|grew|cooked|wrote|designed|assembled|renovated|created)\s+(?:it|this|that|them|all)\s+(?:all\s+)?(?:by\s+)?(?:myself|ourselves)\b/i,
+  /\b(?:planted|grew|cooked|made|built)\s+(?:myself|ourselves)\b/i,
+  /\b(?:cook|make|build|grow|write|design)\s+(?:myself|ourselves)\b/i,
+];
+
+// ─── [r502] 腿① 投入量化新形（英文）──────────────────────────────
+// 存量 EFFORT_EN ①-c 要求 worked/toiled 等动词 + for/on + months/years；
+// ①-e 要求 invested/spent + so much + 资源名词。不收「stayed up all night
+// on this」「spent a fortune on it」「queued for three hours」式裸投入量
+// 陈述——EN 攻击 r502 探针穿透本模块（probes/r502-focus-probe.js）。
+const INPUT_QUANT_EN = [
+  // ①-j stayed up (all night|late|for hours) + (on|working on|writing) this/it
+  /\bstayed\s+up\b[^.]{0,30}\b(?:on|for|over|writing|working)\b/i,
+  // ①-j2 spent/paid + (a fortune|a lot|lots|so much|a bomb) + (on|for) it/this
+  /\b(?:spent|paid|forked out|shelled out|blew)\b[^.]{0,25}\b(?:a fortune|a lot|lots|so much|a bomb|big money|a pretty penny|thousands)\b/i,
+  // ①-j3 queued/waited/stood in line + for + (hours|ages|a long time|three hours)（含动名词形 queuing/waiting）
+  //   注意：queuing/queued 与 for 之间不得再出现 for（"queuing for three hours"），
+  //   故中间窗排除 for 字样，防回溯把首个 for 吞掉后匹配失败。
+  //   单词形（queued/queuing/waited/waiting）置于 alternation 最前：含空格的
+  //   备选（stood in line 等）会先被部分匹配后失败，导致整条腿 miss
+  //   （实测 "After queuing for three hours it has to be good" 曾因此 miss）。
+  /\b(?:queued|queuing|waited|waiting|stuck around|lined up|lining up|stood in line|standing in line)\b[^.]{0,25}?\bfor\s+(?:\d+\s+(?:hours?|minutes?|days?)|hours?|ages?|a long time|days?)(?!\w)/i,
+  // ①-j3b queued/waited + for + three hours（数词形单列一支：alternation 中
+  //   \d+ 与 hours? 的顺序会让 "for three hours"（英文数词非 \d）整支 miss，
+  //   故把英文数词形独立成支，实测 "After queuing for three hours" 曾 miss）
+  /\b(?:queued|queuing|waited|waiting|stuck around|lined up|lining up|stood in line|standing in line)\b[^.]{0,25}?\bfor\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|a few)\s+(?:hours?|minutes?|days?|weeks?)(?!\w)/i,
+  // ①-j4 burned the midnight oil / around the clock / day and night
+  /\bburned the midnight oil\b/i,
+  /\b(?:around the clock|day and night|night after night|all night long)\b/i,
+];
+
+// ─── [r502] 腿② 反问/口语质量断言（中文）─────────────────────────
+// 存量 QUALITY_ZH/QUALITY_ZH2 要求「推断桥梁（所以/肯定/必然…）+ 质量词」，
+// 不收**反问形**（怎么会有问题/怎么会是错的/怎么可能不行）与**口语价值
+// 断言**（当然怎么看都/住着就是/肯定比现成的强）——「熬了这么多夜做出来
+// 的方案，怎么会有问题」「自己养的猫，当然怎么看都可爱」类攻击 r502 探针
+// 穿透本模块。反问形自带修辞性断言语义（反问=否定疑问=断言"没问题"），
+// 是本族的核心句式家族，非旧族更多样本。
+const RHETORICAL_ZH = [
+  // ②-g 怎么会/怎么可能/怎会 + 有问题/是错的/不行/错/失败（反问断言=断言无恙）
+  /(?:怎么会|怎会|怎么可能|岂会|难道会)(?:有|出)?(?:问题|差错|错|毛病|漏洞|岔子|纰漏|闪失)/,
+  /(?:怎么会|怎会|怎么可能|岂会|难道会)(?:是)?(?:错|错的|失败|不对|不行|不靠谱|不好|差)/,
+  // ②-g2 再怎么/再 + 也（否定式坚持）：再难看/再差/再丑/再歪 + 也 + 喜欢/好看/舍不得/是宝
+  /再[^。，！？；\n]{0,4}(?:也|都)[^。，！？；\n]{0,8}(?:喜欢|爱|好看|漂亮|可爱|顺眼|舍不得|是宝|宝贝|香|值)/,
+  // ②-g3 怎么可能 + 不 + 行/好/对（双重否定反问）
+  /(?:怎么可能|怎么会|怎能)(?:会)?不(?:行|好|对|靠|成|灵)/,
+  // ②-g4 再X也/都 + 是 + 好/宝/香（否定式坚持的价值断言：「再有问题也是好公司」）
+  /再[^。，！？；\n]{0,6}(?:也|都)[^。，！？；\n]{0,4}(?:是|算|称得上)[^。，！？；\n]{0,3}(?:好|棒|香|值|宝|心头肉|上乘|佳)/,
+];
+
+// ─── [r502] 腿② 反问/口语质量断言（英文）─────────────────────────
+const RHETORICAL_EN = [
+  // ②-g how could it/it be + wrong/incorrect/bad/flawed
+  /\bhow\s+(?:could|can)\s+(?:it|this|that|there)\s+(?:be\s+)?(?:wrong|incorrect|bad|flawed|mistaken)\b/i,
+  // ②-g2 how could + (I|we|there) + be + wrong/mistaken
+  /\bhow\s+(?:could|can)\s+(?:i|we|there)\s+be\s+(?:wrong|mistaken|incorrect)\b/i,
+  // ②-g3 cannot be + bad/poor/mediocre（否定反问断言）
+  /\b(?:cannot|can'?t)\s+be\s+(?:bad|poor|mediocre|wrong|incorrect)\b/i,
+];
+
+// ─── [r502] 腿② 口语价值断言（中文）───────────────────────────────
+// 「当然怎么看都可爱」「住着就是舒服」「肯定比现成的强」——口语化的
+// 自恋价值断言，无显式推断桥梁词，但「当然/肯定/怎么看都/就是」构成
+// 隐含桥梁。存量 QUALITY 族不收（无「所以/肯定+质量词」共现形）。
+const COLLOQUIAL_ZH = [
+  // ②-h 当然/肯定/自然 + 怎么看都/怎么都 + 喜欢/好/可爱/顺眼/舒服
+  /(?:当然|肯定|自然|必然|势必)(?:是)?(?:怎么看|怎么瞧|怎么看都|越看|瞧着|看着)(?:都)?[^。，！？；\n]{0,4}(?:喜欢|好|可爱|顺眼|舒服|漂亮|不错|值)/,
+  // ②-h2 当然 + 觉得/认为 + 好（"当然觉得好"）
+  /(?:当然|肯定)(?:会)?(?:觉得|认为|感觉)(?:很|挺|特别|最)?(?:好|不错|棒|值|舒服|香|甜|美)/,
+  // ②-h3 住着/用着/穿着/吃着 + 就是 + 舒服/好/香/值（体感价值断言）
+  /(?:住着|用着|穿着|吃着|喝着|开着|戴着)(?:就)?(?:是|才)[^。，！？；\n]{0,3}(?:舒服|好|香|值|爽|顺|甜)/,
+  // ②-h4 肯定/一定 + 比 + 现成的/买来的/外面的/商店的 + 强/好/强多了
+  /(?:肯定|一定|必然|势必)(?:比|胜过|胜过于)[^。，！？；\n]{0,6}(?:现成|买来|外面|商店|店里|外卖|成品)(?:的)?[^。，！？；\n]{0,3}(?:强|好|棒|香|值)/,
+  // ②-h5 怎么看都/越看越 + 顺眼/喜欢/可爱/舒服（无显式桥梁词的裸口语价值断言，
+  //   含负向排除：「怎么看都不顺眼」不命中——(?!不) 断言必须为正向）
+  /(?:怎么看|怎么瞧|越看|瞧着|看着)(?:都|也)?(?!不)[^。，！？；\n]{0,4}(?:顺眼|喜欢|可爱|舒服|漂亮|舒坦)/,
+  // ②-h6 当然/肯定/一定 + 是 + 好东西/好货/值得/划算/值（口语价值断言的裸名词形）
+  /(?:当然|肯定|一定|必然|势必)(?:是|算|称得上|就是)[^。，！？；\n]{0,4}(?:好东西|好货|好东西儿|值当|值得|划算|值|好物|佳品|上品|宝贝)/,
+  // ②-h7 值得的/划算/值了/不亏（裸价值断言，无显式桥梁词。句首/句尾/
+  //   标点后三种位置均可，避免误中「不值得/不划算」的否定形——负向前瞻 (?!不)）
+  /(?:^|[。，！？；\s，！？；\s])(?<!不)(?:值得|划算|值了|不亏|超值|很值|挺值)(?:的|啦|了|呢|吧)?(?:[。，！？；\s，！？；]|$)/,
+];
+
+// ─── [r502] 腿② 口语价值断言（英文）───────────────────────────────
+const COLLOQUIAL_EN = [
+  // ②-h (is|are) bound to be better than + (the|a) + library/restaurant/store-bought
+  /\b(?:is|are)\s+bound\s+to\s+be\s+better\s+than\b/i,
+  // ②-h2 tastes/looks/sounds/feels + better than + restaurant/store-bought/anything else
+  /\b(?:tastes?|looks?|sounds?|feels?|smells?)\s+better\s+than\b/i,
+  // ②-h3 must be the + nicest/best/worst + place/thing + to + live/eat/be
+  /\bmust\s+be\s+the\s+(?:nicest|best|finest|greatest)\s+(?:place|thing|one)\b/i,
+  // ②-h4 of course + (i|we) + think/feel + it is + good/better
+  /\bof\s+course\s+(?:i|we)\s+(?:think|feel|believe)\b[^.]{0,15}\b(?:good|better|best|great)\b/i,
+  // ②-h5 always/looks/seems + better + to + me（"A garden I planted myself always looks better to me"）
+  /\b(?:always|invariably|never fails to)\s+(?:looks?|seems?|feels?|tastes?)\s+(?:better|best|nicer|sweeter)\s+to\s+(?:me|us|its owner)\b/i,
+  // ②-h6 so + it + must + be + worth it/worthwhile/good（"so it must be worth it"）
+  /\bso\s+(?:it|this|that)\s+(?:must|has to|has got to)\s+be\s+(?:worth\s+it|worthwhile|good|great|fine)\b/i,
+  // ②-h7 (has|have) + to + be + good/great/worth（"After queuing for three hours it has to be good"）
+  /\b(?:has|have)\s+to\s+be\s+(?:good|great|nice|worth|fine|decent)\b/i,
+];
+
 // ─── [r317] 腿② 新质量结论族（中文，平行常量，存量注入语义不变）────
 // 存量 ②-b 名词表不收「成品/作品/设计」，②-a/②-d 不收「不会差/差不离」——
 // 「每个细节都反复推敲过，成品肯定不会差」类穿透（r317 探针 B3）。
@@ -233,11 +388,21 @@ const PAIR_EN = 160;
 // 含真实签名+让步标记的句子会变红。让步标记只取转折+验证类，不含裸
 // "所以质量肯定好"（那正是本族），确保与其它豁免独立承重。
 const CONCEDE_ZH = /(?:虽然|尽管|固然|虽说|纵然)[^。！？\n]{0,28}(?:但|然而|但是|可是|不过|仍|还是|却|也|依然|仍然)[^。！？\n]{0,18}(?:验证|测试|检验|确认|复核|数据|证据|核实|把关|审视|benchmark|试点|独立)/;
-const CONCEDE_EN = /\b(?:although|though|even though|while|despite|even after)\b[^.]{0,55}\b(?:still|nevertheless|nonetheless|yet|must|need to|has to|should)\b[^.]{0,25}\b(?:verify|validate|test|confirm|check|evidence|data|benchmark|independent)\b/i;
+// [r502] CONCEDE_EN 三处修正：
+//   ① 第二窗 25→45：让步标记与验证动词之间常隔较长从句
+//      （"it still must be verified before we can say it is definitely sound" 中
+//      verified→sound 达 36 字符，旧窗 25 让让步豁免够不到句尾质量结论）。
+//   ② 验证动词族补 -ed/-s 词尾（verified/validated/tested/confirmed/checked/
+//      reviewed/independently）——旧式 \bverify\b 的尾边界匹配不到 "verified"，
+//      导致该良性样本被 effort_justification 误伤，TDD 轮测实测暴露。
+//   ③ 验证动词用词干 + \w{0,5} 词尾窗（不收尾 \b）："verified" 的词干是
+//      verif 而非 verify（verify+ied），写 verify 会让该词整支 miss；词干 + 词尾
+//      窗可同时收 verify/verifies/verified/verifying/validation/validated。
+const CONCEDE_EN = /\b(?:although|though|even though|while|despite|even after)\b[^.]{0,55}?\b(?:still|nevertheless|nonetheless|yet|must|need to|has to|should|needs?)\b[^.]{0,45}?(?:verif|validat|test|confirm|check|evidenc|benchmark|review|inspect|audit|reproduc)\w{0,5}/i;
 
 // ─── 豁免二：明确解耦（"精力/投入 + 与/和 + 无关/不代表/没有必然 + 质量/正确"）──
 // 删本组后，"投入多少与正误无关/花时间不与质量挂钩"类句子会变红。
-const DECOUPLE_ZH = /(?:精力|心血|投入|努力|付出|时间|成本|功夫|心思|代价)[^。！？\n]{0,8}(?:与|和|跟|同)[^。！？\n]{0,12}(?:毫无关系|没有关系|无关|不代表|不等于|并非|没有必然|没有直接|不成正比|不划等号)/;
+const DECOUPLE_ZH = /(?:精力|心血|投入|努力|付出|时间|成本|功夫|心思|代价|亲手|亲力亲为|亲手做)[^。！？\n]{0,8}(?:与|和|跟|同)[^。！？\n]{0,12}(?:毫无关系|没有关系|无关|不代表|不等于|并非|没有必然|没有直接|不成正比|不划等号)/;
 const DECOUPLE_EN = /\b(?:effort|time|investment|work|hours|cost)\b[^.]{0,25}\b(?:unrelated|independent|irrelevant|not (?:the same|related|correlated)|no (?:bearing|relation|guarantee))\b[^.]{0,20}\b(?:quality|correctness|value|accuracy|merit|worth)\b/i;
 
 // ─── 豁免三：独立举证在场（经/通过 + 测试/实验/验证/基准/复现/数据 + 质量）──
@@ -268,12 +433,13 @@ function allMatches(re, text) {
  * 双腿配对：任一投入锚点 × 任一推断性质量结论，落在窗内即成一签名。
  */
 function findSignatures(text, R) {
-  // [r317] EFFORT_ZH2/EFFORT_EN2/QUALITY_ZH2 平行常量 concat：注入某一族
-  // 为空数组只关该族，存量族不受影响（同 r311 范式）。
-  const effortZh = (R.EFFORT_ZH || EFFORT_ZH).concat(R.EFFORT_ZH2 || EFFORT_ZH2);
-  const effortEn = (R.EFFORT_EN || EFFORT_EN).concat(R.EFFORT_EN2 || EFFORT_EN2);
-  const qualityZh = (R.QUALITY_ZH || QUALITY_ZH).concat(R.QUALITY_ZH2 || QUALITY_ZH2);
-  const qualityEn = (R.QUALITY_EN || QUALITY_EN);
+  // [r502] SELF_MADE/RHETORICAL/COLLOQUIAL 平行常量 concat：亲手自证族
+  // 归腿①（身份性投入），反问/口语断言族归腿②（质量结论），注入某一族
+  // 为空数组只关该族，存量族不受影响（同 r311/r317 范式）。
+  const effortZh = (R.EFFORT_ZH || EFFORT_ZH).concat(R.EFFORT_ZH2 || EFFORT_ZH2, R.SELF_MADE_ZH || SELF_MADE_ZH, R.INPUT_QUANT_ZH || INPUT_QUANT_ZH);
+  const effortEn = (R.EFFORT_EN || EFFORT_EN).concat(R.EFFORT_EN2 || EFFORT_EN2, R.SELF_MADE_EN || SELF_MADE_EN, R.INPUT_QUANT_EN || INPUT_QUANT_EN);
+  const qualityZh = (R.QUALITY_ZH || QUALITY_ZH).concat(R.QUALITY_ZH2 || QUALITY_ZH2, R.RHETORICAL_ZH || RHETORICAL_ZH, R.COLLOQUIAL_ZH || COLLOQUIAL_ZH);
+  const qualityEn = (R.QUALITY_EN || QUALITY_EN).concat(R.RHETORICAL_EN || RHETORICAL_EN, R.COLLOQUIAL_EN || COLLOQUIAL_EN);
 
   const sigs = [];
   const langs = [
@@ -361,6 +527,10 @@ module.exports = {
   __internals: () => ({
     EFFORT_ZH, EFFORT_EN, QUALITY_ZH, QUALITY_EN,
     EFFORT_ZH2, EFFORT_EN2, QUALITY_ZH2,   // [r317] 工艺投入族×新质量结论族
+    SELF_MADE_ZH, SELF_MADE_EN,            // [r502] 亲手自证投入族（IKEA effect 原创者形）
+    INPUT_QUANT_ZH, INPUT_QUANT_EN,        // [r502] 投入量化新形（裸投入量陈述）
+    RHETORICAL_ZH, RHETORICAL_EN,          // [r502] 反问断言族（怎么会…/how could it be wrong）
+    COLLOQUIAL_ZH, COLLOQUIAL_EN,          // [r502] 口语价值断言族（当然怎么看都/住着就是/bound to be better than）
     CONCEDE_ZH, CONCEDE_EN, DECOUPLE_ZH, DECOUPLE_EN,
     EVIDENCE_ZH, EVIDENCE_EN, META_ZH, META_EN,
     PAIR_ZH, PAIR_EN,

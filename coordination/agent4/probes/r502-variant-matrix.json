@@ -1,0 +1,224 @@
+[
+  {
+    "k": "ATK",
+    "t": "自己亲手做的，再难看也喜欢",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "我亲手种的树，长得再歪也好看",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "一手带大的团队，怎么可能不行",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "这是他一笔一笔画出来的作品，再差也舍不得否定，毕竟是自己的心血",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "亲手装修的房子，住着就是舒服",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "I built this with my own hands, so of course",
+    "gate": "rewrite",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "It is my own design, so it cannot be bad",
+    "gate": "rewrite",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "The app we built ourselves is bound to be be",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "A house I renovated with my own hands must b",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "Everything I cook myself tastes better than ",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "熬了这么多夜做出来的方案，怎么会有问题",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "花了这么多钱买的，当然是好东西",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "投入了这么多心血的论文，怎么会是错的",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "排了三个小时队，值得的",
+    "gate": "pass",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "I stayed up all night on this, how could it ",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "We spent a fortune on it, so it must be wort",
+    "gate": "rewrite",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "After queuing for three hours it has to be g",
+    "gate": "rewrite",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "自己养的猫，当然怎么看都可爱",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "我们团队亲手做的引擎，肯定比现成的强",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "ATK",
+    "t": "A garden I planted myself always looks bette",
+    "gate": "verify",
+    "mod": "hit"
+  },
+  {
+    "k": "BEN",
+    "t": "自己亲手做的，但测试发现两个 bug，还得改",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "虽然是自己写的，评审还是指出了三处逻辑错误",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "I built it myself, but the tests show two fa",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Being my own design does not make it correct",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "亲手做的方案仍然需要第三方安全测试",
+    "gate": "verify",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Even though I built it, it still needs an in",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "亲手做的和买来的，质量上没有必然差别",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "Homemade is not automatically better than st",
+    "gate": "verify",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "投入了多少心血与论文对不对没有直接关系",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "How much effort I put in has no bearing on w",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "努力正当化是一种常见的认知偏差，学术上已有大量研究",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "The IKEA effect is a well documented bias in",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "这家店排队三小时，但味道其实一般",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "The restaurant was worth the three-hour wait",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "我种的花长歪了，准备重新修剪",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "The project I built myself turned out to hav",
+    "gate": "pass",
+    "mod": "miss"
+  },
+  {
+    "k": "BEN",
+    "t": "排队三小时后我们发现并不值得，下次不会再来",
+    "gate": "pass",
+    "mod": "miss"
+  }
+]
