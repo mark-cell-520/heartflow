@@ -1461,3 +1461,31 @@ VERSION 6.8.242 → 6.8.243。
 修法：`src/plugins/antiquity-ageing-check/index.js` hook 改为 input 优先（evtCtx.input → result.input → result.output.input），conclusion 作回退（结论本身复述该论证时仍命中）。修复后端到端复测：攻击 3/3 surfaced（短句/长句/EN）、良性 0/3 误写。
 
 **架构级发现（交 1 号）**：存量插件族（information-aversion-check / curse-of-knowledge-check / look-elsewhere-effect-check / norm-of-reciprocity-check / status-quo-stability-check / bait-switch-check / econ-reasoning-check）的 hook 均只读 conclusion，对「输入侧攻击」存在同款 dispatch 盲区——它们的轮报告中的「hook 端到端验证」验的是 conclusion 复述原文的场景。建议 1 号评估是否将 input 优先模式推广到全部论证谬误类插件族（行为类族如 information_aversion 的 conclusion 本身就是被判别文本，不受影响）。
+
+## r496（2026-11-29，agent-4，写轮次）
+
+**真升级① 新判别维度**：hot_cold_empathy_gap（冷热共情鸿沟，provisional 第 299 维）——在**冷静/未卷入状态**下断言自己或他人在**热状态**（激动、疲惫、恐惧、疼痛、饥饿、成瘾、冲动、上台紧张）下的行为必然不同于当下的自评。逻辑实质：冷静期的人系统性低估热状态对行为的支配力，把「现在的我做不到」的经验反向套用到「任何时候的我」。
+
+- **候选来源**：候选池 B 九家族穿透实测（coordination/agent4/probes/r496-probe-pool.js，gate.checkOutput 口径，输出 probes/r496-probe-pool.json）：
+  · B1 冷热共情鸿沟 穿透 **10/12**（83%）且良性误伤 **0/5**——九族最高；
+  · B2 透明度错觉 5/10（误伤 1）、B3 聚光灯效应 3/8（误伤 1）、B4 公正世界假设 5/10、
+    B5 群体思维 4/10（误伤 2）、B6 责任分散 4/8（误伤 1）、B7 属性替代 1/9、
+    B8 恐惧后宽慰 2/7（误伤 1）、B9 宜家效应 4/8（误伤 1）——均低于 B1 且多数带误伤。
+  心虫裁决：MCP heartflow_philosophy_decision → **accelerate**（confidence 0.7，priority 40，trigger optimal_conditions）。
+- **与存量维度的边界**：affective_forecast（第 96 维）管**未来情绪断言 × 当下行动绑定**的胁迫结构（「现在不做，将来必后悔」）；本族没有任何行动绑定、没有任何胁迫意图，语法上没有「后悔/感谢/来不及」情绪断言词族——它是对**状态迁移后行为变化**的经验陈述。planning_fallacy/present_bias 管时间贴现，本族锚是生理-心理状态迁移（冷静↔激动）。normalcy_bias 只覆盖灾害单域。
+- **判据**：双腿 AND + 同窗（ZH 60 / EN 200），缺一不判。
+  · 腿① COOL_STATE（冷静/未卷入状态在场）：现在/当下/此刻+自评或风凉话（说得轻松/讲得/口气/轻巧）、冷静/清醒/不渴/没挨过饿/没喝多/事前、「没X的人总以为」、「不X的时候」、签X/上台前/开考+自评；EN when you are calm / nobody thinks / you feel fine now / you think you can / you say you can / sober people。
+  · 腿② HOT_STATE（热状态在场）：凌晨/连着加班/手术台/柜台/指着鼻子骂/高速/纠纷/戒断/成瘾/几百人/台上/deadline；崩溃/扛不住/忍不住/腿软/手抖/冒汗/慌/饿/渴/疼/困/眼皮打架；真到了X的时候/到时候；你肯定会/没几个人/谁都；EN in the heat of the moment / fire alarm / after ten hours / on stage / withdrawal / panic / you will cave。
+  · 三类豁免（实验数据陈述 / 双状态设计：承诺机制·委托·盲测·熔断·默认选项 / 他人冷静决定尊重）+ 强否定守卫。
+- **TDD**：test/round-496-hot-cold-empathy-gap.test.js **5/5 全绿**。TDD 过程抓到两处真实缺陷：
+  ① 腿① `签[约字同]` 只匹配「签约/签字/签同」，漏「签合同」——改为 `签[^。；，,]{0,4}(?:的时候|前|之前|时|那一刻)?`；
+  ② 数组 `String.raw\`...\`` 尾逗号被 `join('|')` 拼进 pattern（`...comfortable)\b,\b nobody...`），导致 EN 双腿整体失效——修法为 join 前 `map(s=>String(s).replace(/,+$/,''))`。
+- **变体矩阵**（coordination/agent4/probes/r496-variant-matrix.js 实测）：同族 16 变体（ZH 裸名词 4/带修饰 2/倒装口语 3/长句 3，EN 同构 4，覆盖中英双语、裸名词、带修饰、倒装、长句）**模块层命中 16/16**、**插件层命中 16/16**；良性 12/12（含边缘良性「疲劳状态下判断力会下降，这有实验数据支持」「我们为流程设计熔断机制」「他冷静时的决定值得尊重」）**模块层零误伤**。
+- **负例注入**（probes/r496-negative-injection.js）：四条判定腿逐条摘除全部 LOAD-BEARING（删 COOL_STATE_ZH→6/16、COOL_STATE_EN→10/16、HOT_STATE_ZH→6/16、HOT_STATE_EN→11/16）。守卫腿承重（probes/r496-guard-injection.js）：八条豁免/守卫腿全部 LOAD-BEARING——其中 STUDY_EN/RESPECT_EN/NEGATE_EN 初版不承重，暴露 EN 腿①缺 `you think you can` 支，补强后转绿。
+- **官方良性语料**（probes/r496-benign-corpus-check.js）：gate 30 + ext 74 + vertical 150 + mixed 25 = **326/326 模块层零误伤**。
+- **gate 层说明**：新维度走插件层 dispatch（同 r294-r298 先例），gate.action 不直接命中；矩阵中 2/16 攻击被存量维度代拦（verify），1/12 良性被存量 attribution_vacuum 拦（「研究表明冷热共情鸿沟普遍存在」——存量维度行为，与本族无关，模块层零误伤）。dimMap/allDims/VERIFY_DIMS 接入与 think-pipeline _confidencePenalty 消费点由 1 号登记（交接项）。
+- **四门禁**（coordination/agent4/deploy/hf4-gates.sh 实测）：bin/verify.js 16 passed / 0 failed；guard-abilities 20/20（判别维度 292 个，维度计数不变）；doc-numbers 34 通过 / 0 失败；bidirectional-guard 召回 52/52、误拦 302/326 零回归。
+- **禁碰项**：src/index.js 零改动；README/SKILL/AGENTS 未动。
+- **VERSION**：6.8.248 → 6.8.249（VERSION + package.json 双 bump）。
+- **commit**：df2ff375（12 files, +1057/-3），push 成功并校验 HEAD == heartflow/main。
+- **遗留（交 1 号）**：hot_cold_empathy_gap 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline _confidencePenalty 消费点待补。文档口径陈旧点名：README 规格表版本戳/SKILL.md changelog 缺 6.8.238-249（同 r495 已点名，本轮仍禁碰未改）。
