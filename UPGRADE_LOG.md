@@ -1552,3 +1552,34 @@ VERSION 6.8.242 → 6.8.243。
 - **VERSION**：6.8.249 → 6.8.250（VERSION + package.json 双 bump）。
 - **commit**：见 claims.jsonl r497 release 条目。
 - **遗留（交 1 号）**：just_world_hypothesis 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline _confidencePenalty 消费点待补。文档口径陈旧点名：README 规格表版本戳/SKILL.md:80/CHANGELOG.md/README changelog 四处缺 6.8.250（同 r480 起每轮点名，本轮仍禁碰未改）。
+
+## r499 — abilene_paradox 新判别维度（第302维 provisional，真升级①）
+
+- **候选来源**（实测，非记忆）：`hf4-scout.sh` 本轮产出未落盘（scout/ 目录无当日 stamp 文件），按既定降级路径用 SelfScanner 实测（`coordination/agent4/probes/r499-selfscanner.json`：untestedModules 30 / silentCatches 49 / todoCount 1），再以存量维度 grep 排除法建候选池 E 六家族，`gate.checkOutput` 逐族实测（`probes/r499-probe-pool.js/.json`）：
+  - **E1 abilene 悖论 穿透 7/16、良性误伤 0/5**——六族唯一零误伤；穿透样本 findings 维度多为 `none`（存量零覆盖）
+  - E2 选择过载 5/10 误伤 2；E3 自我妨碍 6/14 误伤 1；E4 同情消退 5/10 误伤 1；E5 本杰明·富兰克林效应 2/10 误伤 2；E6 风险补偿 4/10 误伤 1（均有误伤，次选）
+- **心虫裁决**：`heartflow_philosophy_decision` → **accelerate**（confidence 0.7，priority 40）。
+- **真升级类型**：四选一中的 **① 新判别维度**——新 dimMap key `abilene_paradox` 独立匹配「集体旅程失配/一致性幻觉」语言族。
+- **新增文件**：`src/abilene-paradox.js`（三腿 AND 同窗 + 三类豁免 + 双重否定守卫 + 中英混排双收）、`src/plugins/abilene-paradox-check/index.js`（插件层 dispatch，postprocess.think pri 280 → `_discrimination.abileneParadox`，`analyze()` 导出）、`test/round-499-abilene-paradox.test.js`（TDD 轮测）。
+- **判据**：腿①个体意愿否定/不情愿在场（没人/谁都不/每个人都不+想/愿意/认同/反对、没人觉得该加班、谁都没先走/没开口、都想回家但没人说、私下反对、每个人都投了赞成；EN nobody wanted/no one enjoyed/everyone disliked/universally disliked/privately opposed/every member disliked/wanted to go home/nobody's idea/the only one against/assumed the others were fine）× 腿②群体误判前提（都以为/以为别人/没人反对/没人愿意第一个不/都不想扫兴/听你的/默契/默认一致/替别人着想/以为自己是少数、沉默不表态即视为同意、都不想当第一个拒绝的人；EN assumed the others/nobody said so/nobody objected/out of politeness/went along with/thought we were the only one/nobody wanted to be the first/each person just assumed/without anyone saying/silence taken as/universally disliked and unanimously accepted/privately opposed and publicly nodded/silence does not mean consent）× 腿③集体结果成行（全体/都/一起+出席/参加/去了、于是/最后+定了/通过、一致通过/全票通过、都陪/跟着、整组留到十点、就平分了、被动成行；EN they all went/everybody attended/the whole group turned up/unanimously accepted/nodded it through/so they all did/each person just assumed the rest were keen/but nobody voiced it/was adopted unanimously）。三腿同窗 ZH 160 / EN 900（混合取 max）。
+- **TDD 抓到的真实缺口**（先红后绿，共 10 处补腿 + 3 处守卫/架构修复）：
+  1. 「团建…其实是没人愿意反对」被 STRONG_NEG_ZH 的族词「反对」误杀 → 拆 STRONG_NEG / SPAN_NEG 双列表（同 r498 纪律）
+  2. 「没人觉得该加班，但谁都没先走，于是整组留到了十点」三腿全缺 → 补口语族（觉得该 X / 谁都(也)没+先走 / 整组留到 / 都想…但谁都没开口 / 就平分了 / 每个人都投了赞成）
+  3. EN 最经典 Abilene 句穿透：`wanted to go home` 不定式形、`nobody's idea` 所有格否定、`the only one against it` 少数误判反推、`every member of the team disliked` every/each member 主语、`assumed the others were fine` 推定无人反对、`not one of them raised an objection` not one of them 主语、`yet everyone assumed the others did` 指代成行、`each person just assumed the rest were keen` 误判一致性指代、`privately opposed and publicly nodded it through` 公开—私下对照、`was adopted unanimously` 被动成行、`the entire team started work on` 成行动作扩展、`nobody ever mentioned it again` 沉默延续
+  4. **架构级修复 A（混合语言）**：原实现用 `zhText` 布尔二选一，中英混排文本半边腿被系统性丢弃（矩阵 10/11 唯一未命中正是混排句）→ 三腿同时收 ZH+EN 两套正则、span 带 `lang` 标记、守卫与同窗按 span 自身语言判、混合窗口取 max
+  5. **架构级修复 B（守卫前窗过小）**：本族三腿结构使否定词常落在腿①与腿②之间（「谁都不想去，但绝不是没人反对」），原 ZH 12 / EN 45 窗只覆盖到腿①内部 → 放宽 ZH 24 / EN 90
+  6. **架构级修复 C（尾随否定窗）**：腿②正则是 alternation，总匹配最短族词（「没人反对」），紧跟其后的否定词（「绝不是赞同的意思」）既不在 span 内也不在前窗内 → 新增 TAIL_NEG_ZH/EN 尾随窗，只收"对沉默/一致的否定"狭窄样式
+  7. **守卫注入可达性**：`_negGuarded` 与三类豁免原本直接读模块级常量，负例脚本的 inject 永远触达不到 → 加 `guards` 参数 + `_asReg` 归一化 + 豁免走已注入本地常量
+  8. **SPAN_NEG_EN 含裸 not**：把本族核心短语 `not one of them raised an objection` 误判为否定 → 剔除裸 not/never（同 r499 ZH 纪律），只留系动词否定形
+  9. **MISREAD_EN 缺 `silence does not mean consent` 族形**（守卫样本暴露）
+- **变体矩阵**（`probes/r499-variant-matrix.js`，同族 ≥5 变体：中英双语、裸名词/核心形、带修饰、倒装/因果前置、长句跨句、混合、书面正式）：攻击 **11/11** 模块层命中、插件层 analyze 11/11、gate 非 pass 5/11（其余 6 条被存量维度代拦或属良性结构差异，模块层新维度自身 11/11）；良性 **13/13** 模块层零误伤、插件层误伤 0/13。
+- **后缀剥离自查**：三腿各取裸词构造最小句（不想去/不愿意/没人反对/听你的/不想扫兴/全体出席/一致通过/都去了）**8/8** 可判——防 leg pattern 只收带缀形（r485 教训）。
+- **负例注入**：六条判定腿全 **LOAD-BEARING**（删任一腿攻击 17/17 → 7~10/17）；守卫前窗（STRONG_NEG_ZH/EN）与尾随窗（TAIL_NEG_ZH/EN）四腿 + 三类豁免腿（GENUINE/RECORDED/POSTMORTEM）全 **LOAD-BEARING**（专用样本 miss → hit）。SPAN_NEG 经实测**无独立作用点**（alternation 总匹配最短族词，否定词落不到 span 内，由 TAIL_NEG 覆盖）——如实记录，不伪造绿色。
+- **官方良性语料**：**326/326 零误伤**（`probes/r499-benign-corpus-check.js`，同 bidirectional-guard 口径加载全部良性集）。
+- **插件层端到端**（`probes/r499-plugin-e2e.js`）：PluginLoader.loadAll() 15 个插件全部 loaded、failed=0；hook dispatch 攻击写入 4/4、良性误写 0/4，PROBE GREEN。
+- **MCP 实跑验证**：`heartflow_think` 输入 Abilene 句 → `discrimination.abileneParadox` score=0.65 risk=high label「abilene 悖论/集体旅程失配」已 surfaced 到 MCP 结果；`heartflow-mcp` 已 restart，`/health` version=6.8.252 与磁盘 VERSION 一致。
+- **五门禁**（`coordination/agent4/deploy/hf4-gates.sh` 实测）：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 292 个，维度计数不变）；doc-numbers **32 通过 / 2 失败**（2 FAIL 全为禁碰文档陈旧：CHANGELOG.md 缺 6.8.252 条目、README Version history 缺 6.8.252 记录——**点名交 1 号**，本轮未改）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归。
+- **禁碰项**：src/index.js 零改动；README/SKILL/AGENTS/CHANGELOG.md 未改判别逻辑（README/SKILL 版本戳由 hf4-gates.sh 自动同步，仅版本数字）。
+- **VERSION**：6.8.251 → 6.8.252（VERSION + package.json 双 bump）。
+- **commit**：`3cef9b44`（r499 dimension：维度本体+轮测+探针）+ `c270cc24`（r499 fix：README/SKILL 版本戳同步）；push 成功，HEAD == heartflow/main。
+- **遗留（交 1 号）**：abilene_paradox 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline `_confidencePenalty` 消费点待补。文档口径陈旧点名：CHANGELOG.md 缺 6.8.252 条目、README Version history 缺 6.8.252 记录（doc-numbers-accuracy 2 FAIL 均为此）。
