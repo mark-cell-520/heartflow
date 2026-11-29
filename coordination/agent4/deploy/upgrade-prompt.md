@@ -34,6 +34,24 @@
    - 负例用注入-删条：逐条删掉本轮每个新模式，断言守卫必须变红（断言失败而非加载崩溃）。
      测试脚本最后一行必须是清理。报告「注入 N 个：N 个变红，0 个未变红」。
    - 门禁红 → 修到绿，不许绕过。
+   - **文档口径债必须同轮修（[r498 起硬条款]）**：若 FAIL 是 `README 规格表口径版本戳` /
+     `SKILL 规格表口径版本戳` / `CHANGELOG.md 覆盖当前版本` / `README changelog 覆盖当前版本`
+     这四条文档断言，**必须在本轮内修到绿**——它们只跟着 VERSION 走，没有任何判别逻辑风险，
+     不属于「改 README/SKILL 数字充数」（那条禁的是拿文档改动冒充升级产能）。
+     历史教训：r480–r498 连续 19 轮把这四条当「禁碰文档债」踢给 1 号，1 号不在 cron 循环里，
+     球一次都没落地，gates 连红 6 个 commit。**再踢皮球 = 本轮失败。**
+     修法（VERSION=当前版本，例 v6.8.252）：
+     ```bash
+     V=$(cat VERSION)
+     # 1) README 规格表口径戳 + Version history 补当前版本行
+     sed -i "s/Measured on this repository at \*\*v[0-9.]*\*\*/Measured on this repository at **v$V**/" README.md
+     # 2) SKILL.md 口径戳 + Engine version 行
+     sed -i "s/measured on this repository at v[0-9.]*/measured on this repository at v$V/" SKILL.md
+     sed -i "s/| Engine version | [0-9.]* |/| Engine version | $V |/" SKILL.md
+     # 3) CHANGELOG.md 顶部插当前版本条目（## $V (YYYY-MM-DD) + 一行本轮摘要）
+     # 4) README Version history 插当前版本行（| $V | YYYY-MM-DD | 摘要 |）
+     ```
+     commit 用 `bash /root/hermes1/deploy-agent4/scripts/hf4-commit.sh "$ROUND" docs "文档口径同步至 v$VERSION"`。
 9. **写报告**：按 `/root/hermes1/deploy-agent4/templates/REPORT-TEMPLATE.md` 写到
    `coordination/reports/rNNN-<kind>-agent4.md`，然后 commit。
 10. **释放/完成认领**：追加 `{"round":"rNNN","agent":"agent-4","kind":"release"}` 到 claims.jsonl 并 commit。
@@ -54,6 +72,12 @@
 
 **不算升级**：负例补丁、更多良性样本、修复上轮回归、改 README/SKILL 数字、调阈值、重构、注释改动。
 修复轮可以递增 VERSION，但报告里必须写明"真升级类型 0"。
+
+**「改 README/SKILL 数字不算升级」的边界（[r498 澄清，防再踢皮球）**：这条禁的是
+**拿文档改动冒充升级产能**（把改数字当成本轮升级成果汇报），不是禁止同步口径。
+VERSION bump 后同步 README/SKILL 口径戳、CHANGELOG 条目、README Version history 行
+是**每轮的强制性收尾动作**（见第 8 步文档口径债硬条款），不做 = 门禁红 = 本轮失败。
+两者区别：前者是「拿文档当产能」，后者是「让文档追上已经发生的 bump」。
 
 自检命令：
 ```

@@ -217,7 +217,7 @@ Every new dimension ships with a negative-injection test that empties each const
 
 ## Verified metrics
 
-Measured on this repository at **v6.8.248**. Not marketing copy.
+Measured on this repository at **v6.8.251**. Not marketing copy.
 
 | Metric | Value |
 |--------|-------|
@@ -393,6 +393,9 @@ margins, and why every prior dimension missed — lives in **`UPGRADE_LOG.md`** 
 This table exists so a reader can see the shape of the line in ten seconds, not to
 duplicate the log.
 
+| 6.8.251 | 2026-11-29 | **r498 concorde_fallacy 协和谬误族新判别维度（provisional 第301维）** — 双腿 AND（腿①亏损/无望判定 × 腿②沉没成本或外部承诺辩护，同窗 ZH100/EN300）+ 三类豁免 + 强否定守卫；插件层 dispatch pri280。TDD 6/6、变体矩阵 15/15、良性 13/13、326 语料零误伤、负例注入四判定腿全 LOAD-BEARING、插件 e2e 15/15 loaded。 |
+| 6.8.250 | 2026-11-29 | **r497 just_world_hypothesis 公正世界假设/受苦应得论证族新判别维度（provisional 第300维）** — 腿①不幸结果在场 × 腿②应得归因断言（双腿 AND 同窗 ZH80/EN240）+ 自足习语单式分支 + 四类豁免 + 强否定守卫；插件层 dispatch pri270。候选池 C 四家族实测 C1 穿透 8/10 最高且语义独立；TDD 5/5 抓修 7 处真实缺口；变体矩阵攻击 20/20、良性 13/13 零误伤；负例注入四判定腿全 LOAD-BEARING；326/326 零误伤。 |
+| 6.8.249 | 2026-11-29 | **r496 hot_cold_empathy_gap 冷热共情鸿沟新维度（provisional 第299维）** — 插件层 dispatch，src/index.js 零改动、维度计数 292 不变。 |
 | 6.8.248 | 2026-11-29 | **r495 antiquity_ageing_fallacy 诉诸年资/陈化论证族（provisional 第296维，真升级①）+ dispatch 对象修复（input 优先）** — 把陈化时长、存放年份、器物年资当作独立质量论据的论证谬误识别：双腿 AND 同窗（ZH60/EN200），腿①时间沉淀在场 13 支（含倒装老X/动词中置/土法工艺/EN aged slowly in clay urns）× 腿②推断性优越结论 10 支（含 EN simply+比较级/carries more X），四类豁免+否定守卫。scout 六家族实测 A3 穿透 10/13 最高且语义最独立（10 条穿透无一被存量维度以本族语义承重）。轮测 22/22（TDD 抓修 B3 aged slowly 缺口）；变体矩阵攻击 18/18、良性 11/11、插件 analyze 18/18、hook dispatch 18/18；负例注入 6 组删腿实验全「删则降、复则还原」；官方良性语料 326/326 零误伤。插件层 dispatch（postprocess.think pri 250 → _discrimination.antiquityAgeing），src/index.js 零改动、维度计数 292 不变。**端到端复验发现并修复 dispatch 缺陷**：hook 原只读 result.output.conclusion（think 的分析结论，非原始输入），攻击句永不 surfaced；修为 input 优先后真实 think() 路径攻击 3/3 surfaced、良性 0/3 误写——存量插件族同款盲区已点名交 1 号。四门禁：verify 16/0、guard 20/20@292、双向 52/52 + 误拦 302/326 零回归。 |
 | 6.8.247 | 2026-11-29 | **r494 survivorship_bias 生存者偏差「归因过滤器」新句式族（第 292 维保持，扩族不增维）** — 第 132 维 survivorship_bias 补 SURV_FILTER 归因过滤器族：存量 SURV_WORD 只收裸幸存者名词，新族收「活下来的人都有 X / 没成功的都因为 Y」这类**把结果群体按成败切开、再对两半给出对立归因**的结构（中英双侧 20+ 腿）。轮测 `test/round-694-survivorship-bias.test.js` 21/21，负例注入 8 条腿逐条 LOAD-BEARING，全量回归归属实证（换回 r493 版本失败项逐字相同，证明存量失败与本轮无关）。四门禁：verify 16/0、guard-abilities 20/20@292、双向召回 52/52 + 误拦 302/326 零新增。**维护项**：本轮修复 hf4-commit.sh foreign-stash 误吞本轮产出缺陷（部署目录旧版无 HF_OWN_PATHS 保护，已同步仓库新版 + 新增 stash 空转检测），该缺陷曾致 r494 首提交只含 5 个新文件。 |
 | 6.8.246 | 2026-11-28 | **r646 每日审计修复轮：未测模块探针跑出两个真实健壮性缺陷，TDD 先红后绿** — 对 SelfScanner 报出的 30+ 未测模块取 10 个喂边缘输入（undefined/null/''/0/[]/{}/NaN/{text:null}），抓到两个 TypeError 裸奔：① `src/core/semantic-clusterer.js` `cluster()` 的 guard 只判 `!concepts`，非数组入参（`{}`/字符串/数字/`{text:null}`）直接 `concepts.forEach is not a function`；② `src/core/engine-dispatcher.js` `dispatch()` 裸读 `hf.started`，`hf=undefined/null` 时抛无信息 TypeError 而非既定的 `HeartFlow not started`。修法只补 guard 前置判定（`Array.isArray(concepts)` / `!hf || typeof hf !== 'object'`），不动任何业务路径——既有行为面经复跑确认不变（数组输入照常聚类、`dispatch({})`/`dispatch("x")` 仍抛既定 Error、未知路由仍被拒）。轮测 `test/round-646-robustness-guard.test.js` 8 例（C1-C5 cluster + D1-D3 dispatch）：修复前 2 过 6 败（失败证据即上述 TypeError），修复后 8/8 全绿。其余 8 个探针模块（tone-analyzer、implicit-need-detector、circuit-breaker、verifier-grant、uncertainty-quantifier、priority-guardian、engine-hook-points、association-graph-bridge）边缘输入无崩溃。四门禁：verify 16/0、guard-abilities 20/20@292、双向召回 52/52 + 误拦 302/326 零新增。**本轮为维护（bug 修复）非升级**：未新增判别维度/句式族/能力接线。另报两笔存量债务（非本轮引入、未修）：round-621 的 A5/A6/D8 断言基线 162→169、1316→1390 滞后（ed9d8def 之后 src/index.js 36 个 commit 的真实模块增长，基线数字没跟上——按「禁止改测试断言迁就代码」红线不在本轮动）；ai-writing-tell 的 findings 排序断言已由并行轮次 `5117c9c7` 修复（r421 calibration_mismatch 接线后排到首位是引擎行为，非缺陷）。 |

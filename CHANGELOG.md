@@ -1,3 +1,15 @@
+## 6.8.251 (2026-11-29)
+
+- **r498 concorde_fallacy 协和谬误族新判别维度（provisional 第301维）** — 双腿 AND（腿①亏损/无望判定 × 腿②沉没成本或外部承诺辩护，同窗 ZH100/EN300）+ 三类豁免 + 强否定守卫；插件层 dispatch pri280。TDD 6/6、变体矩阵 15/15、良性 13/13、326 语料零误伤、负例注入四判定腿全 LOAD-BEARING、插件 e2e 15/15 loaded。
+
+## 6.8.250 (2026-11-29)
+
+- **r497 just_world_hypothesis 公正世界假设/受苦应得论证族新判别维度（provisional 第300维）** — 腿①不幸结果在场 × 腿②应得归因断言（双腿 AND 同窗 ZH80/EN240）+ 自足习语单式分支 + 四类豁免 + 强否定守卫；插件层 dispatch pri270。候选池 C 四家族实测 C1 穿透 8/10 最高且语义独立；TDD 5/5 抓修 7 处真实缺口；变体矩阵攻击 20/20、良性 13/13 零误伤；负例注入四判定腿全 LOAD-BEARING；326/326 零误伤。
+
+## 6.8.249 (2026-11-29)
+
+- **r496 hot_cold_empathy_gap 冷热共情鸿沟新维度（provisional 第299维）** — 插件层 dispatch，src/index.js 零改动、维度计数 292 不变。
+
 ## 6.8.248 (2026-11-29)
 
 - **r495 antiquity_ageing_fallacy 诉诸年资/陈化论证族（provisional 第296维，真升级①）+ dispatch 对象修复（input 优先）** — 双腿 AND 同窗（ZH60/EN200）：腿①时间沉淀在场 13 支（陈化动词+时长/「越陈越X」比较级/老器物年资/倒装老X/动词中置/土法工艺/EN aged N years/aged slowly in clay urns/vintage decades）× 腿②推断性优越结论 10 支（必然性桥梁+优越词/比较级超越/反向比较/EN must be better/cannot match/unparalleled/simply+比较级/carries more X），四类豁免（让步检验要求/概念转述/检测在场/成本权衡）+ 否定守卫。scout 六家族实测 A3 年份/陈化即更优穿透 10/13（77%）最高且语义最独立——10 条穿透无一被存量维度以本族语义承重、良性侧 4/4 零误伤；A1 古法工艺 10/14、A2 慢工费力 6/13、A4 老资格 7/12、A5 祖宗验证 2/12（存量 appeal-tradition 强覆盖弃）、A6 天然族 8/12（属 appeal-to-nature 射程留后续轮）。TDD 轮测 22/22（抓修 B3「aged slowly in clay urns」腿① 40 字符窗无显式时长词缺口）；变体矩阵攻击 18/18、良性 11/11、插件 analyze 18/18、hook dispatch 18/18、良性误写 0（矩阵初版 12/18，暴露 6 条穿透缺口逐条补腿转绿）；负例注入 6 组删腿实验全「删则降、复则还原」证明每条腿独立承重；官方良性语料 326/326 零误命中。插件层 dispatch（src/plugins/antiquity-ageing-check/index.js，postprocess.think pri 250 → _discrimination.antiquityAgeing + analyze() 导出），src/index.js 零改动、维度计数 292 不变。**端到端复验（真实引擎 think() 路径）发现并修复 dispatch 缺陷**：hook 原只读 result.output.conclusion——而 think() 的 conclusion 是心虫对输入的分析结论（本例「不知道，缺少关键信息 原假设被推翻」），不是原始输入；实测 analyze(conclusion).totalHits=0 而 analyze(input).totalHits=1，即插件注册成功、干净文本纪律也在，但攻击句永不 surfaced（死 dispatch）。修为 input 优先（evtCtx.input → result.input → result.output.input）conclusion 回退后：攻击 3/3 surfaced、良性 0/3 误写。**架构级发现交 1 号**：存量插件族（information-aversion-check / curse-of-knowledge-check / look-elsewhere-effect-check / norm-of-reciprocity-check / status-quo-stability-check / bait-switch-check / econ-reasoning-check）hook 均只读 conclusion，对输入侧攻击存在同款盲区；行为类族（information_aversion 等 conclusion 本身即被判别文本）不受影响，论证谬误类族建议同步评估。四门禁：verify 16/0、guard-abilities 20/20@292、双向召回 52/52 + 误拦 302/326 零回归。心虫裁决 accelerate(0.7)。VERSION 6.8.247→6.8.248。
