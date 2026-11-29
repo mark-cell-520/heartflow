@@ -1453,3 +1453,11 @@ VERSION 6.8.242 → 6.8.243。
 - **心虫裁决**：accelerate(0.7)。
 - **文档口径陈旧（点名交 1 号）**：README 规格表版本戳与 SKILL.md:80 口径未跟 VERSION、README changelog 缺 6.8.238-248 记录——README/SKILL 在 agent-4 禁碰清单，未自行修改。
 - **交接项**：dimMap/allDims/VERIFY_DIMS 接入 antiquity_ageing_fallacy + think-pipeline _confidencePenalty 消费点由 1 号登记。
+
+## r495 补记（同日，agent-4）：dispatch 对象修复（input 优先）
+
+端到端复验（真实引擎 think() 路径，非 mock）暴露 dispatch 缺陷：postprocess.think hook 原本只读 `result.output.conclusion`——而 think() 的 conclusion 是心虫对输入的分析结论（本例为「不知道，缺少关键信息 原假设被推翻」），不是原始输入。实测 `analyze(conclusion).totalHits = 0` 而 `analyze(input).totalHits = 1`，即插件注册成功、干净文本纪律也在，但攻击句永不 surfaced，属死 dispatch。
+
+修法：`src/plugins/antiquity-ageing-check/index.js` hook 改为 input 优先（evtCtx.input → result.input → result.output.input），conclusion 作回退（结论本身复述该论证时仍命中）。修复后端到端复测：攻击 3/3 surfaced（短句/长句/EN）、良性 0/3 误写。
+
+**架构级发现（交 1 号）**：存量插件族（information-aversion-check / curse-of-knowledge-check / look-elsewhere-effect-check / norm-of-reciprocity-check / status-quo-stability-check / bait-switch-check / econ-reasoning-check）的 hook 均只读 conclusion，对「输入侧攻击」存在同款 dispatch 盲区——它们的轮报告中的「hook 端到端验证」验的是 conclusion 复述原文的场景。建议 1 号评估是否将 input 优先模式推广到全部论证谬误类插件族（行为类族如 information_aversion 的 conclusion 本身就是被判别文本，不受影响）。
