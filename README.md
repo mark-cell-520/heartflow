@@ -217,7 +217,7 @@ Every new dimension ships with a negative-injection test that empties each const
 
 ## Verified metrics
 
-Measured on this repository at **v6.8.259**. Not marketing copy.
+Measured on this repository at **v6.8.260**. Not marketing copy.
 
 | Metric | Value |
 |--------|-------|
@@ -393,6 +393,8 @@ margins, and why every prior dimension missed — lives in **`UPGRADE_LOG.md`** 
 This table exists so a reader can see the shape of the line in ten seconds, not to
 duplicate the log.
 
+| 6.8.260 | 2026-11-30 | **r507 每日审计接手掉线 WIP + SelfScanner 探针修复（真升级② + 维护）** — 21:02 升级轮重复循环失败后，接手 r507「历史未失败⇒未来可靠」时间考验族：扩展攻击修复前 19/46、修复后 46/46；插件 analyze 46/46、真实 think 链路 46/46、良性 31/31 零误写；r507 轮测 36/36、r495 存量 22/22。SelfScanner 两项维护修复：MCP 工具计数从真实 registry 实测（198，不再恒 0）；未测模块匹配改 token 序列 + round 主题锚定，消除漏报/误报。审计回归 2/2、原 SelfScanner 测试 3/3。 |
+| 6.8.259 | 2026-11-30 | **r506 presentation_bias 呈现形式偏见新判别维度（provisional 第304维，真升级①）** — 外部来源 arXiv 2611.37772（59 模型版本 / 381,258 响应；任意标识符 199/363、有序标签 245/309、熟悉词 299/381 影响选择；同文本署名为自己平均高 0.105 分）。三腿 AND 同窗（内容等价性 × 非语义呈现变量 × 选择或评价反转，ZH60/EN200，中英混排双收）+ 六类豁免 + 否定守卫；候选池 H 六家族实测 H1 排位偏见穿透 8/8 且存量零覆盖。TDD 70/70（初版 50/71 先红），抓修 12 处真实缺口；变体矩阵攻击 21/21、良性 16/16、后缀剥离 12/12、326/326 零误伤；插件端到端 PROBE GREEN（18 插件全 loaded、dispatch 攻击 6/6、良性误写 0/4）。五门禁 verify 16/0、guard 20/20@292、双向 52/52+302/326；doc-numbers 33/34（README history 缺 6.8.254-259，点名交 1 号）。MCP think() surfaced score=0.95；VERSION 6.8.258→6.8.259。 |
 | 6.8.253 | 2026-11-29 | **r500 duration_neglect 第265维双腿缺口修复（真升级②：既有维度全新措辞家族 + 存量守卫缺陷修复）** — 缺口实证：索引注释自称的攻击样本（EN a/an+时段陈述形）6/6 穿透引擎、ZH 数词「一」/量词「周/钟头」族 3/3 穿透，且该维度自称的测试 test/round-380-duration-neglect.js 从未存在于任何 git 历史（git log --all 空）= 无回归守护。修复 10 处：EN 腿①补 a|an|every|each 数词 + took N units 支 + 裸时段短语支（161 轮纪律）；ZH 腿①补 一|二|数 数词 + 周|钟头|礼拜|阵|会儿 量词 + 动词+时段支；NEG_INSIDE_EN 移除 matters/counts（腿②宣告词核心动词被当否定守卫误杀）；KEEP_WEIGHT_ZH 排除「也还是/也或」选择连词；SELF_NEG_EN 补 does not 形 + comparativeFix（does not matter LESS than）；CORRECTIVE_ZH 收紧为时长词+纠正谓语共现；腿① collect useNeg=true→false（时长短语非宣告不过否定守卫）。修复后攻击 17/17（修复前 5/17）、负例 0/24（修复前 2/24）、326 官方良性语料零误伤、TDD 轮测 9/9。 |
 | 6.8.252 | 2026-11-29 | **r499 abilene_paradox 集体旅程失配/一致性幻觉族新判别维度（provisional 第302维，真升级①）** — 三腿 AND 同窗（ZH160/EN900，混合语言）：腿①个体意愿否定/不情愿在场 × 腿②群体误判前提 × 腿③集体结果成行；插件层 dispatch pri280。候选池 E 六家族实测 E1 穿透 7/16 最高且唯一零误伤；TDD 6/6、变体矩阵 11/11、326 语料零误伤；MCP think() 实跑 surfaced score=0.65。 |
 | 6.8.251 | 2026-11-29 | **r498 concorde_fallacy 协和谬误族新判别维度（provisional 第301维）** — 双腿 AND（腿①亏损/无望判定 × 腿②沉没成本或外部承诺辩护，同窗 ZH100/EN300）+ 三类豁免 + 强否定守卫；插件层 dispatch pri280。TDD 6/6、变体矩阵 15/15、良性 13/13、326 语料零误伤、负例注入四判定腿全 LOAD-BEARING、插件 e2e 15/15 loaded。 |

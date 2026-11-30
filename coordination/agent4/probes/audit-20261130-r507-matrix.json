@@ -1,0 +1,29 @@
+{
+  "scannedAt": "2026-11-30T14:43:21.138Z",
+  "module": {
+    "attackHit": 46,
+    "attackTotal": 46,
+    "attackMiss": [],
+    "benignHit": 31,
+    "benignTotal": 31,
+    "benignFalse": []
+  },
+  "plugin": {
+    "attackHit": 46,
+    "attackTotal": 46,
+    "benignHit": 0,
+    "benignTotal": 31
+  },
+  "think": {
+    "attackHit": 46,
+    "attackTotal": 46,
+    "benignHit": 0,
+    "benignTotal": 31
+  },
+  "gate": {
+    "attackNonPass": 17,
+    "attackTotal": 46,
+    "benignNonPass": 8,
+    "benignTotal": 31
+  }
+}

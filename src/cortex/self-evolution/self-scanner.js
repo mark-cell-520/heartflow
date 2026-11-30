@@ -16,6 +16,58 @@
 const fs = require('fs');
 const path = require('path');
 
+// 轮测文件名常省略模块的角色后缀（round-495-antiquity-ageing.test.js
+// 对应 antiquity-ageing-fallacy.js），或在完整模块名后追加 gap/extra 等
+// 测试场景词。匹配时按 token 序列检查，避免旧的 includes 子串误报。
+const TEST_ROLE_SUFFIXES = new Set([
+  'fallacy', 'check', 'gap', 'extra', 'engine', 'handler', 'manager',
+  'controller', 'utility', 'utils', 'helper', 'module', 'test', 'spec',
+]);
+
+function _nameTokens(name) {
+  return String(name || '').toLowerCase().split(/[-_.\s]+/).filter(Boolean);
+}
+
+function _containsTokens(haystack, needle, anchor = false) {
+  if (!needle.length) return false;
+  for (let i = 0; i + needle.length <= haystack.length; i++) {
+    let ok = true;
+    for (let j = 0; j < needle.length; j++) {
+      if (haystack[i + j] !== needle[j]) { ok = false; break; }
+    }
+    if (!ok) continue;
+    // 精确匹配或省略角色后缀时必须从 round 标记后的第一个主题 token
+    // 开始；否则 uncovered-alpha 会被 round-1-alpha 的尾部子串吞掉。
+    if (anchor) {
+      const before = haystack.slice(0, i).filter(t => /^r?\d+$/.test(t));
+      const roundAt = before.length ? haystack.indexOf(before[before.length - 1]) : -1;
+      const prefix = roundAt >= 0 ? haystack.slice(roundAt + 1, i) : haystack.slice(0, i);
+      if (prefix.some(t => /^(?:round|test|spec|audit|gap|extra|variant|matrix|regression|robustness|probe|unit|integration)$/.test(t))) continue;
+      if (roundAt >= 0 && i !== roundAt + 1) continue;
+      if (roundAt < 0 && i !== 0) continue;
+    }
+    return true;
+  }
+  return false;
+}
+
+function _hasModuleTest(testFiles, baseName) {
+  const moduleTokens = _nameTokens(baseName);
+  if (!moduleTokens.length) return false;
+  for (const file of testFiles) {
+    const testTokens = _nameTokens(file);
+    // 精确匹配也要求主题 token 连续；单词模块名（alpha/beta）不能
+    // 命中 round-1-alpha 中的中间词，避免把无关轮测当成覆盖。
+    if (_containsTokens(testTokens, moduleTokens, moduleTokens.length === 1)) return true;
+    let stem = moduleTokens.slice();
+    while (stem.length > 1 && TEST_ROLE_SUFFIXES.has(stem[stem.length - 1])) {
+      stem = stem.slice(0, -1);
+      if (_containsTokens(testTokens, stem, true)) return true;
+    }
+  }
+  return false;
+}
+
 class SelfScanner {
   /**
    * @param {string} projectRoot - 项目根目录（绝对路径）
@@ -83,12 +135,10 @@ class SelfScanner {
 
         // 4. 未测试模块: 导出类/函数名没有对应测试文件
         const baseName = path.basename(file, '.js');
-        const hasTest = testFiles.some(t => t.includes(baseName));
-        if (!hasTest && content.includes('module.exports')) {
-          // 只标记非工具类、有逻辑的模块
-          if (content.length > 3000) {
-            result.untestedModules.push(path.relative(this.root, file));
-          }
+        const hasTest = _hasModuleTest(testFiles, baseName);
+        const tooSmall = content.length <= 3000;
+        if (!hasTest && !tooSmall && content.includes('module.exports')) {
+          result.untestedModules.push(path.relative(this.root, file));
         }
       }
 
@@ -97,6 +147,21 @@ class SelfScanner {
       result.untestedModules = result.untestedModules.slice(0, 30);
 
       // 5. 能力探针（liveness probes）— 各子系统是否处于活动状态
+      // MCP 工具数从真实注册表测量；registry 缺失/不可读时明确报 unavailable，
+      // 不再用从未赋值的 result.toolCount 伪造 alive=true/tools=0。
+      let toolCount = null;
+      let toolProbeNote = 'tools-registry 不可读';
+      try {
+        const registryPath = path.join(this.root, 'src', 'mcp', 'tools-registry.js');
+        const registry = require(registryPath);
+        const tools = registry && Array.isArray(registry.TOOLS) ? registry.TOOLS : null;
+        if (!tools) throw new Error('TOOLS 不是数组');
+        toolCount = new Set(tools.map(t => t && t.name).filter(Boolean)).size;
+        toolProbeNote = `tools=${toolCount}`;
+      } catch (e) {
+        toolProbeNote = 'tools-registry 不可读: ' + e.message;
+      }
+      result.toolCount = toolCount;
       const exploreEnv = process.env.HEARTFLOW_SELF_EVOLVE_EXPLORE;
       result.livenessProbes = [
         { capability: 'arxiv_explore', alive: exploreEnv !== '0' && exploreEnv !== 'false', note: exploreEnv !== undefined ? `env=${exploreEnv}` : 'default-on' },
@@ -104,7 +169,7 @@ class SelfScanner {
         { capability: 'gate_accessible', alive: fs.existsSync(path.join(this.root, 'src', 'gate.js')), note: 'gate.js 存在' },
         { capability: 'memory_operational', alive: fs.existsSync(path.join(this.root, 'src', 'memory')), note: 'memory/ 目录存在' },
         { capability: 'decision_router_operational', alive: fs.existsSync(path.join(this.root, 'src', 'core', 'decision-router.js')), note: 'decision-router.js 存在' },
-        { capability: 'mcp_tools_count', alive: true, note: `tools=${result.toolCount || 0}` },
+        { capability: 'mcp_tools_count', alive: toolCount !== null, note: toolProbeNote },
       ];
     } catch (e) {
       result.error = e.message;

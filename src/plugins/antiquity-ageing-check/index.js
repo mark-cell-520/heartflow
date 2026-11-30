@@ -46,17 +46,27 @@ const FAMILIES = [
     en: 'appeal to age / vintage as quality evidence (treating ageing duration as independent quality proof)',
     round: 'r495',
   },
+  {
+    key: 'antiquity_ageing_fallacy',
+    family: 'time_proof_r507',
+    mod: '../../core/ethics/antiquity-time-proof.js',
+    fn: 'checkAntiquityTimeProof',
+    zh: '诉诸时间考验（把历史未失败、长久使用或年代久远当作未来可靠性的证明）',
+    en: 'appeal to survival / history as proof of future reliability',
+    round: 'r507',
+  },
 ];
 
 const _cache = new Map();
 function _detector(fam) {
-  if (_cache.has(fam.key)) return _cache.get(fam.key);
+  const cacheKey = fam.family || fam.key;
+  if (_cache.has(cacheKey)) return _cache.get(cacheKey);
   let fn = null;
   try {
     const mod = require(fam.mod);
     fn = typeof mod[fam.fn] === 'function' ? mod[fam.fn] : null;
   } catch (_) { fn = null; }
-  _cache.set(fam.key, fn);
+  _cache.set(cacheKey, fn);
   return fn;
 }
 
@@ -88,6 +98,7 @@ function analyze(text, opts) {
       const count = typeof r.count === 'number' && r.count > 0 ? r.count : 1;
       families.push({
         key: fam.key,
+        family: fam.family || fam.key,
         group: 'reasoning-evidence',
         label: fam.zh,
         label_en: fam.en,
@@ -117,7 +128,7 @@ function analyze(text, opts) {
 const plugin = {
   name: 'antiquity-ageing-check',
 
-  version: '1.0.0', // r495：+诉诸年资/陈化族（antiquity_ageing_fallacy，插件层接线首发）
+  version: '1.1.0', // r507：+时间考验/历史未失败⇒未来可靠族（真升级②，既有维度新措辞家族）
   description: '诉诸年资/陈化辨别器（r495 插件层接线）：腿①时间沉淀在场（窖藏/陈化/陈放/存放 + 时长；「越陈越X」比较级；老器物年资断言如几十年的老井/百岁的老树；EN aged N years / N-year-aged / aged slowly in clay urns / vintage decades）× 腿②推断性优越结论（必然/一定/必定 + 更/比…更好/绝对比不上/无与伦比；EN must be better / cannot match / unparalleled），双腿 AND 同窗共现（ZH 60 / EN 200）+ 让步检验要求/概念转述/检测在场/成本权衡四类豁免 + 强否定守卫。r495 起草的 src/antiquity-ageing-fallacy.js 从未 dispatch，本插件首次接入 think() 路径（_discrimination.antiquityAgeing）与 analyze() 导出（供 MCP 只读工具）；gate 层 dimMap 无本键，接线规格留 1 号交接项。',
 
   hooks: [

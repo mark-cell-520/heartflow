@@ -1,4 +1,24 @@
-## r503 — p_hacking 既有维度新增五族新措辞家族（真升级②：既有维度全新措辞家族；v6.8.255→6.8.256）
+## r507 — 每日审计接手掉线 WIP + SelfScanner 探针修复（真升级② + 维护；v6.8.259→v6.8.260）
+
+**审计发现 1（r507 掉线 WIP，真实失败证据）**：preflight 检出 r507 于 20:56 认领「时间考验/历史未失败⇒未来可靠」族，20:58 留下未提交插件与模块；21:02 自主升级 cron 的原始输出显示模型进入重复循环、流被截断，`last_status:error`，当前无相关写进程。心虫 MCP 裁决 `accelerate(0.7)`，本审计轮接管，不覆盖任何现有文件。独立复验：r507 轮测 **8/31 失败**；扩展攻击矩阵 **19/46 命中（27 漏判）**，良性 29/31（2 误伤）。
+
+**审计发现 2（SelfScanner 两项真实缺陷，均先红后绿）**：① `mcp_tools_count` 读取从未赋值的 `result.toolCount`，恒报 `alive:true/tools=0`；审计回归期望真实唯一工具数 **198**，实测 **0**。② `untestedModules` 用 `t.includes(baseName)` 子串匹配，`antiquity-ageing-fallacy` / `duration-neglect` 已有 `round-495-antiquity-ageing.test.js` / `round-500-duration-neglect-gap.test.js` 却被误报；反向又漏报真正无测试的 `uncovered-alpha.js`（被 `round-1-alpha.test.js` 尾部子串吞掉）。审计回归 **0/2 通过**。
+
+**审计发现 3（升级 vs 维护判定）**：最近 20 条提交为 `rNNN` 格式而非 conventional commit，不能直接套 `feat/fix` 统计；按 claim 的 `type:dimension` 与 release 记录核算，r495-r506 连续 12 轮均为真升级（新维或既有维度新措辞家族），维护仅零星 guard/doc 修复。**判定：最近提交升级主导，不是维护主导**；本轮的 r507 扩族属真升级②，SelfScanner 两项修复属维护，分开记账。
+
+**修复项**：
+- `src/core/ethics/antiquity-time-proof.js`：补中文时间考验/岁月赋予/年代比较/无事故记录/历史未失败族，英文 long use/long history/never had an accident/hundred-year-old/survived many years 族；结论侧补「越准/越安全/年份越久价值越高/证明安全」；单式配对只接受结论严格包含时间前提，避免完全重合自证。修复前扩展攻击 19/46，修复后 **46/46**。
+- `src/plugins/antiquity-ageing-check/index.js`：既有插件增加第二 family `time_proof_r507`，缓存键改 `family || key`，避免与 r495 老族互相覆盖。真实 `think()` 主链路验证 `_discrimination.antiquityAgeing` 攻击 **46/46**、良性误写 **0/31**。
+- `src/antiquity-ageing-fallacy.js`：修一处真实误伤——「岁月赋予的厚度是一种主观感受，不能据此判断它比年轻产品性能更好」被旧族命中，补纪律否定/主观感受豁免；r495 存量 **22/22** 零回归。
+- `src/cortex/self-evolution/self-scanner.js`：MCP 工具数从真实 registry 测量（**198**），不可读时 `alive:false`；未测模块匹配改 token 序列 + 角色后缀省略 + round 主题锚定。审计回归 **2/2**、原 SelfScanner 测试 **3/3**。
+
+**五门禁**：bin/verify.js **16/0**；guard-abilities **20/20@292**；doc-numbers **34/34**（补当前版本 CHANGELOG 与 README history）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归；r507 轮测 **36/36**。
+
+**VERSION**：6.8.259 → 6.8.260（VERSION + package.json 双 bump，sync-doc-stamps 同步 README/SKILL 口径戳）。
+
+**遗留（交 1 号）**：本族走插件层 dispatch，`gate.action` 不自行改变；扩展矩阵 gate 非 pass 17/46，其余由 `_discrimination.antiquityAgeing` 承载。`dimMap/allDims/VERIFY_DIMS` 接入与 think-pipeline `_confidencePenalty` 消费点仍属 1 号交接项；本轮未改 `src/index.js`。
+
+## r503 — p_hacking 既有维度新增五族新措辞家族（真升级②：既有维度全新措辞家族；v6.8.255→v6.8.256）
 
 **候选来源（实测，非记忆）**：hf4-scout 产出 arXiv 15 篇中「The Look-Elsewhere Effect in Searches for New Physics」与本地已接线 look-elsewhere-effect-check 插件（r483）同族，不可重复；SelfScanner 实测 untestedModules=30 / silentCatches=49 无可落地判别缺口。改为在已接线维度内挖穿透族：候选池探针（probes/r503-probe.js）对 p_hacking 模块层 33 条攻击实测 **32/33 miss**，gate 层 **14/33 完全穿透（action=pass）**，27 条良性零误报。三大穿透族：
 - **A 充分性条件 × 必然显著**：存量腿① SEARCH_ZH/ZH2 数量词族只收「动词+数字+单位」，不收「够多/足够/够细/样本量够大」式充分性条件词；腿② WINNER_ZH/ZH3 只收偶然性标记（终于/其中一种/挑出）与「只+报告动词」，不收「总能/必然/势必/迟早」式必然性断言。「试得够多，总能测出一个显著的结果」「只要测的次数够多，总能找到显著差异」「样本量够大，总能看出显著效果」整句无存量命中点；EN 同构（test enough subgroups / bound to come out significant / will always find 全穿透）。
