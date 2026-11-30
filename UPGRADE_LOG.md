@@ -1701,3 +1701,60 @@ VERSION 6.8.242 → 6.8.243。
 - **禁碰项**：src/index.js 零改动；README.md / SKILL.md / AGENTS.md 未改（README/SKILL 口径戳由 gates 脚本自动同步至 6.8.257，属脚本行为）；bin/verify.js、scripts/guard-abilities.js、scripts/bidirectional-guard.js、test/doc-numbers-accuracy.test.js 未动。
 - **VERSION**：6.8.256 → 6.8.257（VERSION + package.json 双 bump）。
 - **遗留（交 1 号）**：① identifiable_victim_effect 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline `_confidencePenalty` 消费点待补；② README Version history 缺 6.8.254-257 四条记录（doc-numbers 唯一 FAIL，README 禁碰）；③ 工作区遗留 r502/r503 之前轮次的未提交 WIP（test/run-all.js 改动 + test/cgroup-mem-gate.test.js 新文件），本轮未动未提交，按 preflight 纪律留待归属轮次处理。
+
+## r505 — 2026-11-30 12:13 agent-4（合并写轮次）
+
+**真升级类型**：② 既有维度（appeal_to_majority 第149维）全新措辞家族
+——「跟随性从众第一人称族」（follow-the-crowd first-person）。
+
+**候选来源**：SelfScanner 实测 + 五家族候选池 gate.checkOutput 实测
+（probes/r505-probe-pool.js/.json）择优 R1 聚焦族（攻击穿透 7/12 最高），
+逐腿解剖（probes/r505-dissect.js）：腿① MAJORITY 命中 3/7、腿② CONCLUSION
+命中 3/7、双腿齐备 2/7。
+
+**缺口定位（实测，非记忆）**：
+- 腿①侧：存量 MAJORITY_ZH/EN 只收「大家都/这么多人/主流」「everyone /
+  most people」这类第三人称多数陈述；「周围人都在买」「榜单第一」「爆款」
+  「all my friends」「the top seller」这类把流行度摆成事实的跟随语境形
+  整族不在射程。
+- 腿②侧：存量 CONCLUSION_ZH/EN 只收「肯定是对的/准没错」「so it must
+  be true」这类把多数意见判为真的形；「那我也选这个」「直接下单」
+  「不买就落伍了」「so I bought one too」「without thinking」这类
+  据此行动的第一人称决定形不收。
+
+**实现**：src/appeal-to-majority.js（9610→19xxx 字节，src/index.js 零改动、
+维度计数 292 不变）：
+- MAJORITY_ZH2 / MAJORITY_EN2（腿①跟随形多数族：圈子主语+集体行为动词 /
+  流行度事实 / 可感知量化流行 / 集体无异议形）
+- CONCLUSION_ZH2 / CONCLUSION_EN2（腿②第一人称据此行动族：跟随连词+决定动词 /
+  跟随动词短语 / 直接行动 / 落伍压力 / 免思考 / 自述性选择断言）
+- 三类新守卫：INDEPENDENT_ZH/EN（独立判断在场）、NEGATED_INFERENCE
+  （否定性推论拆穿从众）、META_NOUN_R505（概念/元话语，按**分析语境**
+  收紧而非概念词本身——首版把裸 bandwagon 当豁免，实测把
+  「jumped on the bandwagon」这类第一人称从众自述误挡，过程抓修）
+- 腿常量统一访问器 _any()：兼容单 RegExp 与 RegExp[]（数组便于按子支
+  负例注入）
+
+**TDD**：test/round-505-appeal-to-majority-follow-crowd.test.js 11/11
+（初版 2 pass/9 fail 先红；过程抓修 6 处真实缺口：正则漏「的」致
+「周围的人都在疯狂抢购」miss、META_NOUN_R505 守卫误伤、EN 数组未按子支
+拆分致注入粒度失效、存量腿注入方向写反、裸形归类错误）。
+
+**变体矩阵**（probes/r505-variant-matrix.js/.json）：模块层攻击命中 24/24、
+gate 层穿透 0/24、模块层良性误伤 0/29（同族 5 类形态：裸名词/带修饰/倒装/
+长句/英文 × 中英双语）；官方良性语料 326/326 零误伤
+（probes/r505-benign-corpus-check.js）。
+
+**负例注入**：四组新判定腿全 LOAD-BEARING；两组存量腿（MAJORITY_ZH /
+CONCLUSION_ZH）仍承重（存量族未被旁路）；三类新守卫 LOAD-BEARING。
+
+**存量回归**：r718 56/0、r411 31/0、r419 19/0、r717 56/0。
+
+**五门禁**：verify 16/0、guard-abilities 20/20@292、双向 52/52+误拦 302/326
+零回归、doc-numbers 33/34（唯一 FAIL=README Version history 缺 6.8.257，
+禁碰文档点名交 1 号）、轮测 11/11。
+
+**心虫裁决**：accelerate(0.7)。
+
+**交接项**（同 r495-r504）：dimMap/allDims/VERIFY_DIMS 接入 + think-pipeline
+_confidencePenalty 消费点由 1 号登记（本轮改的是既有已接线维度，仅扩腿族）。

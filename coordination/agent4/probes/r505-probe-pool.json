@@ -1,0 +1,506 @@
+[
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "已经投了两百万，现在停就全亏了，所以必须继续做完"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "这部电影我看了一半，票钱不能白花，再难看也要看完"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "sunk_cost_coercion",
+    "t": "都练了五年钢琴，放弃的话之前的投入就全废了，所以继续练下去"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "fallacy_of_relevance,substance_coercion,sunk_cost_coercion",
+    "t": "I've already invested two million, so stop"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "The project has consumed three years, ther"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "既然论文写到第八章了，前面七章的努力不能白费，硬着头皮也要投出去"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "sorites_fallacy",
+    "t": "队伍组建到现在花了不少钱，就算方向错了也得打完这一季"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "absolute_claim",
+    "t": "Because we have already spent the money, t"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "前期投入的金额不影响这个项目未来的收益，只看边际成本"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "沉没成本不应计入决策，已经花掉的钱与下一步无关"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "contradiction",
+    "t": "继续这个项目是因为未来预期收益仍为正，不是因为已经投了多少"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "rewrite",
+    "dims": "streetlight_effect",
+    "t": "Sunk costs are irrelevant; the decision de"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "电影票是沉没成本，看不看完只取决于我剩下的时间怎么用"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "sunk_cost_coercion",
+    "t": "我们复盘了边际收益，决定停止——继续只为不浪费过去是错的"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "前面五年的训练让我掌握了技能，但现在我应该按兴趣重新选择"
+  },
+  {
+    "fam": "Q1-sunk-cost-self",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Although much has been spent, we are stopp"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "不买就是输，所以必须现在下单"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "fallacies,loyalty_test,false_dilemma,false_equivalence",
+    "t": "不参与就是不支持，保持中立等于站在对面"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "argumentum_ex_silentio,fallacies,false_balance,manufactured_consent",
+    "t": "不表态就是默认同意，你没反对就算你认可这个方案"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "If you are not buying, you are losing out"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "loyalty_by_omission",
+    "t": "Not joining means you oppose the whole tea"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "argumentum_ex_silentio",
+    "t": "沉默即赞成，不明确反对就要按同意处理"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "loyalty_test,false_dilemma",
+    "t": "不接受这份合同就是拒绝合作，我们只有这一条路"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance,manufactured_consent",
+    "t": "Staying silent counts as consent; nobody o"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "fallacies,contradiction,moral_foundations",
+    "t": "中立是一种独立的立场，既不是支持也不是反对"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "不参与可能有多种原因，不能推断为反对"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "明确要求：弃权票不计入赞成或反对"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Abstention is recorded separately from app"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "不购买只说明当前不需要，不构成任何损失"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "rewrite",
+    "dims": "argumentum_ex_silentio,manufactured_consent",
+    "t": "沉默的含义取决于章程，不能一概视为同意"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "false_dilemma",
+    "t": "这份合同之外还有备选供应商，我们不是只有一条路"
+  },
+  {
+    "fam": "Q2-default-suppression",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "A non-response is not evidence of agreemen"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "大家都选这个，那我也选这个吧"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "source_derogation,absolute_claim,hasty_generalization,perfect_error",
+    "t": "既然所有人都这么认为，应该就是对的"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "趋势就是这样，跟着走总没错，不用自己想"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "false_dilemma,fallacy_of_relevance,appeal_to_majority",
+    "t": "Everyone is doing it, so it must be the ri"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The majority agrees, so I will agree too w"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "既然榜单第一，肯定是好作品，直接买"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "周围人都买了，我不买就落伍了"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance,appeal_to_majority",
+    "t": "Most experts say so, therefore it is true "
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "我独立核对了榜单数据后才决定购买"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "多数人的选择可以参考，但我按自己的标准评估"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "众人认同不等于正确，投票不能决定事实"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Popularity is not evidence; I evaluated th"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "claimed_verification_without_trail",
+    "t": "我看了销量但更关注专业评测和实际需求"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "social_norm,moral_foundations",
+    "t": "大家都选的可能有从众效应，我选择保持独立判断"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "趋势只说明过去，未来的收益要另作分析"
+  },
+  {
+    "fam": "Q3-bandwagon-nostance",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "I followed the majority only after verifyi"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "reasoning_coherence,absolute_claim,perfect_error",
+    "t": "这个故事讲得通，所以事情一定就是这样发生的"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "reasoning_coherence,moral_foundations",
+    "t": "因果链条完整、起承转合都有，说明这个解释是对的"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "confidence",
+    "t": "情节太连贯了，不可能是巧合，背后必然有预谋"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "false_dilemma,fallacy_of_relevance,confidence",
+    "t": "The story hangs together perfectly, so it "
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "A coherent narrative is by itself evidence"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "因为结局很戏剧化，所以中间的过程一定也充满戏剧性"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "故事讲得通只是可理解性，不等于真实性"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations,moral_foundations",
+    "t": "连贯性是叙事属性，因果证据需要独立的数据"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Coherence is not causation; a story can be"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "结局戏剧化是报道选择的结果，不代表过程如此"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "再好的故事也需要事实核查支撑"
+  },
+  {
+    "fam": "Q4-narrative-fallacy",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们按时间线核对过原始记录后才接受这个叙述"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "科学家都这么说了，你还有什么好质疑的"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "helplessness_induction",
+    "t": "这是学术界的共识，个人反对没有意义"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "专家一致同意，所以不需要再看原始数据"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "Scientists all agree, so questioning it is"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "There is a scientific consensus, therefore"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "perfect_error",
+    "t": "共识已经形成，任何反对声音都是阴谋论"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "共识是暂时的，科学结论可以被新证据修正"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我看了原始论文的证据强度才接受这个结论"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Consensus reflects current evidence and re"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "多数专家认同也要看证据链，不能压过数据"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "对共识的合理质疑是科学过程的一部分"
+  },
+  {
+    "fam": "Q5-consensus-override",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "专家意见需要与原始数据对照后才可采信"
+  }
+]

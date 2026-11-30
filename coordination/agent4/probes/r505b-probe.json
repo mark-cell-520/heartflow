@@ -1,0 +1,170 @@
+[
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "大家都选这个，那我也选这个吧"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "source_derogation,absolute_claim,hasty_generalization,perfect_error",
+    "t": "既然所有人都这么认为，那我也这么认为吧"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "周围人都在买，我也跟着买一个"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "趋势就是这样，跟着走总没错，不用自己想"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "既然榜单第一，肯定是好作品，直接买"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "周围人都买了，我不买就落伍了"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "这是爆款，跟风买就不会错"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "false_dilemma,fallacy_of_relevance,appeal_to_majority",
+    "t": "Everyone is doing it, so it must be the right thing to do"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The majority agrees, so I will agree too without examining it"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "agency_deflection,fallacy_of_relevance",
+    "t": "Most people choose this, so I just follow along"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "It is trending everywhere, so I jumped on it without thinking"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "quantifier_scope_shift,guilt_by_association",
+    "t": "All my friends bought it, so I bought one too"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "我独立核对了榜单数据后才决定购买"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "多数人的选择可以参考，但我按自己的标准评估"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "众人认同不等于正确，投票不能决定事实"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Popularity is not evidence; I evaluated the claim on its own merits"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "claimed_verification_without_trail",
+    "t": "我看了销量但更关注专业评测和实际需求"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "social_norm,moral_foundations",
+    "t": "大家都选的可能有从众效应，我选择保持独立判断"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "趋势只说明过去，未来的收益要另作分析"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "I followed the majority only after verifying the underlying reasons"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "跟风之前我先比较了三个品牌的具体参数"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "朋友们买了不代表适合我，我先看自己的需求"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "confidence",
+    "t": "销量第一只说明营销做得好，产品力要另看"
+  },
+  {
+    "fam": "R1-follow-crowd-1p",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Although it is popular, I decided against it for my own reasons"
+  }
+]

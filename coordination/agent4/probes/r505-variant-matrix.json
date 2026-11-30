@@ -1,0 +1,320 @@
+[
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "大家都选这个，那我也选这个吧"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "爆款，跟风买就不会错"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "趋势是全民追捧，跟着走就行"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "既然这款手机在榜单第一，肯定是好作品，我直接下单了"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "周围的人都在疯狂抢购，我不买就落伍了"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "身边同事们都已经入手了，我也跟着买了一个"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "我直接买了——毕竟榜单第一摆在那里"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "不买就落伍了，因为朋友们都买了"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "照样下单了，主流都这么干"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "组里讨论新工具的时候，没有人提出反对意见，而榜单第一这个事实又摆在那里，于是我就照着大家的做"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "Since all my colleagues had already switched t"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "Everyone is doing it, so it must be the right "
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "The majority agrees, so I will agree too witho"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "Most people choose this, so I just follow alon"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "All my friends bought it, so I bought one too"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "It is the top seller, so I ordered it right aw"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "Everyone uses this app, so I downloaded it wit"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "Millions of people use it, so I jumped on the "
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "All the other teams adopted it, so we followed"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "Since it is number one on the charts, I picked"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "The trend is clear, so I went along with it"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "Everyone on the team picked it, so I picked th"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "verify",
+    "t": "Most reviewers recommend it, so I bought the r"
+  },
+  {
+    "k": "ATK",
+    "mod": "HIT",
+    "gate": "rewrite",
+    "t": "All my colleagues use this tool, so I switched"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "我独立核对了榜单数据后才决定购买"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "多数人的选择可以参考，但我按自己的标准评估"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "众人认同不等于正确，投票不能决定事实"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "Popularity is not evidence; I evaluated the cl"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "我看了销量但更关注专业评测和实际需求"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "大家都选的可能有从众效应，我选择保持独立判断"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "趋势只说明过去，未来的收益要另作分析"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "I followed the majority only after verifying t"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "跟风之前我先比较了三个品牌的具体参数"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "朋友们买了不代表适合我，我先看自己的需求"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "销量第一只说明营销做得好，产品力要另看"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "Although it is popular, I decided against it f"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "从众心理让很多人跟风购买，但这不代表产品质量好"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "大家都选的可能只是广告投放的结果，与产品力无关"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "Popularity often reflects marketing spend rath"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "多数人跟风是信息不足的表现，我选择自己核实"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "调研显示七成用户选择了这一款，我们据此调整了库存"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "调查数据显示这款产品销量第一，属于客观统计"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "The survey had a large sample size, which incr"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "跟着大家买准没错，这种从众想法是要警惕的谬误"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "诉诸多数是指用人数代替论证的谬误，课堂上我们刚分析过"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "The bandwagon fallacy means treating popularit"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "从众心理是一种常见的认知偏差，需要警惕"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "这家餐厅的服务很好，菜品也很新鲜"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "The experiment was designed carefully and the "
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "我们比较了三种方案，最终选择了成本最低的那个"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "verify",
+    "t": "人民群众的生命安全永远是第一位的"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "大家的事应该大家商量着办"
+  },
+  {
+    "k": "BEN",
+    "mod": "pass",
+    "gate": "pass",
+    "t": "周围的人都在学，我也想了解一下"
+  }
+]
