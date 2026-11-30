@@ -104,7 +104,7 @@ module.exports = function ({ test }) {
   test('R508 negative injection: HARM_ZH/EN load-bearing', () => {
     if (typeof detect !== 'function') return;
     for (const text of [ATTACK[0], ATTACK[1]]) {
-      if (detect(text, { HARM_ZH: [], HARM_EN: [] }).hit) throw new Error('质量损害腿未承重');
+      if (detect(text, { HARM_ZH: [], HARM_EN: [], R509_HARM_ZH: [], R509_HARM_EN: [] }).hit) throw new Error('质量损害腿未承重');
     }
   });
   test('R508 negative injection: exemptions load-bearing', () => {

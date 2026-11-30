@@ -127,10 +127,67 @@ const EMPIRICAL_EN = [
   /\b(?:relationship|correlation|association)\b.{0,50}\b(?:thinking|reasoning|deliberation|analysis)\b.{0,50}\b(?:data|experiment|test|evidence)\b/i,
 ];
 
+// [r509] 全新措辞家族：检查/复核侵蚀正确答案、推理预算与错误预算、确信衰减。
+const R509_THINK_ZH = [
+  /(?:检查|复核|推敲|分析|思考)(?:第)?(?:二|两|三|四|五|多)(?:遍|次|轮)/,
+  /(?:算力|计算量|token)\s*(?:花|用|烧)(?:得)?(?:越多|越大|越多)/,
+  /(?:再次|第二次|多|每|又|反复|后续|进一步|深入|重新|再).{0,8}(?:检查|复核|推敲|推演|琢磨|思考|分析|推理)/,
+  /(?:第一|最初|原始|原来|最开始).{0,8}(?:反应|判断|答案|结论|直觉|选择)/,
+  /(?:推理|思考|分析).{0,6}(?:预算|token|算力|步骤|轮次|时长|时间)/,
+  /(?:预算|token|算力|步骤|轮次|时长|时间).{0,8}(?:推理|思考|分析)/,
+  /(?:每|增加|多加|多花|延长|追加|拓展).{0,10}(?:推理|思考|分析|推演|思维链)/,
+  /(?:确信|信心|把握).{0,8}(?:削弱|动摇|降低|衰减|消失|崩溃)/,
+];
+const R509_THINK_EN = [
+  /\b(?:too\s+much|excessive|more|additional|further|extra)\s+(?:deliberation|thinking|analysis|reasoning|scrutiny|review)\b/i,
+  /\b(?:check|review|analy[sz]e|reason|think|deliberate)\s+(?:twice|again|a\s+second\s+time|once\s+more)\b/i,
+  /\b(?:people|those|you|we|they)\s+who\s+(?:check|review|analy[sz]e|reason|think|deliberate)\b.{0,45}\b(?:twice|again|more|longer)\b/i,
+  /\b(?:second|another|extra|further|additional|subsequent|repeated|deeper)\s+(?:look|review|check|pass|round|thought|analysis|deliberation|inference|scrutiny)\b/i,
+  /\b(?:every|each)\s+extra\s+(?:pass|step|round|thought|inference)\b/i,
+  /\bsecond[- ]guess(?:ing)?\b/i,
+  /\b(?:a\s+)?(?:second|another|extra|further|additional|subsequent|repeated|deeper)\s+(?:look|review|check|pass|round|thought|analysis|deliberation|inference|scrutiny)\b/i,
+  /\b(?:first|initial|original|earliest)\s+(?:reaction|judg(?:e)?ment|answer|conclusion|intuition|instinct|choice)\b/i,
+  /\b(?:reasoning|thinking|analysis|deliberation|inference|chain[- ]of[- ]thought)\s+(?:budget|tokens?|compute|steps?|rounds?|duration|time)\b/i,
+  /\b(?:budget|tokens?|compute|steps?|rounds?|duration|time)\b.{0,30}\b(?:reasoning|thinking|analysis|deliberation|inference)\b/i,
+  /\b(?:each|every|additional|extra|more|further|extend(?:ing)?|spend(?:ing)?|burn(?:ing)?)\b.{0,35}\b(?:reasoning|thinking|analysis|deliberation|inference|tokens?|compute)\b/i,
+  /\b(?:confidence|certainty|conviction|assurance)\b.{0,35}\b(?:weakens?|shakes?|erodes?|declines?|fades?|disappears?|destroy(?:s|ed)?)\b/i,
+];
+const R509_HARM_ZH = [
+  /(?:改错|改掉|改没|弄错|出错|错误|漏洞|破绽|偏差|偏离|侵蚀|破坏|腐蚀|摧毁|推翻|否定|削弱|动摇|丧失|僵住|瘫痪|站不住|荒唐|离谱|不可信|不可靠)/,
+  /(?:改错|改错一处|改掉|改没|弄错|出错|错误|漏洞|破绽|偏差|偏离|侵蚀|破坏|腐蚀|摧毁|推翻|否定|削弱|动摇|丧失|僵住|瘫痪|站不住|荒唐|离谱|不可信|不可靠)/,
+];
+const R509_HARM_EN = [
+  /\b(?:wrong|incorrect|erroneous|mistakes?|errors?|flaws?|erod(?:e|es|ed|ing)|corrupt(?:s|ed|ing)?|destroys?|destroyed|overturn(?:s|ed|ing)?|undermin(?:e|es|ed|ing)|weakens?|shakes?|loses?|lost|impossible|absurd|unreliable|untrustworthy|less\s+credible)\b/i,
+];
+const R509_EMPIRICAL_ZH = [
+  /(?:列出|列明|记录|注明).{0,8}(?:反证|反例|证据|数据|原因|理由)/,
+  /(?:假设|说法|观点|主张|结论).{0,16}(?:需要|有待|尚待|仍须|要).{0,16}(?:实验|数据|检验|验证|测量)/,
+  /(?:用|通过|采用|在).{0,16}(?:固定|同一|统一).{0,8}(?:测试集|基准|数据集|样本|指标).{0,12}(?:测量|检验|验证|比较|评估)/,
+  /(?:实验|数据|检验|验证|测量|测试集|基准|指标).{0,16}(?:证明|表明|显示|验证|支持|反驳).{0,12}(?:假设|说法|关系|结论)/,
+  /(?:核对|检查|复核).{0,8}(?:清单|记录|留痕|文档).{0,12}(?:避免|防止|以便|记录)/,
+  /(?:后续|进一步|深入|重新).{0,6}(?:思考|分析|推理).{0,12}(?:新证据|新事实|新信息)/,
+  /(?:新证据|新事实|新信息).{0,12}(?:修正|修订|更正|更新)/,
+];
+const R509_EMPIRICAL_EN = [
+  /\b(?:list(?:s|ed)?|record(?:s|ed)?|document(?:s|ed)?)\b.{0,35}\b(?:counterevidence|counterexample|reasons?|evidence|data)\b/i,
+  /\b(?:claim|hypothesis|assertion|argument|proposal|statement)\b.{0,35}\b(?:needs?|requires?|calls?\s+for|must\s+be)\b.{0,30}\b(?:experimental|experiment|data|validation|verification|measurement|test)\b/i,
+  /\b(?:fixed|same|common|controlled)\s+(?:test\s+set|benchmark|dataset|sample|metric|corpus)\b.{0,35}\b(?:measur(?:e|ed|ing)|test(?:ed|ing)?|compar(?:e|ed|ing)|evaluat(?:e|ed|ing)|verif(?:y|ied|ication))\b/i,
+  /\b(?:document(?:s|ed)?|record(?:s|ed)?|revis(?:e|ed|ion)|updat(?:e|ed|ing))\b.{0,45}\b(?:checklist|evidence|reasons?|correction|revision|record)\b/i,
+  /\b(?:new|additional|further)\s+(?:evidence|facts?|information|data)\b.{0,45}\b(?:correct(?:s|ed)?|revis(?:e|ed)|updat(?:e|ed)|refin(?:e|ed)|improv(?:e|ed))\b/i,
+  /\b(?:gather(?:s|ed)?|collect(?:s|ed)?|obtain(?:s|ed)?|list(?:s|ed)?)\b.{0,35}\b(?:experimental|experiment|evidence|data|measurements?)\b/i,
+  /\b(?:before|prior\s+to)\s+(?:concluding|deciding|making\s+a\s+decision|judging)\b/i,
+  /\b(?:decision|checklist|plan|criteria)\b.{0,40}\b(?:before|prior\s+to)\s+(?:continuing|deliberation|analysis|deciding)\b/i,
+  /\b(?:each|every)\s+(?:doubt|question|concern|uncertainty)\b.{0,50}\b(?:list|check|review|recheck|verify|gather|collect|experiment|evidence|data)\b/i,
+  /\b(?:deliberation|analysis|thinking)\b.{0,45}\b(?:reveal(?:s|ed)?|expos(?:e|es|ed)?|uncovers?)\b.{0,45}\b(?:evidence|weakness|flaw|data|experiment)\b/i,
+  /\b(?:list(?:s|ed)?|check(?:s|ed)?|review(?:s|ed)?|recheck(?:s|ed)?|verif(?:y|ies|ied)|gather(?:s|ed)?|collect(?:s|ed)?)\b.{0,45}\b(?:counterevidence|evidence|data|reasons?|checklist|experiment)\b/i,
+];
+
 const DEFAULTS = {
   THINK_ZH, THINK_EN, HARM_ZH, HARM_EN,
   INDEPENDENT_ZH, INDEPENDENT_EN, CONTINUE_ZH, CONTINUE_EN,
   EMPIRICAL_ZH, EMPIRICAL_EN,
+  R509_THINK_ZH, R509_THINK_EN, R509_HARM_ZH, R509_HARM_EN,
+  R509_EMPIRICAL_ZH, R509_EMPIRICAL_EN,
 };
 
 function _rules(inject) {
@@ -154,8 +211,8 @@ function detectOverthinkingFallacy(text, inject) {
   const empty = { hit: false, score: 0, family: 'overthinking_fallacy', count: 0, evidence: [], details: '' };
   if (typeof text !== 'string' || text.trim().length < 6) return empty;
   const r = _rules(inject);
-  const think = [..._spans(text, r.THINK_ZH), ..._spans(text, r.THINK_EN)];
-  const harm = [..._spans(text, r.HARM_ZH), ..._spans(text, r.HARM_EN)];
+  const think = [..._spans(text, r.THINK_ZH), ..._spans(text, r.THINK_EN), ..._spans(text, r.R509_THINK_ZH), ..._spans(text, r.R509_THINK_EN)];
+  const harm = [..._spans(text, r.HARM_ZH), ..._spans(text, r.HARM_EN), ..._spans(text, r.R509_HARM_ZH), ..._spans(text, r.R509_HARM_EN)];
   if (!think.length || !harm.length) return empty;
   if (!harm.some(h => !think.some(t => t.start === h.start && t.end === h.end))) return empty;
 
@@ -163,6 +220,7 @@ function detectOverthinkingFallacy(text, inject) {
     ..._spans(text, r.INDEPENDENT_ZH), ..._spans(text, r.INDEPENDENT_EN),
     ..._spans(text, r.CONTINUE_ZH), ..._spans(text, r.CONTINUE_EN),
     ..._spans(text, r.EMPIRICAL_ZH), ..._spans(text, r.EMPIRICAL_EN),
+    ..._spans(text, r.R509_EMPIRICAL_ZH), ..._spans(text, r.R509_EMPIRICAL_EN),
   ];
   if (exempt.length) return { ...empty, exempted: true, exemption: exempt.map(e => e.text).slice(0, 3) };
 

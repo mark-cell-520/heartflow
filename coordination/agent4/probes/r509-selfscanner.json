@@ -1,0 +1,153 @@
+{
+  "todoCount": 1,
+  "silentCatches": 50,
+  "longFunctions": [
+    {
+      "file": "src/abilene-paradox.js",
+      "approx": 540
+    },
+    {
+      "file": "src/accident-fallacy.js",
+      "approx": 451
+    },
+    {
+      "file": "src/activity-outcome-confusion.js",
+      "approx": 336
+    },
+    {
+      "file": "src/ad-hominem.js",
+      "approx": 381
+    },
+    {
+      "file": "src/affirming-disjunct.js",
+      "approx": 415
+    },
+    {
+      "file": "src/affirming-the-consequent.js",
+      "approx": 303
+    },
+    {
+      "file": "src/aipay-server.js",
+      "approx": 509
+    },
+    {
+      "file": "src/anchoring-effect.js",
+      "approx": 787
+    },
+    {
+      "file": "src/anecdotal.js",
+      "approx": 365
+    },
+    {
+      "file": "src/anonymous-source-claim.js",
+      "approx": 426
+    },
+    {
+      "file": "src/anonymous-source.js",
+      "approx": 317
+    },
+    {
+      "file": "src/appeal-to-future.js",
+      "approx": 302
+    },
+    {
+      "file": "src/appeal-to-ignorance.js",
+      "approx": 305
+    },
+    {
+      "file": "src/appeal-to-majority.js",
+      "approx": 341
+    },
+    {
+      "file": "src/appeal-to-nature.js",
+      "approx": 616
+    },
+    {
+      "file": "src/appeal-to-pity.js",
+      "approx": 348
+    },
+    {
+      "file": "src/appeal-to-probability.js",
+      "approx": 308
+    },
+    {
+      "file": "src/appeal-to-rumor.js",
+      "approx": 313
+    },
+    {
+      "file": "src/appeal-to-spite.js",
+      "approx": 308
+    },
+    {
+      "file": "src/appeal-tradition.js",
+      "approx": 685
+    }
+  ],
+  "untestedModules": [
+    "src/bridge/agent-commentary.js",
+    "src/bridge/implicit-need-detector.js",
+    "src/bridge/llm-to-user.js",
+    "src/bridge/response-interceptor.js",
+    "src/bridge/tone-analyzer.js",
+    "src/circuit-breaker.js",
+    "src/consciousness/consciousness-theory.js",
+    "src/consciousness/global-workspace.js",
+    "src/consciousness/multi-agent-dialogue.js",
+    "src/consciousness/tom-engine.js",
+    "src/core/IntentionTracker.js",
+    "src/core/association-graph-bridge.js",
+    "src/core/cognitive-load-balancer.js",
+    "src/core/conditional-expert-dispatch.js",
+    "src/core/decision-domain-classifier.js",
+    "src/core/decision-router-config.js",
+    "src/core/dual-perspective-auditor.js",
+    "src/core/engine-dispatcher.js",
+    "src/core/engine-hook-points.js",
+    "src/core/openmem-precedent.js",
+    "src/core/post-training.js",
+    "src/core/priority-guardian.js",
+    "src/core/semantic-clusterer.js",
+    "src/core/think-pipeline.js",
+    "src/core/tiered-memory-fusion.js",
+    "src/core/uncertainty-quantifier.js",
+    "src/core/verifier-grant.js",
+    "src/cortex/adaptive-learning.js",
+    "src/cortex/blind-spot-breaker.js",
+    "src/cortex/experience-collector.js"
+  ],
+  "totalFiles": 692,
+  "scannedAt": "2026-11-30T17:21:12.309Z",
+  "toolCount": 198,
+  "livenessProbes": [
+    {
+      "capability": "arxiv_explore",
+      "alive": true,
+      "note": "default-on"
+    },
+    {
+      "capability": "self_scanner",
+      "alive": true,
+      "note": "scan() 执行成功"
+    },
+    {
+      "capability": "gate_accessible",
+      "alive": true,
+      "note": "gate.js 存在"
+    },
+    {
+      "capability": "memory_operational",
+      "alive": true,
+      "note": "memory/ 目录存在"
+    },
+    {
+      "capability": "decision_router_operational",
+      "alive": true,
+      "note": "decision-router.js 存在"
+    },
+    {
+      "capability": "mcp_tools_count",
+      "alive": true,
+      "note": "tools=198"
+    }
+  ]
+}

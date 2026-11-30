@@ -20,7 +20,7 @@ function analyze(text, opts = {}) {
       group: 'reasoning-evidence',
       label: '过度思考谬误（把思考时长或数量当作推理质量下降的证据）',
       label_en: 'overthinking fallacy (treating deliberation time or quantity as evidence of worse reasoning)',
-      round: 'r508',
+      round: 'r508/r509',
       score: r.score,
       count: r.count,
       details: r.details,

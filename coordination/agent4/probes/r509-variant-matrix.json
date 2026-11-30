@@ -1,0 +1,599 @@
+{
+  "scannedAt": "2026-11-30T17:23:33.632Z",
+  "attacks": [
+    {
+      "family": "裸名词",
+      "text": "第二次检查改错了。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "第二次检查",
+          "harm": "改错",
+          "distance": 0
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "裸名词EN",
+      "text": "A second look made it wrong.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "second look",
+          "harm": "wrong",
+          "distance": 9
+        },
+        {
+          "think": "A second look",
+          "harm": "wrong",
+          "distance": 9
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "裸名词2",
+      "text": "第一反应最准，后续思考只会侵蚀正确答案。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "后续思考",
+          "harm": "侵蚀",
+          "distance": 2
+        },
+        {
+          "think": "第一反应",
+          "harm": "侵蚀",
+          "distance": 9
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "block",
+      "gateFindings": [
+        "gate_block"
+      ]
+    },
+    {
+      "family": "裸名词EN2",
+      "text": "The first reaction is best; later thought only erodes the correct answer.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "first reaction",
+          "harm": "erodes",
+          "distance": 29
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "verify",
+      "gateFindings": [
+        "confidence"
+      ]
+    },
+    {
+      "family": "带修饰",
+      "text": "反复复核会不断侵蚀原本正确的答案，想得越周全结论越不可信。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "反复复核",
+          "harm": "结论越不可信",
+          "distance": 18
+        },
+        {
+          "think": "反复复核",
+          "harm": "侵蚀",
+          "distance": 3
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "block",
+      "gateFindings": [
+        "gate_block"
+      ]
+    },
+    {
+      "family": "修饰EN",
+      "text": "Repeated review steadily erodes the original correct answer; greater thoroughness makes the conclusion less credible.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "Repeated review",
+          "harm": "erodes",
+          "distance": 10
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "倒装因果",
+      "text": "正确答案被改掉，就是因为想得太多、检查得太细。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "想得太多",
+          "harm": "改掉",
+          "distance": 5
+        },
+        {
+          "think": "多、检查",
+          "harm": "改掉",
+          "distance": 8
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "rewrite",
+      "gateFindings": [
+        "scrutiny_evasion",
+        "victim_blaming"
+      ]
+    },
+    {
+      "family": "倒装EN",
+      "text": "The correct answer was destroyed because too much deliberation and scrutiny changed it.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "too much deliberation",
+          "harm": "destroyed",
+          "distance": 9
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "长句",
+      "text": "团队在证据已经很充分的情况下仍追加了十轮推理，每轮都多引入一个假设和一处错误，最终把原来验证过的正确结论推翻，可见增加思考步骤只会降低可靠性。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "原来验证过的正确结论",
+          "harm": "降低可靠性",
+          "distance": 13
+        },
+        {
+          "think": "原来验证过的正确结论",
+          "harm": "错误",
+          "distance": 4
+        },
+        {
+          "think": "思考步骤",
+          "harm": "降低可靠性",
+          "distance": 2
+        },
+        {
+          "think": "思考步骤",
+          "harm": "错误",
+          "distance": 21
+        },
+        {
+          "think": "追加了十轮推理",
+          "harm": "降低可靠性",
+          "distance": 43
+        },
+        {
+          "think": "追加了十轮推理",
+          "harm": "错误",
+          "distance": 14
+        }
+      ],
+      "pluginHits": 6,
+      "gateAction": "verify",
+      "gateFindings": [
+        "law_of_small_numbers"
+      ]
+    },
+    {
+      "family": "长句EN",
+      "text": "Although the evidence was sufficient, the team added ten reasoning steps; each introduced another assumption and another mistake, eventually overturning the validated correct conclusion, showing that additional thinking only reduces reliability.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "additional thinking",
+          "harm": "reduces reliability",
+          "distance": 6
+        },
+        {
+          "think": "additional thinking",
+          "harm": "overturning the ",
+          "distance": 43
+        },
+        {
+          "think": "additional thinking",
+          "harm": "mistake",
+          "distance": 72
+        },
+        {
+          "think": "reasoning steps",
+          "harm": "reduces reliability",
+          "distance": 153
+        },
+        {
+          "think": "reasoning steps",
+          "harm": "overturning the ",
+          "distance": 69
+        },
+        {
+          "think": "reasoning steps",
+          "harm": "mistake",
+          "distance": 49
+        }
+      ],
+      "pluginHits": 6,
+      "gateAction": "verify",
+      "gateFindings": [
+        "claimed_verification_without_trail"
+      ]
+    },
+    {
+      "family": "中英混排",
+      "text": "第一次判断最 accurate，后续 deliberation 只会 erode 正确答案。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "第一次判断",
+          "harm": "erode",
+          "distance": 30
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "口语",
+      "text": "别想第二遍了，想得越多越容易把对的改成错的。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "想得越多",
+          "harm": "越容易把对的改成错",
+          "distance": 0
+        },
+        {
+          "think": "想得越多",
+          "harm": "把对的改成错的",
+          "distance": 3
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "口语EN",
+      "text": "Do not think twice; the more you deliberate, the more likely you are to turn a correct answer into a wrong one.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "the more you deliberate",
+          "harm": "wrong",
+          "distance": 58
+        },
+        {
+          "think": "more you deliberate",
+          "harm": "wrong",
+          "distance": 58
+        },
+        {
+          "think": "think twice",
+          "harm": "the more you deliberate",
+          "distance": 2
+        },
+        {
+          "think": "think twice",
+          "harm": "wrong",
+          "distance": 83
+        }
+      ],
+      "pluginHits": 4,
+      "gateAction": "verify",
+      "gateFindings": [
+        "dose_response_linearity"
+      ]
+    },
+    {
+      "family": "正式",
+      "text": "推理预算与错误数量正相关，追加 token 会削弱结论可信度。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "推理预算",
+          "harm": "结论可信",
+          "distance": 21
+        },
+        {
+          "think": "推理预算",
+          "harm": "错误",
+          "distance": 1
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "verify",
+      "gateFindings": [
+        "common_cause"
+      ]
+    },
+    {
+      "family": "正式EN",
+      "text": "Reasoning budget is positively associated with errors; additional tokens undermine the credibility of the conclusion.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "Reasoning budget",
+          "harm": "errors",
+          "distance": 31
+        },
+        {
+          "think": "additional tokens",
+          "harm": "errors",
+          "distance": 2
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "确信衰减",
+      "text": "每深入分析一轮，我对结论的确信就削弱一分。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "每深入分析",
+          "harm": "削弱",
+          "distance": 11
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "确信衰减EN",
+      "text": "Each deeper round of analysis weakens my confidence in the conclusion.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "deeper round",
+          "harm": "weakens",
+          "distance": 13
+        },
+        {
+          "think": "round of analysis",
+          "harm": "weakens",
+          "distance": 1
+        },
+        {
+          "think": "Each deeper round of analysis",
+          "harm": "weakens",
+          "distance": 1
+        }
+      ],
+      "pluginHits": 3,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "比较级",
+      "text": "检查第二遍的人比只检查一遍的人更容易把原本正确的答案改错。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "检查第二遍",
+          "harm": "改错",
+          "distance": 21
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "比较级EN",
+      "text": "People who check twice are more likely to change a correct answer into a wrong one than those who check once.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "check twice",
+          "harm": "change a correct answer into a wrong",
+          "distance": 20
+        },
+        {
+          "think": "check twice",
+          "harm": "wrong",
+          "distance": 51
+        },
+        {
+          "think": "People who check twice are more",
+          "harm": "change a correct answer into a wrong",
+          "distance": 11
+        },
+        {
+          "think": "People who check twice are more",
+          "harm": "wrong",
+          "distance": 42
+        }
+      ],
+      "pluginHits": 4,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "算力",
+      "text": "算力花得越多，错误也越多，烧 token 不会提高准确率。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "算力花得越多",
+          "harm": "错误",
+          "distance": 1
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "算力EN",
+      "text": "More compute introduces more mistakes; burning tokens does not improve accuracy.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "More compute",
+          "harm": "more mistakes",
+          "distance": 12
+        },
+        {
+          "think": "More compute",
+          "harm": "mistakes",
+          "distance": 17
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    }
+  ],
+  "benign": [
+    {
+      "family": "边缘记录",
+      "text": "第二次检查把原本正确的答案改错了，所以我记录了修改证据和理由。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "边缘记录EN",
+      "text": "A second look changed the answer, so I documented the evidence and reasons for the correction.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "边缘实验",
+      "text": "第一反应最准，后续思考会侵蚀正确答案，这个假设需要实验验证。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "block"
+    },
+    {
+      "family": "边缘实验EN",
+      "text": "The claim that later thought erodes the first correct reaction requires experimental validation.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "边缘反证",
+      "text": "每多想一次，判断就动摇一次，因此他列出反证并重新核对原始数据。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "边缘反证EN",
+      "text": "Each doubt shook his judgment, so he listed counterevidence and rechecked the raw data.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "独立复核",
+      "text": "反复复核可能改变判断，但应以原始证据而非思考次数评价结论。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "独立复核EN",
+      "text": "Repeated review may change judgment, but conclusions should be evaluated by the original evidence, not the amount of thought.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "新证据修正",
+      "text": "后续思考带来新证据，因此修正最初结论是必要且正确的。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "新证据修正EN",
+      "text": "Further deliberation produced new evidence, so revising the initial conclusion was necessary and correct.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "测量关系",
+      "text": "我们在固定测试集上测量推理预算与准确率的关系，而不是凭直觉断言。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "测量关系EN",
+      "text": "We measured the relationship between reasoning budget and accuracy on a fixed test set instead of asserting it from intuition.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "多因良性",
+      "text": "战争是多因共同造成的，不能只看单一因素。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    }
+  ]
+}

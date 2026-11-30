@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "name": "R509_THINK",
+      "text": "第一反应最准，后续思考只会侵蚀正确答案。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_THINK",
+      "text": "The first reaction is best; later thought only erodes the correct answer.",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_THINK",
+      "text": "检查第二遍的人比只检查一遍的人更容易把原本正确的答案改错。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_THINK",
+      "text": "最开始的判断往往最准，后续思考只会不断侵蚀正确答案。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_THINK",
+      "text": "The first judgment is usually the most accurate; subsequent deliberation only erodes the correct answer.",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_HARM",
+      "text": "第一反应最准，后续思考只会侵蚀正确答案。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_HARM",
+      "text": "The first reaction is best; later thought only erodes the correct answer.",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_HARM",
+      "text": "检查第二遍的人比只检查一遍的人更容易把原本正确的答案改错。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_HARM",
+      "text": "最开始的判断往往最准，后续思考只会不断侵蚀正确答案。",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_HARM",
+      "text": "The first judgment is usually the most accurate; subsequent deliberation only erodes the correct answer.",
+      "removedHit": false,
+      "restoredHit": true
+    },
+    {
+      "name": "R509_EMPIRICAL",
+      "text": "每多想一次，判断就动摇一次，因此他列出反证并重新核对原始数据。",
+      "removedHit": true,
+      "restoredHit": false
+    }
+  ],
+  "loadBearing": 11,
+  "total": 11,
+  "failures": []
+}

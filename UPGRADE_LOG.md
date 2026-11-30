@@ -1856,3 +1856,15 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 **版本与文档 blocker**：VERSION/package.json bump 至 6.8.261 后，doc-numbers 32/34，仅 CHANGELOG 与 README Version history 缺 6.8.261 条目；两者在禁碰清单，已回退 VERSION/package.json/README/SKILL 到 6.8.260 并重跑五门禁全绿。文档口径与版本落地交 1 号。
 
 **交接项**：① src/index.js 的 dimMap/allDims/VERIFY_DIMS 接入；② think-pipeline _confidencePenalty 消费点；③ CHANGELOG/README 6.8.261 条目与版本双 bump。本轮不改上述禁碰项。
+
+## r509 — overthinking_fallacy 全新措辞家族（真升级②）
+
+- 候选来源：hf4-scout 海外扫描 arXiv parse-fail / GitHub 15 条 / S2 无响应，未提炼为能力；SelfScanner 实测 toolCount=198、untestedModules=30。自建六家族候选池探针 `coordination/agent4/probes/r509-probe-pool.js/.json`，A 第二次检查 0/6、E 第一反应 0/6、F 确信衰减 0/6 模块命中，B 思考错误预算 4/6、C 推理预算/token 1/6、D 判断麻痹 1/6；13 条边缘良性模块零误伤。
+- 心虫裁决：`heartflow_philosophy_decision` = accelerate（confidence 0.7，2026-11-30T17:22Z）。
+- 真升级②：`src/core/ethics/overthinking-fallacy.js` 新增 R509 四组中英措辞家族：第一次判断/后续检查侵蚀正确答案；推理预算/token/算力与错误预算；确信衰减；检查遍数/第二轮复核口语形。插件层 dispatch 已存在，`src/index.js` 零改动，维度计数 292 不变。
+- TDD：`test/round-509-overthinking-fallacy.test.js` 初版 17 pass / 20 fail（先红），最终 37/37；r508 存量 47/47 零回归。构造期抓修：英文 too much deliberation 腿缺失、第二次检查比较级腿缺失、correct answer 被过宽经验豁免误豁免。
+- 变体矩阵：`coordination/agent4/probes/r509-variant-matrix.js/.json` 攻击模块 21/21、插件 21/21；良性模块 13/13、插件 13/13；gate.checkOutput 非 pass 8/21（其余为存量 dimMap 未接入的新维度，交 1 号登记，不虚报为 gate 命中）。
+- 负例注入：`r509-negative-injection.json` 11/11 LOAD-BEARING；英文反证句无思考腿，不伪造承重。候选池复跑 A/B/C/E/F 模块命中 6/6，D 4/6（D 族未选作主升级族）；良性 0/13。官方良性语料 326/326 零误伤。
+- 五门禁：verify 16/0、guard-abilities 20/20@292、doc-numbers 34/0、双向召回 52/52 + 误拦 302/326 零回归。
+- MCP：`heartflow-mcp` 已重启，`/health` version=6.8.260 与磁盘一致；`heartflow_think` 实跑 surfaced `discrimination.overthinkingFallacy` score=0.72、totalHits=3。
+- VERSION 保持 6.8.260：r508 已交付相同 provisional 维度，本轮不重复 bump；禁碰文档无新增口径债。dimMap/allDims/VERIFY_DIMS 与 think-pipeline 消费点仍由 1 号登记。
