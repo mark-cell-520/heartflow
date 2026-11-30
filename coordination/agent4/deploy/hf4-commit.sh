@@ -28,6 +28,7 @@ ALLOW_PATHS=(
   "SKILL.md"
   "AGENTS.md"
   "README.md"
+  "CHANGELOG.md"
   "data/"
   "test/"
   "scripts/round-"
