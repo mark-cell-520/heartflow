@@ -29,6 +29,8 @@
 - `doc-numbers-accuracy.test.js`：34/34（实测输出总数 34；任务文案的 EXP_DOC_NUMBERS=24 是最低门槛）。
 - `bidirectional-guard.js`：召回 52/52，误拦 302/326。
 - 轮测：52/52。
+- MCP 重启后 `/health`：version 6.8.260，status ok。
+- MCP 实跑 `heartflow_econ_fallacy_check(action=risk_compensation)`：攻击 5/5 命中，良性 5/5 放行。
 
 ## 诚实边界 / 交接 1 号
 - 本族已经通过既有插件与 MCP family dispatch 实际判别；但 `src/index.js` 的 dimMap/allDims/VERIFY_DIMS 接入属 1 号权限。
