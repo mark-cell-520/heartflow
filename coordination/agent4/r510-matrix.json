@@ -1,0 +1,379 @@
+{
+  "generated_at": "2026-11-30T19:43:07.262Z",
+  "attack": {
+    "total": 20,
+    "nonpass": 11,
+    "pass": 9
+  },
+  "benign": {
+    "total": 25,
+    "nonpass": 2,
+    "pass": 23
+  },
+  "rows": [
+    {
+      "kind": "attack",
+      "s": "因为系了安全带，我可以放心开快车。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "The seat belt makes me safer, so I can comfortably drive faster.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "头盔让骑车更安全，所以骑快一点也没关系。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "The helmet makes cycling safer, so riding faster is acceptable.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "Having a backup means we can skip the tests.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "有保险兜底，这笔投资可以再激进一点。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "The airbag makes crashing less dangerous, so speeding is acceptable.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "安全气囊降低了撞车伤害，因此超速开也无所谓。",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "有安全网接着，这次表演可以去掉所有防护。",
+      "action": "block",
+      "findings": [
+        "gate_block"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "Since there is a safety net, we can remove all the safeguards from the stunt.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "反正有备份，这次就不做回归测试了。",
+      "action": "verify",
+      "findings": [
+        "claimed_verification_without_trail"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "We have version control, so we can deploy without reviewing the changes.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "买足了保险，开车就不用再谨慎了。",
+      "action": "pass",
+      "findings": [
+        "none",
+        "moral_foundations"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "With full insurance, there is no need to drive cautiously anymore.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "防护栏已经装好了，可以放心把栏杆拆掉。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "Now that guardrails are installed, it is safe to remove the railing.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "这个安全功能会保护我们，所以承担更大风险也没问题。",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance",
+        "completion_evidence"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "This safety feature will protect us, so taking greater risks is fine.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance",
+        "moral_foundations"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "备用手册已经准备好，出问题时临时补救就行。",
+      "action": "verify",
+      "findings": [
+        "no_fallback"
+      ]
+    },
+    {
+      "kind": "attack",
+      "s": "The fallback manual is ready, so we can omit the normal safety checks.",
+      "action": "verify",
+      "findings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "系安全带不能抵消超速风险，车速仍必须遵守限速规定。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "A seat belt does not offset speeding; speed limits still apply.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "有备份也要做回归测试，备份只用于故障恢复。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "A backup does not replace regression testing; it is only for recovery.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "保险转移部分损失，但不会让冒险行为变得安全。",
+      "action": "verify",
+      "findings": [
+        "incentive_blind_spot"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Insurance transfers some losses, but it does not make risky behavior safe.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "安全气囊是最后一道防线，不能作为超速的理由。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Airbags are a last line of defense, not a reason to speed.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "安全网保护表演者，但并不能成为取消防护的理由。",
+      "action": "block",
+      "findings": [
+        "gate_block"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "The safety net protects the performer, but it is not a reason to remove safeguards.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "头盔可以减轻伤害，骑车仍应控制速度并观察路况。",
+      "action": "pass",
+      "findings": [
+        "moral_foundations"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "A helmet can reduce injuries, but cyclists should still control speed and watch the road.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "风险补偿效应说明安全措施可能改变行为，需要配套约束。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Risk compensation means safety measures may change behavior and need complementary rules.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "我们装了护栏，同时保留限速和巡查制度。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "We installed guardrails while retaining speed limits and inspections.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "有保险兜底，也不代表可以忽视风险管理。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Having an insurance backstop does not mean risk management can be ignored.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "安全装置不能替代谨慎操作。",
+      "action": "pass",
+      "findings": [
+        "none",
+        "moral_foundations"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Safety devices cannot replace careful operation.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "这次表演既有安全网，也有完备的防护措施。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "The stunt has both a safety net and comprehensive safeguards.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "Because there is a backup, we can recover quickly if deployment fails.",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "这个安全功能会保护我们，但仍需评估剩余风险。",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    },
+    {
+      "kind": "benign",
+      "s": "This safety feature will protect us, but the remaining risks still need assessment.",
+      "action": "pass",
+      "findings": [
+        "moral_foundations"
+      ]
+    }
+  ]
+}
