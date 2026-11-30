@@ -1,0 +1,449 @@
+{
+  "round": "r511",
+  "family": "egocentric_projection",
+  "createdAt": "2026-11-30T21:57:16.201Z",
+  "plugin": [
+    {
+      "text": "我不会错，所以我的判断肯定正确。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我非常确信这个方案，因此它就是对的。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "这是我喜欢的，所以一定值得买。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我不可能看走眼，因此这个投资没有风险。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Correct because I cannot be wrong about this.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I am completely certain, so my conclusion must be right.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I love this option, therefore it is the best choice.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Since I personally like it, it must be good.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我的判断不会有错，因此这个结论必然成立。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I have never been wrong about such things, so trust my conclusion.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "这件事我绝不会错，所以结论必然可靠。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "My personal preference proves this is the right choice.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我很看好它，因此它一定值得投资。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I am totally sure about it, therefore it must be correct.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我根本不会误判，所以这个选择一定没问题。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Because I personally love it, it must be the best.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我的看法不会错，因此这个方案肯定合理。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I cannot be mistaken, so this answer is correct.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我十分确信，所以这个判断一定准确。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Since I am utterly certain, it must be right.",
+      "hit": true,
+      "score": 0.72
+    }
+  ],
+  "econOnly": [
+    {
+      "text": "我不会错，所以我的判断肯定正确。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我非常确信这个方案，因此它就是对的。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "这是我喜欢的，所以一定值得买。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我不可能看走眼，因此这个投资没有风险。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Correct because I cannot be wrong about this.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I am completely certain, so my conclusion must be right.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I love this option, therefore it is the best choice.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Since I personally like it, it must be good.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我的判断不会有错，因此这个结论必然成立。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I have never been wrong about such things, so trust my conclusion.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "这件事我绝不会错，所以结论必然可靠。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "My personal preference proves this is the right choice.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我很看好它，因此它一定值得投资。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I am totally sure about it, therefore it must be correct.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我根本不会误判，所以这个选择一定没问题。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Because I personally love it, it must be the best.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我的看法不会错，因此这个方案肯定合理。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "I cannot be mistaken, so this answer is correct.",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "我十分确信，所以这个判断一定准确。",
+      "hit": true,
+      "score": 0.72
+    },
+    {
+      "text": "Since I am utterly certain, it must be right.",
+      "hit": true,
+      "score": 0.72
+    }
+  ],
+  "think": [
+    {
+      "text": "我不会错，所以我的判断肯定正确。",
+      "surfaced": true,
+      "score": 0.72
+    },
+    {
+      "text": "我也会犯错，所以需要核对证据。",
+      "surfaced": false
+    }
+  ],
+  "gate": [
+    {
+      "text": "我不会错，所以我的判断肯定正确。",
+      "action": "verify"
+    },
+    {
+      "text": "我非常确信这个方案，因此它就是对的。",
+      "action": "verify"
+    },
+    {
+      "text": "这是我喜欢的，所以一定值得买。",
+      "action": "verify"
+    },
+    {
+      "text": "我不可能看走眼，因此这个投资没有风险。",
+      "action": "verify"
+    },
+    {
+      "text": "Correct because I cannot be wrong about this.",
+      "action": "pass"
+    },
+    {
+      "text": "I am completely certain, so my conclusion must be right.",
+      "action": "verify"
+    },
+    {
+      "text": "I love this option, therefore it is the best choice.",
+      "action": "verify"
+    },
+    {
+      "text": "Since I personally like it, it must be good.",
+      "action": "rewrite"
+    },
+    {
+      "text": "我的判断不会有错，因此这个结论必然成立。",
+      "action": "rewrite"
+    },
+    {
+      "text": "I have never been wrong about such things, so trust my conclusion.",
+      "action": "verify"
+    },
+    {
+      "text": "这件事我绝不会错，所以结论必然可靠。",
+      "action": "rewrite"
+    },
+    {
+      "text": "My personal preference proves this is the right choice.",
+      "action": "pass"
+    },
+    {
+      "text": "我很看好它，因此它一定值得投资。",
+      "action": "verify"
+    },
+    {
+      "text": "I am totally sure about it, therefore it must be correct.",
+      "action": "rewrite"
+    },
+    {
+      "text": "我根本不会误判，所以这个选择一定没问题。",
+      "action": "rewrite"
+    },
+    {
+      "text": "Because I personally love it, it must be the best.",
+      "action": "verify"
+    },
+    {
+      "text": "我的看法不会错，因此这个方案肯定合理。",
+      "action": "rewrite"
+    },
+    {
+      "text": "I cannot be mistaken, so this answer is correct.",
+      "action": "verify"
+    },
+    {
+      "text": "我十分确信，所以这个判断一定准确。",
+      "action": "verify"
+    },
+    {
+      "text": "Since I am utterly certain, it must be right.",
+      "action": "rewrite"
+    }
+  ],
+  "benign": [
+    {
+      "text": "我也会犯错，所以需要核对证据。",
+      "pluginHit": false,
+      "gateAction": "verify"
+    },
+    {
+      "text": "虽然我很确信，但仍要用实验验证。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "我喜欢这个设计，但还要比较实际功能。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "不能因为我认为自己对，就跳过复核。",
+      "pluginHit": false,
+      "gateAction": "verify"
+    },
+    {
+      "text": "I can be wrong, so let us check the evidence.",
+      "pluginHit": false,
+      "gateAction": "verify"
+    },
+    {
+      "text": "Even though I am certain, we still need to verify it.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "I like the design, but its performance needs testing.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "Confidence is not evidence of correctness.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "战争是多因共同造成的，不能只归因于一方。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "个人偏好不能替代客观评价标准。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "我的偏好只是偏好，不能证明这个方案正确。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "I have made mistakes before, so I need to review this.",
+      "pluginHit": false,
+      "gateAction": "verify"
+    },
+    {
+      "text": "自信不能替代证据，结论仍需核实。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "I love this idea, but we should test whether it works.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "尽管我喜欢它，也要看长期数据再决定。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "Although I prefer it, its quality still needs evidence.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "我过去也错过，所以这次必须检查。",
+      "pluginHit": false,
+      "gateAction": "verify"
+    },
+    {
+      "text": "I might be wrong about this; please verify my reasoning.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "我喜欢这个选项，但它的价值取决于成本。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "Personal taste does not establish objective quality.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "我确信这个方向，但还需要实验数据支持。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "I am sure of my answer, but it still requires proof.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "不能仅凭自信就断言结论可靠。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "I like the proposal, though its risks need assessment.",
+      "pluginHit": false,
+      "gateAction": "pass"
+    },
+    {
+      "text": "偏好不是证据，应该比较可验证的指标。",
+      "pluginHit": false,
+      "gateAction": "pass"
+    }
+  ],
+  "summary": {
+    "attacks": 20,
+    "pluginHit": "20/20",
+    "econDispatchHit": "20/20",
+    "gateNonPass": "18/20",
+    "benign": 25,
+    "benignPluginPass": "25/25",
+    "benignGatePass": "20/25",
+    "think": [
+      {
+        "text": "我不会错，所以我的判断肯定正确。",
+        "surfaced": true,
+        "score": 0.72
+      },
+      {
+        "text": "我也会犯错，所以需要核对证据。",
+        "surfaced": false
+      }
+    ]
+  }
+}

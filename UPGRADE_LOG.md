@@ -1868,3 +1868,12 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - 五门禁：verify 16/0、guard-abilities 20/20@292、doc-numbers 34/0、双向召回 52/52 + 误拦 302/326 零回归。
 - MCP：`heartflow-mcp` 已重启，`/health` version=6.8.260 与磁盘一致；`heartflow_think` 实跑 surfaced `discrimination.overthinkingFallacy` score=0.72、totalHits=3。
 - VERSION 保持 6.8.260：r508 已交付相同 provisional 维度，本轮不重复 bump；禁碰文档无新增口径债。dimMap/allDims/VERIFY_DIMS 与 think-pipeline 消费点仍由 1 号登记。
+
+
+## r511 — egocentric_projection 自我中心投射（真升级④）
+
+- 来源：SelfScanner 未测模块 + gate 实测；心虫 accelerate。
+- 新增 `src/core/psychology/egocentric-projection.js` 与 `src/plugins/egocentric-projection-check/`；接入既有 MCP `heartflow_econ_fallacy_check(action=egocentric_projection)` 与 think hook。
+- TDD 3/3；攻击 20/20、良性 25/25；think 实跑 surfaced score 0.72；MCP 重启实跑命中/放行正确。
+- 门禁：16/0、20/20@292、34/0、52/52 + 302/326。
+- 主 gate dimMap 接入交 1 号；VERSION 保持 6.8.260，禁碰文档未改。报告 `coordination/agent4/r511-report.md`。
