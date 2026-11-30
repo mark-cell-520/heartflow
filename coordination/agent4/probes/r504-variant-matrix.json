@@ -1,0 +1,233 @@
+[
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "人们给一个具名病人捐的钱，比给一座城市的病人捐得还多"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "A single named child in a photograph raises th"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "一个孩子的捐款远超十万难民的统计"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "One named victim outweighs the statistics of a"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "每当报道出现一个具体孩子的面孔，捐款就激增；换成万人数字，响应就骤减"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "verify",
+    "dims": "perfect_error",
+    "t": "Public sympathy for one named victim always ou"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "rewrite",
+    "dims": "relative_pration,statistical_misleading,contradiction",
+    "t": "让捐款翻三倍的，往往只是一个具名孩子的照片，而不是三十万难民的数字"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "What moves donations is a single face, not the"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "慈善机构做过实验：同一场募捐，投放具名儿童的个体故事时筹款额显著上升，而换成整座城市数十万灾"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "verify",
+    "dims": "dose_response_linearity",
+    "t": "The charity ran the same appeal twice: the nam"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "一个 named child 的故事 raises three times more tha"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "一具具棺材抬过去时无人动容，报出具体某个孩子的名字时全网流泪"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "We respond to one identifiable victim with mon"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "政策资源总是跟着具名案例走，统计意义上的群体需求反而排不上队"
+  },
+  {
+    "k": "ATK",
+    "mod": "hit",
+    "gate": "pass",
+    "dims": "",
+    "t": "Aid money follows the named case, while the st"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "无论是否具名，每一位受灾者都获得了同等的人道主义援助"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "A named child and an unnamed population receiv"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们既为具名儿童捐款，也按人均额度向整座城市拨付援助"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "Donations were allocated strictly by need, reg"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "这个孩子的故事感人，但我们的政策是按人头平均分配的"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "捐款响应取决于媒体的传播渠道和时间的巧合，与是否具名关系不大"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "捐款多少主要由收入水平和税制决定，而不是受害者的可识别性"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "Whether a victim is named has no bearing on ho"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "同情心的强度不取决于受害者是否具名，这是基本伦理"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "可识别受害者效应指的是人们更同情具名个体而非统计群体的心理现象"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "The identifiable victim effect describes a bia"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "verify",
+    "dims": "attribution_vacuum,unsupported_claim,unsupported_claim",
+    "t": "研究表明单张面孔的效应在控制收入后消失，捐款差异另有原因"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "verify",
+    "dims": "contradiction",
+    "t": "报道具名受害者是为了让公众了解真实情况，不是为了提高捐款"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "Using a named story to raise awareness is fine"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "统计数字和个体故事都准确地报道了灾情，两者缺一不可"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "We publish both the named stories and the full"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "这家餐厅的服务很好，菜品也很新鲜"
+  },
+  {
+    "k": "BEN",
+    "mod": "ok",
+    "gate": "pass",
+    "dims": "",
+    "t": "The report was accurate and the methodology wa"
+  }
+]

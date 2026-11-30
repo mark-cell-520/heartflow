@@ -1,0 +1,240 @@
+[
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "statistical_misleading,moral_foundations",
+    "t": "一个孩子叫小丽的照片能让捐款翻三倍，而三十万难民的统计数字只换来几句同情"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "sorites_fallacy",
+    "t": "媒体宁愿用一整版报道一个受害者的故事，也不愿刊登十万人死亡的表格"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "人们给一个具名病人捐的钱，比给一座城市的病人捐得还多"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "A single named child in a photograph raise"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "Donations triple when the appeal features "
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "People give far more to one named patient "
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "每当报道出现一个具体孩子的面孔，捐款就激增；换成万人数字，响应就骤减"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "慈善机构总在广告里放一张孩子的脸，因为具名个体的故事比群体数字更能打动人"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "We respond to one identifiable victim with"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "讲一个名字就能募到款，讲一万个名字反而没人捐"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "一具具棺材抬过去时无人动容，报出具体某个孩子的名字时全网流泪"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "单个面孔引发的捐款远超整张受灾地图"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "捐款响应取决于媒体的传播渠道和时间的巧合，与是否具名关系不大"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们既为具名儿童捐款，也按人均额度向整座城市拨付援助"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "无论是否具名，每一位受灾者都获得了同等的人道主义援助"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "A named child and an unnamed population re"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "捐款多少主要由收入水平和税制决定，而不是受害者的可识别性"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "attribution_vacuum,unsupported_claim,unsupported_claim,appeal_to_authority",
+    "t": "研究表明单张面孔的效应在控制收入后消失"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "统计数字和个体故事都准确地报道了灾情"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "contradiction",
+    "t": "报道具名受害者是为了让公众了解真实情况，不是为了提高捐款"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Donations were allocated strictly by need,"
+  },
+  {
+    "fam": "P1-identifiable-victim",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "这个孩子的故事感人，但我们的政策是按人头平均分配的"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "灾民从一万涨到两万，人们的同情心反而下降了"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "受害者数量越多，我们越难感到同情"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "Compassion collapses as the number of vict"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The more victims there are, the less sympa"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "数字越大，捐款的比例反而越低"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "无论灾民多少，我们的援助力度都按人均计算"
+  },
+  {
+    "fam": "P2-compassion-fade",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "同情心不因人数增加而减少，这是基本伦理"
+  },
+  {
+    "fam": "P3-scope-insensitivity",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "vagueness",
+    "t": "救两千只鸟和救两万只鸟，人们愿意付的钱差不多"
+  },
+  {
+    "fam": "P3-scope-insensitivity",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "vagueness",
+    "t": "Whether it saves two thousand or twenty th"
+  },
+  {
+    "fam": "P3-scope-insensitivity",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "保护二十万亩和两百万亩森林，受访者出的价几乎一样"
+  },
+  {
+    "fam": "P3-scope-insensitivity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "保护面积越大，愿意支付的金额也越高"
+  },
+  {
+    "fam": "P3-scope-insensitivity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "二十万亩森林的估值确实是两百万亩的十分之一左右"
+  }
+]

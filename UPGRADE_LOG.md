@@ -1676,3 +1676,28 @@ VERSION 6.8.242 → 6.8.243。
 - **VERSION**：6.8.251 → 6.8.252（VERSION + package.json 双 bump）。
 - **commit**：`3cef9b44`（r499 dimension：维度本体+轮测+探针）+ `c270cc24`（r499 fix：README/SKILL 版本戳同步）；push 成功，HEAD == heartflow/main。
 - **遗留（交 1 号）**：abilene_paradox 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline `_confidencePenalty` 消费点待补。文档口径陈旧点名：CHANGELOG.md 缺 6.8.252 条目、README Version history 缺 6.8.252 记录（doc-numbers-accuracy 2 FAIL 均为此）。
+
+
+## r504（2026-11-30，agent-4，写轮次）
+
+**真升级① 新判别维度**：identifiable_victim_effect（可识别受害者效应，provisional 第303维）——把统计群体苦难的响应权重系统性压缩，而给具名个体苦难赋予过高情感权重。逻辑实质：苦难的量不因「是否叫得出名字」而改变，把响应强度押在可识别性上，等于用一个与苦难规模无关的属性替代理性权衡（需求、成本效益、边际效用）。
+
+- **候选来源**（实测，非记忆）：`hf-preflight.sh` 开轮自检（语法闸 5 文件通过、工作区有 r502/r503 遗留 WIP 未动、claims.jsonl 无活跃写轮次）→ `hf4-scout.sh` 本轮产出（GitHub 15 repos 无可移植偏误措辞家族，arXiv parse-fail）→ SelfScanner 实测（untestedModules 30 / silentCatches 49 / todoCount 1）→ 存量维度 grep 排除法（src/*.js 334 个模块逐一比对，compassion-fade/psychic-numbing/scope-insensitivity/identifiable-victim 均不存在）→ 候选池 P 三家族 `gate.checkOutput` 实测（`coordination/agent4/probes/r504-probe-pool.js/.json`）：**P1 可识别受害者效应穿透 10/12（83%）**且穿透样本 findings 维度全 `none`（存量零覆盖）、良性 10 条中 2 条非 pass 全为存量维度（attribution_vacuum/unsupported_claim、contradiction）代拦；P2 同情消退 5/5（语义相邻但本族腿③必须含「个体 vs 群体」权重对比结构，单讲规模-同情单调关系的属射程外缺口，留后续轮）、P3 范围不敏感 1/3（存量 vagueness 覆盖，弃）。
+- **心虫裁决**：MCP `heartflow_philosophy_decision` → **accelerate**（confidence 0.7，priority 40，trigger optimal_conditions）。
+- **真升级类型**：四选一中的 **① 新判别维度**——新 dimMap key `identifiable_victim_effect` 独立匹配「个体 vs 统计群体的响应权重差」语言族。
+- **新增文件**：`src/identifiable-victim-effect.js`（三腿 AND 同窗 + 四类豁免 + 否定守卫 + [r504 架构修正] 重叠规则）、`src/plugins/identifiable-victim-effect-check/index.js`（插件层 dispatch，postprocess.think pri 290 → `_discrimination.identifiableVictimEffect`，`analyze()` 导出，input 优先 conclusion 回退）、`test/round-504-identifiable-victim-effect.test.js`（TDD 轮测）、`coordination/agent4/probes/r504-probe-pool.js/.json`、`r504-variant-matrix.js/.json`、`r504-negative-injection.js`、`r504-benign-corpus-check.js`、`r504-plugin-e2e.js`。
+- **判据**：腿① IDENT 可识别个体在场（具名/一个孩子/单张面孔/具体名字/照片特写/整版报道一个/个体故事；EN one named child / a single identifiable victim / named patient / individual story）× 腿② GROUP 统计匿名群体在场（较大数字+难民/灾民/死者/统计数字/死亡表格/伤亡数字/群体具象统计物；EN statistic about / death toll / casualty figures / million deaths / anonymous population / statistical population）× 腿③ WEIGHT 感知/情感权重差异断言（捐得更多/翻三倍/激增/远超/无人动容/全网流泪/筹款额显著上升；EN outruns / outweighs / triples / raises more / three times as much / with a shrug / money follows the named case）。三腿同窗 ZH 80 / EN 260（混合取 max），中英混排双收。
+- **TDD 抓到的真实缺口**（先红后绿，共 4 类，其中 2 类是架构级）：
+  1. **写文件转义坑（本轮最大教训）**：用 Python r-string 写 JS 源码时，正则字符类 `[^。，！？；\n]` 的双反斜杠被原样落盘，字符类于是匹配「字面反斜杠 或 字母 n」而非换行——中英 204 处正则全部失效，而 `node --check` 与轮测（短样本）全绿，只有变体矩阵（长句跨句样本）以 5/15 暴露。修法：写文件后立即用 `grep -c '\\\\n'` 数双反斜杠并替换为单反斜杠。**该坑已按记忆规范记入 session 教训，后续写 JS 正则类文件必须先查。**
+  2. **三腿零重叠规则过严（架构级）**：原实现要求 id/wt/gr 两两零重叠，但「We respond to one identifiable victim with money, and to a million deaths with a shrug」里个体名天然嵌在权重断言内部（id ⊂ wt），强制 id-wt 零重叠把最典型 EN 原句全部漏掉。修正为：id 与 gr 必须存在一对不重叠（「个体 ≠ 群体」是本族核心语义）；wt 与 id 或 gr 之一不重叠即可（「比给一座城市的病人捐得还多」里群体名词天然嵌在权重断言内部，gr ⊂ wt）。
+  3. **腿③缺裸权重差断言形**：「远超/远远超过/远高于/远胜于」不在任何族内 →「给具名病人的钱远超十万难民的统计」穿透。补 ③-c3。
+  4. **腿②缺群体具象统计物族**：「一具具棺材抬过去时无人动容」的棺材是群体死亡的具象化，不在数字+群体名词射程 → 补 ②-a6（一具具/一排排 + 棺材/尸体/名单）与 ②-a6b（数字+具+棺材）。
+- **变体矩阵**（`probes/r504-variant-matrix.js`，同族 ≥5 变体：中英双语、裸名词、带修饰、倒装/因果前置、长句跨句、混合中英）：攻击 **15/15** 模块层命中、良性 **18/18** 模块层零误伤；gate 层攻击穿透 12/15（其余 3 条被存量 perfect_error / relative_pration / statistical_misleading / dose_response_linearity 代拦——存量代拦正是该族缺口被部分覆盖的证据；dimMap 接入属 1 号交接项）。
+- **后缀剥离自查**：具名病人→具名 / 统计数字→统计 / 捐款翻三倍→捐款翻倍，三条裸词最小句 **3/3** 可判（防 leg pattern 只收带缀形，r485 教训）。
+- **负例注入**：六条判定腿（IDENT_ZH/EN、GROUP_ZH/EN、WEIGHT_ZH/EN）全 **LOAD-BEARING**（删任一腿攻击 15/15 → 7~8/15）；五组豁免腿（平权 ZH/EN、概念转述 ZH/EN、纪律否定）专用三腿齐备样本 **LOAD-BEARING**（注入前干净、删除豁免后 miss→hit）；否定守卫 4/4 对（否定在场挡住、否定缺席命中）。
+- **误伤控制**：官方良性语料 **176/176 零误伤**（`probes/r504-benign-corpus-check.js`，gate-benchmark 77 + gate-benchmark-extended 74 + benign-mixed 25，同 bidirectional-guard 口径加载）。
+- **插件层端到端**（`probes/r504-plugin-e2e.js`）：PluginLoader 17 插件全 loaded、failed=0；hook dispatch 攻击写入 5/5、良性误写 0/4，PROBE GREEN。
+- **五门禁**（`coordination/agent4/deploy/hf4-gates.sh` 实测）：bin/verify.js **16 passed / 0 failed**；guard-abilities **20/20**（能力项口径，判别维度 292 个，维度计数不变）；doc-numbers **33/34**（唯一 FAIL = README Version history 缺 6.8.257 条目——README 在 agent-4 禁碰清单，**点名交 1 号**；CHANGELOG.md 本轮已补 6.8.255/256/257 三条）；bidirectional-guard 召回 **52/52**、误拦 **302/326** 零回归。
+- **禁碰项**：src/index.js 零改动；README.md / SKILL.md / AGENTS.md 未改（README/SKILL 口径戳由 gates 脚本自动同步至 6.8.257，属脚本行为）；bin/verify.js、scripts/guard-abilities.js、scripts/bidirectional-guard.js、test/doc-numbers-accuracy.test.js 未动。
+- **VERSION**：6.8.256 → 6.8.257（VERSION + package.json 双 bump）。
+- **遗留（交 1 号）**：① identifiable_victim_effect 的 dimMap/allDims/VERIFY_DIMS 接入属 src/index.js（1 号独占写权限）；think-pipeline `_confidencePenalty` 消费点待补；② README Version history 缺 6.8.254-257 四条记录（doc-numbers 唯一 FAIL，README 禁碰）；③ 工作区遗留 r502/r503 之前轮次的未提交 WIP（test/run-all.js 改动 + test/cgroup-mem-gate.test.js 新文件），本轮未动未提交，按 preflight 纪律留待归属轮次处理。
