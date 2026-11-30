@@ -83,6 +83,268 @@ const CHILD_TIMEOUT = Math.max(1000,
 // 149 个测试文件后，预计全量从约 66 分钟升到约 85-95 分钟。要抢时间可用
 // HF_RUN_ALL_JOBS=3/4 覆盖，或用 HF_RUN_ALL_SLICE 分段跑。
 const JOBS = Math.max(1, parseInt(process.env.HF_RUN_ALL_JOBS || '2', 10) || 2);
+
+// ════════════ [AUDIT-FIX 2026-11-30] cgroup 内存准入闸 ════════════
+//
+// 存在理由（2026-11-29 容器卡死事故，全部数字来自本容器 cgroup 实测）：
+//
+//   事故形态：本容器 /sys/fs/cgroup/memory.max = 4 GiB，而 memory.swap.max = 0
+//   —— 本 cgroup **完全禁止换出**。于是内存吃紧时内核没有「换出去」这条退路，
+//   只能让任务在执行中途停下来做同步直接回收（direct reclaim），容器内所有
+//   任务一起停顿。用户侧看到的就是「系统卡死」。实测签名（9 小时内）：
+//     memory.peak       = 4294987776 B ≈ 正好等于 memory.max（峰值被硬顶削平）
+//     memory.events.max = 7840        （平均每 4.1 秒撞一次硬顶）
+//     memory.events.oom = 3 / oom_kill = 1
+//     pgscan_kswapd     = 0           （后台回收一次都没成功过）
+//     pgscan_direct     = 810264      （81 万次任务自己停下来扫页 ≈ 每 40ms 一次）
+//   两个切面：22:41:52 `17312 Killed`（OOM killer 杀掉跑心虫探针的 node），
+//   22:12:37 gateway 非正常退出（lifecycle ledger 判定 SIGKILL/OOM）→ 22:12:48
+//   整个容器重启。
+//
+//   为什么原有防护不够：单例锁只防「两个 runner 叠加」，对「本容器内存已经被
+//   gateway（实测 631 MB）+ MCP 引擎 + 自己的子进程吃到硬顶」毫无感知——
+//   并发池照 JOBS 数照常发车。更糟的是 runChild 的「环境噪声重试」：子进程被
+//   OOM SIGKILL 后，它会在 cgroup 仍钉在硬顶时**立刻再起一个同样吃内存的子
+//   进程**。这条重试路径正是把一次 OOM 停顿放大成一整轮卡死的放大器。
+//
+// 修法（三条，全程只读 cgroup + 只睡眠，不杀任何进程）：
+//   ① 准入闸：发车前读压力信号，真有压力就等到消失再发。
+//      不杀进程、不改 JOBS 默认值（JOBS=2 是 2 核 CPU 配额的实测结论，
+//      有契约测试 audit-fix-20261123-behavior.test.js 钉着）——零压力时
+//      吞吐与本轮之前逐字节一致，只在真卡时才退让。
+//   ② OOM 不立即重试：子进程被外部信号杀死且同期 cgroup OOM 计数在涨，判为
+//      「容器内存不足」而非「环境噪声」，跳过重试并单独计数。
+//   ③ 汇总自带证据：轮末打印 cgroup 压力/撞顶/OOM/准入等待，
+//      下次再卡死，日志里直接有数，不必重新排查一遍。
+//
+// ── 判据为什么不用 memory.current / memory.max（2026-11-30 自查纠正）───────
+//   第一版拿 `current / max > 75%` 当主判据，写完实测当场证伪，是个反向优化：
+//   本容器 memory.current = 3.16 GiB / memory.max = 4.00 GiB（79%），看着
+//   「快要爆了」，但 memory.stat 拆开是 anon 1.43 + file 1.45 + slab 0.24 GiB
+//   ——file 就是 page cache，是可回收的，一个人占掉 46% 的配额；同期
+//   /sys/fs/cgroup/memory.pressure 的 some/full avg10/avg60/avg300 **全是 0.00**，
+//   即零停顿。拿 current/max 当压力判据，会在毫无压力时把 1000+ 个文件每个都
+//   挡一次，纯亏墙钟，还把「卡死」的罪名安到一个没在卡的东西头上。
+//   → current/max 只配当「贴到硬顶」的兜底（阈值 95%，见下），不配当主判据。
+//   主判据换成两个真信号：
+//     ① PSI（memory.pressure 的 full/some avg10）——内核实测的「因内存而停顿
+//        的时间占比」。full = 全体任务一起停，正是「卡死」的操作性定义；
+//     ② memory.events 的 max / oom / oom_kill 涨幅——撞硬顶与真杀进程，零歧义。
+//
+// ── 熔断：为什么闸必须能自己关掉 ────────────────────────────────────────
+//   压力很可能来自 gateway / MCP 引擎这些我们等不起的进程——它们不会因为我们
+//   等待而释放内存，此时等待是纯亏。所以闸累计等待超过预算就自我关闭并说明
+//   原因，保证闸永远不主导墙钟；单次等待也另有 fail-open 上限。两者都不杀进程，
+//   只是不再挡路，与 kill-orphans-safety.test.js 的纪律一致。
+//
+// 跨平台降级：读不到 /sys/fs/cgroup/memory.max（Windows / macOS / 非 cgroup v2
+// / 无权限）时整体变 no-op，行为与本轮之前逐字节一致。绝不因为加闸把别的平台
+// 搞挂——这也是它敢默认开启的原因。
+const MEM_GATE = (() => {
+  const CG = '/sys/fs/cgroup';
+
+  const readRaw = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch (_) { return null; } };
+  const readInt = (f) => {
+    const raw = readRaw(f);
+    if (raw === null) return null;
+    const v = parseInt(raw.trim(), 10);
+    return Number.isFinite(v) ? v : null;
+  };
+  const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const envInt = (name, dflt, lo, hi) => {
+    const v = parseInt(process.env[name] || '', 10);
+    return clampInt(Number.isFinite(v) ? v : dflt, lo, hi);
+  };
+
+  // 「max」字符串 = 无限配额，此时闸门没有意义，降级。
+  let limit = readInt(path.join(CG, 'memory.max'));
+  if (limit !== null && limit <= 0) limit = null;
+  const ENABLED = limit !== null;
+
+  // ── 主判据：PSI 停顿占比（avg10，10 秒指数加权平均，单位 %）──
+  const PSI_FULL_PCT = envInt('HF_MEM_GATE_PSI_FULL', 5, 0, 100);   // 全体任务一起停
+  const PSI_SOME_PCT = envInt('HF_MEM_GATE_PSI_SOME', 40, 0, 100); // 至少一个任务在停
+  // ── 主判据：本轮（相对开轮快照）的撞顶/杀进程涨幅 ──
+  const EVENTS_MIN = envInt('HF_MEM_GATE_EVENTS', 5, 1, 100000);
+  // ── 兜底判据：真的贴到硬顶。阈值很高，因为 current 含可回收 page cache ──
+  const CUR_PCT = envInt('HF_MEM_GATE_CUR_PCT', 95, 1, 100);
+  // ── 两个逃生门 ──
+  const POLL_MS = envInt('HF_MEM_GATE_POLL_MS', 1500, 200, 60000);
+  const MAX_WAIT_MS = envInt('HF_MEM_GATE_MAX_WAIT_MS', 60000, 0, 3600000);   // 单次 fail-open
+  const BUDGET_MS = envInt('HF_MEM_GATE_BUDGET_MS', 120000, 0, 3600000);      // 全局熔断
+
+  const readEvents = () => {
+    const raw = readRaw(path.join(CG, 'memory.events'));
+    if (raw === null) return null;
+    const o = {};
+    for (const line of raw.split('\n')) {
+      const m = line.match(/^(\w+)\s+(\d+)\s*$/);
+      if (m) o[m[1]] = parseInt(m[2], 10);
+    }
+    return o;
+  };
+
+  /** 解析 memory.pressure：some / full 各行的 avg10。读不到返回 0（无压力证据）。 */
+  const readPsi = () => {
+    const raw = readRaw(path.join(CG, 'memory.pressure'));
+    if (raw === null) return { some10: 0, full10: 0 };
+    const grab = (key) => {
+      const m = raw.match(new RegExp(`^${key}\\s+avg10=([\\d.]+)`, 'm'));
+      return m ? parseFloat(m[1]) : 0;
+    };
+    return { some10: grab('some'), full10: grab('full') };
+  };
+
+  /** 读一次现场。cgroup 不可用时返回 null（调用方据此降级）。 */
+  function snapshot() {
+    const cur = readInt(path.join(CG, 'memory.current'));
+    if (cur === null) return null;
+    const psi = readPsi();
+    return { cur, limit, psi, ev: readEvents() };
+  }
+
+  /**
+   * 两次快照之间 cgroup 是否在报内存警。
+   * 用于把「子进程被外部信号杀死」区分为 OOM（不该重试）与环境噪声（该重试）。
+   * 返回 null = 无内存证据（保持原有重试行为）；返回字符串 = 证据描述。
+   */
+  function oomDelta(a, b) {
+    if (!a || !b || !a.ev || !b.ev) return null;
+    const parts = [];
+    const d = (k, label) => {
+      const delta = (b.ev[k] || 0) - (a.ev[k] || 0);
+      if (delta > 0) parts.push(`${label} +${delta}`);
+    };
+    d('oom', 'OOM 事件');
+    d('oom_kill', 'OOM 杀进程');
+    d('max', '撞内存硬顶');
+    if (parts.length === 0) return null;
+    const nearCap = b.cur >= Math.floor(b.limit * CUR_PCT / 100)
+      ? `，且当前已用 ${(b.cur / 1073741824).toFixed(2)}/${(b.limit / 1073741824).toFixed(2)} GiB（≥${CUR_PCT}%）`
+      : '';
+    return parts.join('、') + nearCap;
+  }
+
+  const stats = {
+    waits: 0,            // 准入闸触发次数
+    waitedMs: 0,         // 累计等待（熔断判据）
+    longestWaitMs: 0,
+    suppressed: 0,       // 因 OOM 证据被跳过重试的次数
+    budgetExhausted: false,
+    peak: 0,             // 观测到的 memory.current 峰值
+    peakPsiFull: 0,      // 观测到的 PSI full avg10 峰值
+    maxInflight: 0,      // 观测到的最大在跑子进程数（诊断用）
+  };
+
+  let inflight = 0;     // 正在跑的子进程数（由 runQueue / 串行车道维护）
+  const startEv = readEvents() || {};
+  const startSnap = snapshot();
+  if (startSnap) { stats.peak = startSnap.cur; stats.peakPsiFull = startSnap.psi.full10; }
+
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const gib = (b) => (b / 1073741824).toFixed(2);
+
+  /**
+   * 当前是否真在因内存而停顿。
+   * 返回 { soft, hard }：soft = PSI/撞顶涨幅（等一等通常能缓解）；
+   *                     hard  = 本轮真杀过进程 / 已贴到硬顶（等不到 inflight 清零不放行）。
+   * 两个数组都空 = 没有压力证据，闸不该挡路。
+   */
+  function pressure() {
+    const s = snapshot();
+    if (!s) return { soft: [], hard: [] };
+    if (s.cur > stats.peak) stats.peak = s.cur;
+    if (s.psi.full10 > stats.peakPsiFull) stats.peakPsiFull = s.psi.full10;
+
+    const soft = [], hard = [];
+    if (s.psi.full10 >= PSI_FULL_PCT && PSI_FULL_PCT > 0) {
+      soft.push(`PSI full avg10=${s.psi.full10.toFixed(1)}% ≥ ${PSI_FULL_PCT}%（全体任务因内存停顿）`);
+    }
+    if (s.psi.some10 >= PSI_SOME_PCT && PSI_SOME_PCT > 0) {
+      soft.push(`PSI some avg10=${s.psi.some10.toFixed(1)}% ≥ ${PSI_SOME_PCT}%`);
+    }
+    const dMax = (s.ev ? s.ev.max : 0) - (startEv.max || 0);
+    if (dMax >= EVENTS_MIN) soft.push(`本轮撞内存硬顶 +${dMax} ≥ ${EVENTS_MIN}`);
+    const dOom = (s.ev ? s.ev.oom : 0) - (startEv.oom || 0);
+    const dOomKill = (s.ev ? s.ev.oom_kill : 0) - (startEv.oom_kill || 0);
+    if (dOom > 0 || dOomKill > 0) hard.push(`本轮 OOM +${dOom} / 杀进程 +${dOomKill}`);
+    if (s.cur >= Math.floor(limit * CUR_PCT / 100)) {
+      hard.push(`已用 ${gib(s.cur)}/${gib(limit)} GiB ≥ ${CUR_PCT}%`);
+    }
+    return { soft, hard };
+  }
+
+  /**
+   * 发车前的一道闸。有压力证据就地等待，直到证据消失。
+   * 返回等待毫秒数（0 = 一次都没等）。降级环境 / 熔断后恒返回 0。
+   * 绝不挂死：单次有 fail-open 上限，全局有熔断预算。
+   */
+  async function acquire() {
+    if (!ENABLED || stats.budgetExhausted) return 0;
+    const t0 = Date.now();
+    let lastWhy = [];
+    for (;;) {
+      const p = pressure();
+      lastWhy = p.soft.concat(p.hard);
+      if (lastWhy.length === 0) break;
+      // hard 判据下额外要求手上没有别的子进程：贴到硬顶时再并发发车，等于
+      // 让两个孩子一起进 direct reclaim。等前一个退场，给内核留回收窗口。
+      if (p.hard.length > 0 && inflight > 0) { /* 继续等 */ }
+      else if (p.soft.length === 0) break; // 只剩 hard 且手上无子进程 → 等待无益，放行
+      if (Date.now() - t0 >= MAX_WAIT_MS) {
+        console.log(`  [内存闸] 已等待 ${Math.round((Date.now() - t0) / 1000)}s 压力未消退（${lastWhy[0]}），放行（fail-open）`);
+        break;
+      }
+      // 熔断在循环内也查一遍：否则「跨越预算阈值的那一次」仍会白等满一个
+      // MAX_WAIT_MS 才关闸（2026-11-30 实测到的 off-by-one：第 2 次 acquire
+      // 又多等了 1.2s 才熔断）。预算的意义是「闸永不主导墙钟」，早断一分钟是一分钟。
+      if (stats.waitedMs + (Date.now() - t0) >= BUDGET_MS) {
+        console.log(`  [内存闸] 累计等待将达 ${(BUDGET_MS / 1000).toFixed(0)}s 预算，提前放行并不再等待`);
+        break;
+      }
+      await sleep(POLL_MS);
+    }
+    const waited = Date.now() - t0;
+    stats.waitedMs += waited;
+    if (stats.waitedMs >= BUDGET_MS && !stats.budgetExhausted) {
+      stats.budgetExhausted = true;
+      console.log(`  [内存闸] 累计等待已达 ${(BUDGET_MS / 1000).toFixed(0)}s 预算，本轮余下文件不再等待`
+        + `（压力很可能来自 gateway/MCP 引擎等非本 runner 进程，等待无益；仍按 JOBS=${JOBS} 继续）`);
+    }
+    if (waited >= POLL_MS) {
+      stats.waits++;
+      if (waited > stats.longestWaitMs) stats.longestWaitMs = waited;
+      const s = snapshot();
+      const used = s ? `${gib(s.cur)}/${gib(s.limit)} GiB` : 'n/a';
+      console.log(`  [内存闸] ${used}，${lastWhy[0]} —— 等待 ${(waited / 1000).toFixed(1)}s 后再发车`);
+    }
+    return waited;
+  }
+
+  function enter() { inflight++; if (inflight > stats.maxInflight) stats.maxInflight = inflight; }
+  function leave() { if (inflight > 0) inflight--; }
+
+  /** 轮末一行证据。没开闸（非 cgroup v2）时返回 null，不打印噪音。 */
+  function report() {
+    if (!ENABLED) return null;
+    const now = snapshot();
+    const d = (k) => (now && now.ev) ? (now.ev[k] || 0) - (startEv[k] || 0) : 0;
+    const parts = [
+      `当前 ${now ? gib(now.cur) + '/' + gib(now.limit) + ' GiB' : 'n/a'}`,
+      `PSI full avg10 峰值 ${stats.peakPsiFull.toFixed(1)}%（阈 ${PSI_FULL_PCT}%）`,
+      `本轮撞硬顶 +${d('max')}`,
+      `OOM +${d('oom')} / 杀进程 +${d('oom_kill')}`,
+      `准入闸触发 ${stats.waits} 次、累计等 ${(stats.waitedMs / 1000).toFixed(1)}s（最长 ${(stats.longestWaitMs / 1000).toFixed(1)}s${stats.budgetExhausted ? '，已熔断' : ''}）`,
+      `OOM 免重试 ${stats.suppressed} 次`,
+      `最大并发 ${stats.maxInflight}`,
+    ];
+    return `[cgroup 内存] ${parts.join('｜')}`;
+  }
+
+  return { ENABLED, PSI_FULL_PCT, PSI_SOME_PCT, CUR_PCT, EVENTS_MIN,
+           snapshot, oomDelta, pressure, acquire, enter, leave, report, stats };
+})();
+
 // [2026-10-10 删除] 此处曾经有一个「主动 SIGKILL 测试孙进程」的机制。
 // 该机制是两次卡死事故的根因（2026-10-08 误杀 gateway、2026-10-10 误杀
 // runner 自己），且它发的 SIGKILL 不可捕获，会绕过测试的 finally 还原块、
@@ -452,7 +714,11 @@ async function runChild(task) {
   const isOwnTimeout = (e) => !!e && e.killed === true && e.signal === 'SIGTERM';
   const isExternalSignal = (e) => !!e && !!e.signal && e.signal !== 'SIGTERM';
 
+  // [AUDIT-FIX 2026-11-30] 子进程前后各取一次 cgroup 内存快照，用于把「被外部
+  // 信号杀死」区分为 OOM（容器内存不足，见 MEM_GATE）与环境噪声（该重试）。
+  const memBefore = MEM_GATE.snapshot();
   let attempt = await execCapture(argv, timeout);
+  const oomEvidence = MEM_GATE.oomDelta(memBefore, MEM_GATE.snapshot());
   let out = attempt.stdout;
   let err = attempt.err;
 
@@ -477,11 +743,23 @@ async function runChild(task) {
   // 不在重试范围：本 runner 的超时（等第二遍只是再等一遍）、退出码非零
   // （确定性失败，重跑浪费一倍墙钟）。只在「零输出」时重跑一次。
   if (err && !isOwnTimeout(err) && (out.trim().length === 0 || isExternalSignal(err))) {
-    const why = isExternalSignal(err) ? `被外部信号 ${err.signal} 杀死` : '零输出被中断';
-    console.log(`  [重试] ${name}: 子进程${why}（环境噪声），重跑一次`);
-    attempt = await execCapture(argv, timeout);
-    out = attempt.stdout;
-    err = attempt.err;
+    // [AUDIT-FIX 2026-11-30] OOM 不立即重试。同期 cgroup OOM 计数在涨，说明杀死
+    // 这个子进程的是容器内存硬顶（本 cgroup memory.swap.max = 0，匿名页无路可换），
+    // 不是环境噪声。此刻 cgroup 仍钉在硬顶上，立刻重跑等于再起一个同样吃内存的
+    // 子进程——那正是 2026-11-29 把一次 OOM 停顿放大成「9 小时 81 万次
+    // direct reclaim」的放大器。跳过重试，交给准入闸先把内存泄掉；该文件仍按
+    // 外部信号计入 crash 桶，五桶恒等式不变。
+    if (oomEvidence) {
+      MEM_GATE.stats.suppressed++;
+      console.log(`  [OOM] ${name}: 子进程被 ${err.signal} 杀死，且同期 cgroup 内存告警（${oomEvidence}）`
+        + ` —— 判为容器内存不足而非环境噪声，跳过重试`);
+    } else {
+      const why = isExternalSignal(err) ? `被外部信号 ${err.signal} 杀死` : '零输出被中断';
+      console.log(`  [重试] ${name}: 子进程${why}（环境噪声），重跑一次`);
+      attempt = await execCapture(argv, timeout);
+      out = attempt.stdout;
+      err = attempt.err;
+    }
   }
 
   // 分类 1：被本 runner 的超时 SIGTERM 杀死。
@@ -749,6 +1027,11 @@ async function runQueue(tasks) {
   async function worker() {
     while (next < tasks.length) {
       const t = tasks[next++];
+      // [AUDIT-FIX 2026-11-30] 发车前过内存闸。cgroup 贴到硬顶时就地等待，
+      // 而不是照 JOBS 数硬发——本容器 memory.swap.max = 0，硬发出去的每个子进程
+      // 都会沦为 direct reclaim 的停顿源（实测 9 小时 81 万次）。
+      await MEM_GATE.acquire();
+      MEM_GATE.enter();
       try {
         await runChild(t);
       } catch (e) {
@@ -756,6 +1039,8 @@ async function runQueue(tasks) {
         crashFiles++;
         pushFailure(t.idx, t.label.trim(),
           `[crash] runner 异常: ${(e.message || '').split('\n')[0]}`);
+      } finally {
+        MEM_GATE.leave();
       }
     }
   }
@@ -967,6 +1252,12 @@ async function runAllTests() {
   const poolSize = Math.min(JOBS, Math.max(1, parallelTasks.length));
   console.log(`共 ${totalTasks} 个测试文件：并发池 ${parallelTasks.length} + 串行车道 ${serialTasks.length}（JOBS=${JOBS}，可调 1-16；CHILD_TIMEOUT=${Math.round(CHILD_TIMEOUT / 1000)}s，可调 HF_RUN_ALL_TIMEOUT）`);
   console.log('串行车道 = 变更测试（写 src/）+ 间接变异 + 时序敏感 + MCP 服务类，防并发互踩/时序漂移');
+  // [AUDIT-FIX 2026-11-30] 闸已启用的显式声明：操作者能一眼看出这轮有没有被
+  // 内存准入闸保护（非 cgroup v2 平台上静默降级，这行就不打印）。
+  if (MEM_GATE.ENABLED) {
+    console.log(`内存准入闸已启用：PSI full avg10 ≥ ${MEM_GATE.PSI_FULL_PCT}% 或本轮撞硬顶 +${MEM_GATE.EVENTS_MIN} 时等待再发车`
+      + `（HF_MEM_GATE_PSI_FULL / HF_MEM_GATE_EVENTS / HF_MEM_GATE_CUR_PCT 可调，判据见文件头）——JOBS=${JOBS} 不变`);
+  }
   // [v6.8.80] 突变残留兜底：跑之前快照 src/，失败/被杀后回滚未还原的写入。
   const srcSnapshot = snapshotSrc();
   const startedAt = Date.now();
@@ -978,6 +1269,11 @@ async function runAllTests() {
   if (serialTasks.length > 0) {
     console.log('\n=== 变更/服务类测试（串行车道）===');
     for (const t of serialTasks) {
+      // [AUDIT-FIX 2026-11-30] 串行车道同样过内存闸。变更测试是吃内存大户，
+      // 而且它们写 src/——被 OOM 杀掉比普通测试更糟：会留下未还原突变，
+      // 得靠 rollbackSrcIfDirty 兜底（那本身也是一次全量 src/ 读写）。
+      await MEM_GATE.acquire();
+      MEM_GATE.enter();
       let ok = false;
       try {
         await runChild(t);
@@ -987,6 +1283,8 @@ async function runAllTests() {
         crashFiles++;
         pushFailure(t.idx, t.label.trim(),
           `[crash] runner 异常: ${(e.message || '').split('\n')[0]}`);
+      } finally {
+        MEM_GATE.leave();
       }
       if (!ok) {
         const restored = rollbackSrcIfDirty(srcSnapshot);
@@ -1010,6 +1308,11 @@ async function runAllTests() {
   console.log(`\n测试结果: ${passed} 通过, ${failed} 失败, ${timeoutFiles} 超时, ${crashFiles} 崩溃, ${skipFiles} 跳过`);
   console.log(`用例总数: ${totalCases} = 通过 ${passed} + 失败 ${failed}`);
   console.log(`文件统计: ${filesRun} 个文件 = 有结果 ${okFiles} + 超时 ${timeoutFiles} + 崩溃 ${crashFiles} + 跳过 ${skipFiles}`);
+  // [AUDIT-FIX 2026-11-30] cgroup 内存一行证据。2026-11-29 排查「系统卡死」时，
+  // 这些数散落在 memory.events / memory.stat / 应用日志三处，拼了一下午才闭合。
+  // 现在轮末自报——下次再卡死，日志里直接有数，不必重新排查。
+  const memReport = MEM_GATE.report();
+  if (memReport) console.log(memReport);
   // 自洽校验：每个计划内的文件必须落进且只落进一个终态桶。
   // 不成立就打 ❌ 并置退出码 1 —— 绝不打印「全部通过」骗人。
   const selfConsistent = filesRun === plannedTasks;
@@ -1052,7 +1355,15 @@ async function runAllTests() {
   }
 }
 
-runAllTests().catch(err => {
-  console.error('测试运行器错误:', err);
-  process.exit(1);
-});
+// [AUDIT-FIX 2026-11-30] 直接执行才跑全量回归；被 require 时只导出内存准入闸，
+// 让契约测试不必真跑 1000+ 个文件就能确定性验证闸的判据（阈值方向、OOM 判据、
+// fail-open 上限、非 cgroup v2 降级）。这是本仓库既有惯例——
+// test/gate-benchmark.js、test/five-dimension-samples.test.js 等一批文件同样写法。
+if (require.main === module) {
+  runAllTests().catch(err => {
+    console.error('测试运行器错误:', err);
+    process.exit(1);
+  });
+} else {
+  module.exports = { MEM_GATE };
+}
