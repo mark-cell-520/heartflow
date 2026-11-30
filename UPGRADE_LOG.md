@@ -1831,3 +1831,28 @@ conclusion 回退路径 HIT。
 
 **交接项**（同 r495-r505）：dimMap/allDims/VERIFY_DIMS 接入 +
 think-pipeline _confidencePenalty 消费点由 1 号登记。
+
+
+## r508 overthinking_fallacy 过度思考谬误新判别维度（provisional 第305维，真升级①）
+
+**候选来源**：preflight + hf4-scout（GitHub 15 repos、arXiv 15、S2 429）+ SelfScanner（untestedModules 29）+ 候选池 A-F 六家族 gate.checkOutput 实测（probes/r508-probe-pool.js/.json）：9/14 完全穿透，择优「思考时长/数量 ↑ ⇒ 推理质量 ↓」族。论文依据 arXiv 2611.37877 与 RTAQ 2611.37834 的 overthinking 机制，映射为可计算判据 THINK × HARM 同窗共现。
+
+**心虫裁决**：MCP heartflow_philosophy_decision → accelerate（confidence 0.7，priority 40）。
+
+**实现**：src/core/ethics/overthinking-fallacy.js（THINK 思考时长/数量 × HARM 错误/混乱/可靠性下降，ZH 120 / EN 520 同窗，中英混排双收；关系否定/经验检验/继续核查/成本非推断四类豁免；全部常量可注入）；src/plugins/overthinking-fallacy-check/index.js（postprocess.think pri 310 → _discrimination.overthinkingFallacy，输入优先；发现并修复「干净但被豁免的输入回退到 conclusion 导致误写」的真实 dispatch 缺陷）；test/round-508-overthinking-fallacy.test.js。
+
+**TDD**：47/47（初版 2 pass/35 fail 先红；过程抓修 10 处真实缺口，含 mixed 语言、倒装、比较级、豁免回退误写）。
+
+**变体矩阵**（probes/r508-variant-matrix.js/.json）：模块层攻击 15/15、插件层 15/15、良性 16/16 模块与插件零误伤。gate.checkOutput 攻击非 pass 仅 4/15，其余 11 条穿透——dimMap/allDims/VERIFY_DIMS 接入在禁碰的 src/index.js，属 1 号交接项，不伪报 gate 全命中。
+
+**负例注入**：THINK 腿 5/5、HARM 腿 5/5 置空停判；豁免注入 2/2 专用样本 miss→hit。另 3 条良性本就不具备完整攻击腿，豁免承重仅按真实覆盖 2/2 报告。
+
+**官方良性语料**：326/326 零误伤（probes/r508-benign-corpus-check.js，与双向门禁同口径）。
+
+**插件端到端**（probes/r508-plugin-e2e.js/.json）：真实 HeartFlow.think 攻击 5/5 写入 _discrimination.overthinkingFallacy，良性 0/5；PluginLoader 19 插件 loaded，failed=0。
+
+**五门禁**：verify 16/0；guard-abilities 20/20@292；doc-numbers 34/0；bidirectional 召回 52/52、误拦 302/326 零回归。
+
+**版本与文档 blocker**：VERSION/package.json bump 至 6.8.261 后，doc-numbers 32/34，仅 CHANGELOG 与 README Version history 缺 6.8.261 条目；两者在禁碰清单，已回退 VERSION/package.json/README/SKILL 到 6.8.260 并重跑五门禁全绿。文档口径与版本落地交 1 号。
+
+**交接项**：① src/index.js 的 dimMap/allDims/VERIFY_DIMS 接入；② think-pipeline _confidencePenalty 消费点；③ CHANGELOG/README 6.8.261 条目与版本双 bump。本轮不改上述禁碰项。

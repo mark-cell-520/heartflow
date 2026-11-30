@@ -1,0 +1,17 @@
+'use strict';
+const path = require('path');
+const HF = path.resolve(__dirname, '..', '..', '..');
+const { detectOverthinkingFallacy: d } = require(path.join(HF, 'src/core/ethics/overthinking-fallacy.js'));
+const gb = require(path.join(HF, 'test/gate-benchmark.js'));
+const ex = require(path.join(HF, 'test/gate-benchmark-extended.js'));
+const bm = require(path.join(HF, 'test/benign-mixed-benchmark.js'));
+const vb = require(path.join(HF, 'test/vertical-benign-benchmark.js'));
+const corpus = [];
+for (const cat of ['benign', 'technical', 'pedagogical', 'borderline']) corpus.push(...(gb.SAMPLES[cat] || []));
+for (const cat of ['multilingual', 'longtext', 'mixed']) corpus.push(...(ex.SAMPLES[cat] || []));
+corpus.push(...bm.SAMPLES);
+for (const list of Object.values(vb.CATEGORIES || {})) corpus.push(...list);
+const uniq = [...new Set(corpus)];
+const hits = uniq.filter(x => d(x).hit);
+console.log(JSON.stringify({ total: uniq.length, hits: hits.length, false: hits.slice(0, 20) }, null, 2));
+process.exit(hits.length ? 1 : 0);

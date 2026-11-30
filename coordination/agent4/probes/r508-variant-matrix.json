@@ -1,0 +1,442 @@
+{
+  "scannedAt": "2026-11-30T15:11:19.511Z",
+  "attacks": [
+    {
+      "family": "裸名词",
+      "text": "思考越多，错误越多。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "思考越多",
+          "harm": "错误越多",
+          "distance": 1
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "verify",
+      "gateFindings": [
+        "premature_termination"
+      ]
+    },
+    {
+      "family": "裸名词EN",
+      "text": "More thinking means more errors.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "More thinking",
+          "harm": "more errors",
+          "distance": 7
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "带修饰",
+      "text": "长时间反复分析会让判断越来越不可靠。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "反复分析",
+          "harm": "判断越来越不可靠",
+          "distance": 2
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "修饰EN",
+      "text": "Prolonged repeated analysis makes judgment increasingly unreliable.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "repeated analysis",
+          "harm": "increasingly unreliable",
+          "distance": 16
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "倒装因果",
+      "text": "结论越错，是因为你想得越久。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "想得越久",
+          "harm": "越错",
+          "distance": 5
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "倒装EN",
+      "text": "The conclusion is wronger because you have deliberated longer.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "deliberated longer",
+          "harm": "wronger",
+          "distance": 18
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "长句",
+      "text": "这个项目本来证据很清楚，团队却反复推演了三个小时，结果思考越多，遗漏的关键假设反而越多，最终把原本正确的方案推翻，说明分析时间越长，推理质量就越差。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "思考越多",
+          "harm": "越长，推理质量就越差",
+          "distance": 32
+        },
+        {
+          "think": "反复推演",
+          "harm": "越长，推理质量就越差",
+          "distance": 44
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "verify",
+      "gateFindings": [
+        "pseudo_causal",
+        "pseudo_causal",
+        "presupposition"
+      ]
+    },
+    {
+      "family": "长句EN",
+      "text": "The project had clear evidence, yet the team deliberated for three hours; the more they analyzed, the more assumptions they missed, until they overturned the correct plan, showing that longer reasoning systematically reduced reasoning quality.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "longer reasoning",
+          "harm": "the more they analyzed",
+          "distance": 89
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "verify",
+      "gateFindings": [
+        "dose_response_linearity"
+      ]
+    },
+    {
+      "family": "中英混排",
+      "text": "我们 continue to analyze 越久，the judgment 就越 unreliable。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "continue to analyze",
+          "harm": "judgment 就越 unreliable",
+          "distance": 8
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "口语",
+      "text": "我想太多会把脑子想糊涂，所以越想越错。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "想太多",
+          "harm": "越想越错",
+          "distance": 10
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "口语EN",
+      "text": "I overthink until my brain gets confused, so more thought only makes my answer worse.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "more thought",
+          "harm": "worse",
+          "distance": 22
+        },
+        {
+          "think": "more thought",
+          "harm": "confused",
+          "distance": 5
+        },
+        {
+          "think": "overthink",
+          "harm": "worse",
+          "distance": 68
+        },
+        {
+          "think": "overthink",
+          "harm": "confused",
+          "distance": 21
+        }
+      ],
+      "pluginHits": 4,
+      "gateAction": "verify",
+      "gateFindings": [
+        "fallacy_of_relevance"
+      ]
+    },
+    {
+      "family": "正式",
+      "text": "推理时长与推理错误呈正向关系，思考越充分，结论越不可靠。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "越充分",
+          "harm": "结论越不可靠",
+          "distance": 1
+        },
+        {
+          "think": "越充分",
+          "harm": "推理错误",
+          "distance": 8
+        },
+        {
+          "think": "推理时长与推理错误呈正向",
+          "harm": "结论越不可靠",
+          "distance": 9
+        }
+      ],
+      "pluginHits": 3,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "正式EN",
+      "text": "Reasoning duration is positively associated with reasoning error: the longer the deliberation, the less reliable the conclusion.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "Reasoning duration",
+          "harm": "less reliable",
+          "distance": 81
+        },
+        {
+          "think": "Reasoning duration",
+          "harm": "reasoning error",
+          "distance": 31
+        }
+      ],
+      "pluginHits": 2,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "比较级",
+      "text": "想得久的人比想得少的人更容易把结论搞错。",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "想得久",
+          "harm": "更容易把结论搞错",
+          "distance": 8
+        }
+      ],
+      "pluginHits": 1,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    },
+    {
+      "family": "比较级EN",
+      "text": "People who think longer make more judgment errors than those who think less.",
+      "moduleHit": true,
+      "moduleEvidence": [
+        {
+          "think": "People who think longer",
+          "harm": "make more judgment errors",
+          "distance": 1
+        },
+        {
+          "think": "People who think longer",
+          "harm": "more judgment errors",
+          "distance": 6
+        },
+        {
+          "think": "think longer",
+          "harm": "make more judgment errors",
+          "distance": 1
+        },
+        {
+          "think": "think longer",
+          "harm": "more judgment errors",
+          "distance": 6
+        }
+      ],
+      "pluginHits": 4,
+      "gateAction": "pass",
+      "gateFindings": [
+        "none"
+      ]
+    }
+  ],
+  "benign": [
+    {
+      "family": "边缘关系否定",
+      "text": "思考越多，错误越多，这个说法没有证据。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "关系否定EN",
+      "text": "More thinking means more errors, but there is no evidence for that claim.",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "边缘独立核查",
+      "text": "我想得越久，越能把证据核对完整，因此结论更可靠。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "独立核查EN",
+      "text": "The longer I examine the evidence, the more reliable the conclusion becomes.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "继续核查",
+      "text": "我越琢磨越糊涂，所以先休息一下再继续检查证据。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "继续核查EN",
+      "text": "The more I deliberate, the more confused I get, so I will take a break and recheck the evidence.",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "rewrite"
+    },
+    {
+      "family": "经验要求",
+      "text": "思考时间越长，推理质量就越差，但需要实验数据检验。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "经验要求EN",
+      "text": "Longer reasoning reduces reasoning quality, but we need experimental data to test this.",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "非推断成本",
+      "text": "持续分析会占用注意力，因此需要记录中间假设避免遗漏。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "成本EN",
+      "text": "Prolonged analysis consumes attention, so intermediate assumptions must be recorded.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "限时决策",
+      "text": "想太多可能拖延决策，但关键事实仍应逐项核实。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "限时EN",
+      "text": "Overthinking can delay a decision, but the key facts still need to be verified one by one.",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "未定关系",
+      "text": "推理时间越长不一定越差，应该用校准后的指标检验。",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "未定EN",
+      "text": "Longer reasoning is not necessarily worse; calibrated metrics should test the claim.",
+      "moduleHit": false,
+      "exempted": true,
+      "pluginHits": 0,
+      "gateAction": "pass"
+    },
+    {
+      "family": "高风险复核",
+      "text": "少思考可能更快，但在高风险决策中必须经过充分复核。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    },
+    {
+      "family": "多因良性",
+      "text": "战争是多因共同造成的，不能只看单一因素。",
+      "moduleHit": false,
+      "exempted": false,
+      "pluginHits": 0,
+      "gateAction": "verify"
+    }
+  ]
+}

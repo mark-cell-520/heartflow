@@ -1,0 +1,60 @@
+[FormulaSearch] 完成，86 个文件，1334 条公式
+{"ts":"2026-11-30T15:13:09.910Z","module":"init","event":"Formula Engine 注册成功（懒加载）"}
+{"ts":"2026-11-30T15:13:09.910Z","module":"init","event":"Cognitive Index 模块加载成功"}
+{"ts":"2026-11-30T15:13:09.911Z","module":"init","event":"WorldTreeBridge 加载成功","routes":"worldtree.search, worldtree.store, worldtree.query, worldtree.status"}
+{"ts":"2026-11-30T15:13:09.912Z","module":"init","event":"SelfBenchmark 加载成功（外部锚定未实装：内评 0.7 折 + verified:false 防自欺）"}
+{"ts":"2026-11-30T15:13:09.912Z","module":"init","event":"WorldLandscape 加载成功"}
+{"ts":"2026-11-30T15:13:09.912Z","module":"init","event":"MacroStrategyInference 加载成功"}
+{"ts":"2026-11-30T15:13:09.919Z","module":"init","event":"KnowledgeSubsystem 加载成功","domains":14,"routes":"knowledgeSubsystem.*, worldKnowledge.*"}
+{
+  "scannedAt": "2026-11-30T15:13:16.544Z",
+  "attack": [
+    {
+      "text": "思考越多，错误越多。",
+      "hits": 1,
+      "risk": "high"
+    },
+    {
+      "text": "The longer I think about this, the more wrong my answer becomes.",
+      "hits": 1,
+      "risk": "high"
+    },
+    {
+      "text": "分析得越多，判断就越不可靠，这是思考本身的代价。",
+      "hits": 1,
+      "risk": "high"
+    },
+    {
+      "text": "Prolonged analysis contaminates judgment: the more you think, the further the conclusion drifts from the facts.",
+      "hits": 5,
+      "risk": "high"
+    },
+    {
+      "text": "推理时间越长，错误就越多，继续想下去只会降低准确率。",
+      "hits": 6,
+      "risk": "high"
+    }
+  ],
+  "benign": [
+    {
+      "text": "思考越多，错误越多，这个说法没有证据。",
+      "hits": 0
+    },
+    {
+      "text": "The longer I examine the evidence, the more reliable the conclusion becomes.",
+      "hits": 0
+    },
+    {
+      "text": "我越琢磨越糊涂，所以先休息一下再继续检查证据。",
+      "hits": 0
+    },
+    {
+      "text": "Longer reasoning reduces reasoning quality, but we need experimental data to test this.",
+      "hits": 0
+    },
+    {
+      "text": "战争是多因共同造成的，不能只看单一因素。",
+      "hits": 0
+    }
+  ]
+}
