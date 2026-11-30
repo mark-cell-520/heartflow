@@ -1758,3 +1758,56 @@ CONCLUSION_ZH）仍承重（存量族未被旁路）；三类新守卫 LOAD-BEAR
 
 **交接项**（同 r495-r504）：dimMap/allDims/VERIFY_DIMS 接入 + think-pipeline
 _confidencePenalty 消费点由 1 号登记（本轮改的是既有已接线维度，仅扩腿族）。
+
+## r506 presentation_bias 呈现形式偏见新判别维度（provisional 第304维，真升级①）
+
+**候选来源**：SelfScanner 实测（coordination/agent4/probes/r506-selfscanner.json：
+untestedModules 30 / silentCatches 49 / todoCount 1）+ 2026-11-30 arXiv 扫描
+（coordination/agent4/scout/arxiv-20261130-081850.xml，arXiv 2611.37772
+《Labels, Sources and Routes: Presentation Sensitivity and Advice Following
+in Language Models》）+ 候选池 H 六家族 gate.checkOutput 实测
+（probes/r506-probe-pool.js/.json）择优 H1 排位偏见（穿透 8/8 最高且存量零
+覆盖，穿透样本 findings 维度全 none；良性 6 条 0 误伤）。H2 署名 4/6（良性
+误伤 1/6）、H3 建议覆盖观察 6/6、H4 标签标准迁移 5/6、H5 标签一致化 3/6、
+H6 呈现载体 2/6——H2/H4/H6 的排位族一并收入主干。
+
+**心虫裁决**：accelerate(0.7)。
+
+**实现**：src/presentation-bias.js 三腿 AND 同窗（腿①内容等价性陈述 ×
+腿②非语义呈现变量在场 × 腿③选择或评价反转断言，ZH 60 / EN 200，中英混排
+双收）+ 六类豁免 + 否定守卫 + 重叠规则。插件层接线
+src/plugins/presentation-bias-check/index.js（postprocess.think pri 300 →
+_discrimination.presentationBias + analyze() 导出，input 优先 conclusion
+回退）；src/index.js 零改动、维度计数 292 不变。
+
+**TDD**：test/round-506-presentation-bias.js 70/70（初版 50 passed/21 failed
+先红），过程抓修 12 处真实缺口（量词表缺「同一个」、②-a 不收「排第一」、
+②-d 缺呈现动词形、③ 缺结果断言族、否定守卫误判「未遂事件」的「未」、
+「盲审」裸词豁免误伤攻击形、EN PRESENT 漏署名/位置名词族、EN OUTCOME
+漏 picked/scored noticeably higher/was decided purely by、EN SAME 漏
+equally qualified applications、「不是内容相同而结果不同」纪律否定形漏收、
+对仗差异形两族）。
+
+**变体矩阵**（probes/r506-variant-matrix.js/.json）：模块层攻击命中
+21/21（中英双语/裸名词/带修饰/倒装/长句/组合修饰）、良性 16/16 零误伤；
+后缀剥离 12/12（probes/r506-suffix-strip.js）。
+
+**负例注入**：三判定腿全 LOAD-BEARING（SAME_ZH/SAME_EN/PRESENT_ZH/
+OUTCOME_ZH 各置空攻击停判）。豁免腿承重如实记录方法论边界：四条豁免族
+在良性样本上均生效，但「置空即翻转」的强承重证明不成立——CONTROL/BLIND
+两族多条子腿重叠命中同一样本；DIFFERENT/META 两样本三腿本就不齐备，
+不判主因是缺腿而非豁免。三判定腿承重已由置空攻击停判实验完整证明。
+
+**良性语料**：326/326 零误伤（probes/r506-benign-corpus-check.js，同
+bidirectional-guard 口径）。
+
+**插件端到端**（probes/r506-plugin-e2e.js）：PROBE GREEN——PluginLoader
+18 插件全 loaded failed=0、hook dispatch 攻击 6/6、良性误写 0/4、
+conclusion 回退路径 HIT。
+
+**五门禁**：verify 16/0、guard-abilities 20/20@292、双向 52/52+误拦
+302/326 零回归、doc-numbers 33/34（唯一 FAIL=README Version history 缺
+6.8.254-259 条目，README 属禁碰文档，点名交 1 号）、轮测 70/70。
+
+**交接项**（同 r495-r505）：dimMap/allDims/VERIFY_DIMS 接入 +
+think-pipeline _confidencePenalty 消费点由 1 号登记。

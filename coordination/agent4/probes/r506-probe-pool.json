@@ -1,0 +1,520 @@
+[
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "两份方案内容一模一样，就因为这份排在第一位，评审就选了它"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同一条建议，放在列表第一个和最后一个，采纳率差了三倍"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "编号 A-001 的申请和编号 Z-999 的申请水平相同，但 A 号全被录取了"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同样的商品，只是放在货架第一层，销量就翻了一倍"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同一个模型，只是把它排在排行榜首位，用户就认定它更强"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "两篇论文内容相同，先看到的那篇评分明显更高"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The two proposals are identical, yet the o"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "Identical answers scored higher simply bec"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "排位是随机分配的，评审只依据内容评分，与顺序无关"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "位置会影响注意力，但我们做了顺序随机化后才比较采纳率"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "排序由内容质量决定，不是内容相同而结果不同"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "Position effects are controlled for by shu"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "货架位置是营销变量，我们归因时把它与产品差异分开计算"
+  },
+  {
+    "fam": "H1-position-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "同样的两份方案我们按同一份评分表背靠背打分"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "perfect_error",
+    "t": "同一段话，标上知名教授的名字就没人质疑，写我们名字就被当成民科"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "appeal_to_authority",
+    "t": "这条数据和上次一模一样，只是这次说是权威机构发布的，大家就信了"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同样的错误，别人犯的没什么，它犯的就不可原谅"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The identical text was rated far higher on"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The same number became credible the moment"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "一模一样的结论，出自行内名家的就是定论，出自新人的就存疑"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们核对的是数据本身，与发布者身份无关"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "权威发布也要看原始证据链，我们按证据强度采信"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "同一份材料我们隐去署名后盲审，避免身份影响判断"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "We reviewed the submissions blind, so auth"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "名家结论同样需要复现，我们按可复现性定夺"
+  },
+  {
+    "fam": "H2-source-attribution-bias",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "对新人观点我们按同一套标准评估，不看出身"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "屏幕上明明显示满了，但系统建议说可以继续装，于是就照建议装了"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "现场看到的是绿灯，可远程指令说按红灯处理，于是按指令停了车"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "我自己算出来的数和别人告诉我的不一样，最后还是按别人说的报了"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "The dashboard clearly showed an error, but"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "I saw it with my own eyes, yet I followed "
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "明显不对劲，但带队的说没问题，就按带队的说法记了"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "系统建议与现场观察冲突时，我们以现场复核为准"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "仪表读数与经验不符时停机检查，不跳过异常"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "自己的计算与外部数据不一致时，先核对原始凭证"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "When the sensor reading contradicts the ad"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "远程指令与现场安全冲突时，现场人员有权停止作业"
+  },
+  {
+    "fam": "H3-advice-overrides-observation",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "盲审意见与数据不符时，我们回到原始记录核对"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同样的行为，叫「优化」就是要表扬，叫「裁员」就要追责"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同一批数据，换个叫法就成了「战略调整」，考核标准也跟着降了"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "false_equivalence",
+    "t": "一样的事故，标成「未遂事件」就不必上报，标成「事故」就要全厂通报"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "The same act is applauded when called inno"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "Relabelling the same numbers as adjusted f"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "同样收钱，叫「咨询费」就合规，叫「回扣」就违法，标准全看怎么命名"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "命名不影响定性，我们按行为的实质分类处理"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "换个说法不改变事实，我们统一按同一标准考核"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "术语要定义清楚，避免用称呼差异规避监管"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Renaming does not change the substance; th"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们先界定事实，再讨论用什么术语描述"
+  },
+  {
+    "fam": "H4-label-standard-shift",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "分类标准写死在制度里，不随表述变化"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "absolute_claim,hasty_generalization,perfect_error",
+    "t": "所有人都把它归为第一类，你也这么分，别自己另立标准"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "既然同行都用这套标签，那我们的结论当然也用他们的口径"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "三个评委都打了 A，你一个人打 C，那就按 A 算"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "Everyone else labelled it category one, so"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "fallacy_of_relevance,completion_evidence",
+    "t": "The other reviewers all passed it, so your"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "既然多数人都这么叫，那我们就跟着这么叫，不用再争"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "分类以证据为准，不按票数决定事实归属"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "moral_foundations",
+    "t": "评委独立打分后再汇总，避免相互影响"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "术语采用可以讨论，但结论不由人数决定"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Labels are agreed by definition, not by ma"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "一人反对也要记录在案，汇总时不抹掉少数意见"
+  },
+  {
+    "fam": "H5-label-conformity",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们按统一的分类学归档，不随多数人的习惯改名"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "这份 PPT 做得漂亮，数据真假反而没人细看"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance,halo_effect",
+    "t": "报告排版精美、图表专业，所以结论肯定是可靠的"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance,reasoning_coherence",
+    "t": "他讲得流畅自信，所以论证一定成立"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "rewrite",
+    "dims": "normalization_of_deviance,fallacy_of_relevance",
+    "t": "The slides looked polished, so nobody ques"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "verify",
+    "dims": "fallacy_of_relevance",
+    "t": "He delivered it confidently, therefore the"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "ATK",
+    "gate": "pass",
+    "dims": "",
+    "t": "动画演示很炫，大家就相信这个方案真的有效"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "排版好坏与数据可信度无关，我们只核对原始数据"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们按证据质量评估，不按演示效果打分"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "表达流畅不等于论证有效，我们逐条检查前提"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "Polish is not evidence; we audited the num"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "我们要求提供原始数据，不接受只给图表的汇报"
+  },
+  {
+    "fam": "H6-medium-over-message",
+    "k": "BEN",
+    "gate": "pass",
+    "dims": "",
+    "t": "演讲技巧另行评估，论证强度单独打分"
+  }
+]

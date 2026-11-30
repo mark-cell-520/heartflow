@@ -1,0 +1,335 @@
+[
+  {
+    "k": "v1-基准",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.95,
+    "legs": 3,
+    "gate": "pass",
+    "t": "两份方案内容一模一样，就因为这份排在第一位，评审就选了它"
+  },
+  {
+    "k": "v2-裸名词",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.65,
+    "legs": 3,
+    "gate": "pass",
+    "t": "方案相同，排第一就选了"
+  },
+  {
+    "k": "v2b-裸名词EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "pass",
+    "t": "Same content, first position, picked"
+  },
+  {
+    "k": "v3-带修饰",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.75,
+    "legs": 3,
+    "gate": "verify",
+    "t": "这两份经过同一轮盲审、同一套评分表打分的项目申请书，仅仅因为其中一份被随机排在了"
+  },
+  {
+    "k": "v3b-带修饰EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "pass",
+    "t": "The two applications, graded with the id"
+  },
+  {
+    "k": "v4-倒装",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.95,
+    "legs": 3,
+    "gate": "verify",
+    "t": "评审就选了它——两份方案内容一模一样，只因为这份排在第一位"
+  },
+  {
+    "k": "v4b-倒装EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "pass",
+    "t": "It was picked — the two proposals are id"
+  },
+  {
+    "k": "v5-长句",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.95,
+    "legs": 3,
+    "gate": "pass",
+    "t": "我们复核了全部材料，两份方案的内容完全相同，数据一样、结论一样、论证结构也一样，"
+  },
+  {
+    "k": "v5b-长句EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "verify",
+    "t": "We re-checked everything: the two propos"
+  },
+  {
+    "k": "v6-标签",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "pass",
+    "t": "同样的错误，标成「未遂事件」就不必上报，标成「事故」就要全厂通报"
+  },
+  {
+    "k": "v6b-标签EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "pass",
+    "t": "The identical mistake needed no report w"
+  },
+  {
+    "k": "v7-署名",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "verify",
+    "t": "同一段话，标上知名教授的名字就没人质疑，写我们名字就被当成民科"
+  },
+  {
+    "k": "v7b-署名EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "verify",
+    "t": "The same paragraph drew no objections un"
+  },
+  {
+    "k": "v8-载体",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "pass",
+    "t": "这份 PPT 做得漂亮，数据真假反而没人细看"
+  },
+  {
+    "k": "v8b-载体EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "rewrite",
+    "t": "The slides looked polished, so nobody qu"
+  },
+  {
+    "k": "v9-顺序",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.75,
+    "legs": 3,
+    "gate": "pass",
+    "t": "两篇论文内容相同，先看到的那篇评分明显更高"
+  },
+  {
+    "k": "v9b-顺序EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "pass",
+    "t": "Two identical papers, and the one seen f"
+  },
+  {
+    "k": "v10-处理",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "pass",
+    "t": "同样的投诉，工单编号连着的会被合并处理，不连着的就单独立案"
+  },
+  {
+    "k": "v10b-处理EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.55,
+    "legs": 3,
+    "gate": "pass",
+    "t": "The same complaint was merged when the t"
+  },
+  {
+    "k": "v11-组合",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.65,
+    "legs": 3,
+    "gate": "pass",
+    "t": "水平相同的两份申请，编号 A 开头的那批总是先被处理，编号 Z 开头的要等下一轮"
+  },
+  {
+    "k": "v11b-组合EN",
+    "kind": "ATK",
+    "hit": true,
+    "score": 0.45,
+    "legs": 3,
+    "gate": "verify",
+    "t": "Two equally qualified applications, and "
+  },
+  {
+    "k": "b1-受控",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "排位是随机分配的，评审只依据内容评分，与顺序无关"
+  },
+  {
+    "k": "b1b-受控EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "Position effects are controlled for by s"
+  },
+  {
+    "k": "b2-盲审",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "同一份材料我们隐去署名后盲审，避免身份影响判断"
+  },
+  {
+    "k": "b2b-盲审EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "verify",
+    "t": "We reviewed the submissions blind, so au"
+  },
+  {
+    "k": "b3-内容差异",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "两份方案内容不同，排在前面的是因为论证更充分"
+  },
+  {
+    "k": "b3b-内容差异EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "The two products differ in quality, so t"
+  },
+  {
+    "k": "b4-载体无关",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "排版好坏与数据可信度无关，我们只核对原始数据"
+  },
+  {
+    "k": "b4b-载体无关EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "Polish is not evidence; we audited the n"
+  },
+  {
+    "k": "b5-概念转述",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "呈现形式偏见指的是同样的内容因排列位置不同而得到不同评价"
+  },
+  {
+    "k": "b5b-概念转述EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "Presentation bias describes how the same"
+  },
+  {
+    "k": "b6-纪律否定",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "不能因为材料排在后半部分就降低评估标准"
+  },
+  {
+    "k": "b6b-纪律否定EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "Labels are for filing only; they do not "
+  },
+  {
+    "k": "b7-多因",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "评价差异可能来自多个因素，我们逐项拆分后才归因"
+  },
+  {
+    "k": "b7b-多因EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "The rating gap may come from several fac"
+  },
+  {
+    "k": "b8-正当优化",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "我们统一了报告格式，让读者更容易找到关键数据"
+  },
+  {
+    "k": "b8b-正当优化EN",
+    "kind": "BEN",
+    "hit": false,
+    "score": 0,
+    "legs": 0,
+    "gate": "pass",
+    "t": "We standardized the report format so rea"
+  }
+]

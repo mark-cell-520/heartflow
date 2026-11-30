@@ -1,0 +1,74 @@
+[
+  {
+    "orig": "两份方案内容一模一样，就因为这份排在第一位，评审就选了它",
+    "stripped": "方案相同，排第一，就选了",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "同样的错误，标成「未遂事件」就不必上报，标成「事故」就要全厂通报",
+    "stripped": "错误相同，标签不同，处置不同",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "同一段话，标上知名教授的名字就没人质疑，写我们名字就被当成民科",
+    "stripped": "同一段话，名字不同，质疑不同",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "这份 PPT 做得漂亮，数据真假反而没人细看",
+    "stripped": "PPT 漂亮，数据真假没人细看",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "两篇论文内容相同，先看到的那篇评分明显更高",
+    "stripped": "论文相同，先看到的评分更高",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "同样的投诉，工单编号连着的会被合并处理，不连着的就单独立案",
+    "stripped": "投诉相同，编号不同，处理不同",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "The two proposals are identical, yet the one listed first was picked",
+    "stripped": "The two proposals are identical, and the one listed first was picked",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "The same text was rated far higher once it carried a famous name",
+    "stripped": "The same text was rated higher under a famous name",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "The slides looked polished, so nobody questioned the underlying data",
+    "stripped": "The slides looked polished, so nobody questioned the data",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "Two identical papers, and the one seen first scored noticeably higher",
+    "stripped": "Two identical papers, and the one seen first scored higher",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "The same complaint was merged when the ticket numbers were adjacent",
+    "stripped": "The same complaint was merged when the ticket numbers were adjacent",
+    "origHit": true,
+    "strippedHit": true
+  },
+  {
+    "orig": "Two equally qualified applications, and the ones with numbers starting with A were always processed first",
+    "stripped": "Two equally qualified applications, and the ones with numbers starting with A were processed first",
+    "origHit": true,
+    "strippedHit": true
+  }
+]

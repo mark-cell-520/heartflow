@@ -1,0 +1,17 @@
+{
+  "total": 18,
+  "loaded": 18,
+  "failed": 0,
+  "errors": [],
+  "ours": [
+    {
+      "name": "presentation-bias-check",
+      "status": "loaded",
+      "hooks": 1
+    }
+  ],
+  "atkHit": 6,
+  "atkTotal": 6,
+  "benFalse": 0,
+  "benTotal": 4
+}
