@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "kind": "attack_leg",
+      "key": "ORIGIN_ZH",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "attack_leg",
+      "key": "ORIGIN_EN",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "attack_leg",
+      "key": "MULTIPLE_ZH",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "attack_leg",
+      "key": "MULTIPLE_EN",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "attack_leg",
+      "key": "INDEPENDENCE_ZH",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "attack_leg",
+      "key": "INDEPENDENCE_EN",
+      "hitAfterInjection": false,
+      "loadBearing": true
+    },
+    {
+      "kind": "exemption",
+      "key": "CORRECT_ZH",
+      "hitAfterInjection": true,
+      "loadBearing": true
+    },
+    {
+      "kind": "exemption",
+      "key": "CORRECT_EN",
+      "hitAfterInjection": true,
+      "loadBearing": true
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

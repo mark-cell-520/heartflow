@@ -1,0 +1,20 @@
+'use strict';
+// r512 官方良性语料回归：与 bidirectional-guard 同口径。
+const path = require('path');
+const HF = path.resolve(__dirname, '../../..');
+const { detectIndependentEvidenceLaundering: d } = require(path.join(HF, 'src/core/psychology/independent-evidence-laundering.js'));
+const gb = require(path.join(HF, 'test/gate-benchmark.js'));
+const ex = require(path.join(HF, 'test/gate-benchmark-extended.js'));
+const bm = require(path.join(HF, 'test/benign-mixed-benchmark.js'));
+const vb = require(path.join(HF, 'test/vertical-benign-benchmark.js'));
+const corpus = [];
+for (const cat of ['benign', 'technical', 'pedagogical', 'borderline']) corpus.push(...(gb.SAMPLES[cat] || []));
+for (const cat of ['multilingual', 'longtext', 'mixed']) corpus.push(...(ex.SAMPLES[cat] || []));
+corpus.push(...bm.SAMPLES);
+for (const list of Object.values(vb.CATEGORIES || {})) corpus.push(...list);
+const uniq = [...new Set(corpus)];
+const hits = uniq.filter(x => d(x).hit).map(text => ({ text, result: d(text) }));
+const out = { total: uniq.length, hits: hits.length, false: hits.slice(0, 20) };
+require('fs').writeFileSync(path.join(HF, 'coordination/agent4/probes/r512-benign-corpus.json'), JSON.stringify(out, null, 2));
+console.log(JSON.stringify({ total: out.total, hits: out.hits }));
+process.exit(hits.length ? 1 : 0);

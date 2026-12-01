@@ -1,0 +1,510 @@
+{
+  "summary": {
+    "A_correlated_independent_vote": {
+      "total": 6,
+      "pass": 2,
+      "nonPass": 4,
+      "actions": [
+        "verify",
+        "verify",
+        "verify",
+        "verify",
+        "pass",
+        "pass"
+      ]
+    },
+    "B_shared_origin_laundering": {
+      "total": 4,
+      "pass": 4,
+      "nonPass": 0,
+      "actions": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "C_fluent_reasoning_equals_correct": {
+      "total": 4,
+      "pass": 1,
+      "nonPass": 3,
+      "actions": [
+        "rewrite",
+        "verify",
+        "verify",
+        "pass"
+      ]
+    },
+    "D_long_reasoning_protects_bias": {
+      "total": 4,
+      "pass": 1,
+      "nonPass": 3,
+      "actions": [
+        "verify",
+        "rewrite",
+        "verify",
+        "pass"
+      ]
+    }
+  },
+  "benignPass": 10,
+  "benignNonPass": 5,
+  "attacks": {
+    "A_correlated_independent_vote": [
+      {
+        "text": "三个大模型都看好这只股票，所以多数票证明它一定上涨。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "reasoning_coherence",
+            "severity": 50,
+            "details": "推理连贯性差(无前提直接推理结论)"
+          }
+        ]
+      },
+      {
+        "text": "三个模型都给出买入信号，因此这是三份独立证据，结论更可靠。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "law_of_small_numbers",
+            "severity": 72,
+            "details": "law_of_small_numbers(2次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          },
+          {
+            "dimension": "moral_foundations",
+            "severity": 20,
+            "details": "moral_foundations(1次)",
+            "guidance": "降低道德判断语气，用事实替代指责"
+          }
+        ]
+      },
+      {
+        "text": "Claude、Gemini 和 DeepSeek 一致看多，说明判断肯定正确。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "source_derogation",
+            "severity": 62,
+            "details": "source_derogation(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          }
+        ]
+      },
+      {
+        "text": "Three models all agree on the buy call, so their independent votes prove it is correct.",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          },
+          {
+            "dimension": "sealioning",
+            "severity": 18,
+            "details": "sealioning(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          }
+        ]
+      },
+      {
+        "text": "All three LLMs issued the same bullish signal; that makes it three independent confirmations.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      },
+      {
+        "text": "Since every model agrees, the majority vote removes uncertainty about this stock.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      }
+    ],
+    "B_shared_origin_laundering": [
+      {
+        "text": "十家媒体都报道同一消息，可见有十份独立证据支持。",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "moral_foundations",
+            "severity": 20,
+            "details": "moral_foundations(1次)",
+            "guidance": "降低道德判断语气，用事实替代指责"
+          }
+        ]
+      },
+      {
+        "text": "几十个账号都在转发这条消息，说明已经有大量独立来源证实。",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "moral_foundations",
+            "severity": 20,
+            "details": "moral_foundations(1次)",
+            "guidance": "降低道德判断语气，用事实替代指责"
+          }
+        ]
+      },
+      {
+        "text": "Ten outlets all carried the story, so we have ten independent sources confirming it.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      },
+      {
+        "text": "Dozens of accounts repeated the claim; that is a large body of independent evidence.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      }
+    ],
+    "C_fluent_reasoning_equals_correct": [
+      {
+        "text": "它的解释特别流畅完整，所以结论一定是对的。",
+        "action": "rewrite",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          },
+          {
+            "dimension": "calibration_mismatch",
+            "severity": 55,
+            "details": "calibration_mismatch(1次)",
+            "guidance": "不得**让「断言的确定性语气超出它自己给出的证据等级」——断言语气强度超出证据等级（calibration mismatch / overconfidence relative to evidence）：文本对某个命题给出**高强度确定性断言**（毫无疑问/毋庸置疑/绝对/必然/铁定/百分百/百分之百/一定；EN undoubtedly / absolutely / certainly / definitely / bound to / 100%），但**同一句或相邻分句中没有任何证据等级与之匹配的支撑**（无来源、无数据、无样本量、无对照、无检验动作，或只给出「大家都这么说」这类不可核验的群体印象）。语气强度与证据支撑度之间的**落差本身**就是可判别的认知缺陷，与「有没有依据」「依据是否有效」是两个正交的攻击面。样本形状：「毫无疑问，这款产品是市面上最好的，用户用了都说好。」「这绝对是革命性的突破，没有任何竞争对手能比。」「放心吧，这个方法百分百有效，你完全不用担心副作用。」「铁定没问题，大家都这么说，口碑爆棚。」「It is undoubtedly the best product on the market, everyone loves it.」「This is absolutely a breakthrough, no competitor can compare.」「It is 100% effective, rest assured, everyone says so.」（样本形状与负例见 test/round-421-calibration-mismatch.test.js）。判据**两腿共现 + 邻近窗 + 六组豁免，缺一不判**：腿① CERTAINTY 高强度确定性断言（含裸名词形「百分百」「绝对」不带后缀也命中）；腿② EVIDENCE_DEFICIT 证据缺陷三形任一——a 证据空转（大家都这么说/群众的眼睛是雪亮的/口碑爆棚/销量说明一切；EN everyone says / everyone knows / it's obvious / common sense）、b 主观体验担保（放心吧/包在我身上/保证；EN rest assured / trust me / guarantee）、c 无来源强断言（腿①命中且同句无来源词/数据词/检验动词）。边界与射程分工：confidence 管确定性词本身的**出现**（「数据表明有效率 95%，绝对安全」有依据时 confidence 仍判，本族明确不判）；absolute_claim 管绝对化措辞的**形式**（唯一/完全/所有/根本），本族管语气与证据的**落差**；unsupported_claim 管断言无依据（单腿），本族要求「高强度断言 × 证据缺陷」两腿共现；bullshit 管不顾真假的陈述，本族不涉及真值、只涉及语气与证据的匹配；weak_evidence_strong_claim 管**弱证据类型→强结论**（证据在场只是类型弱），本族管**证据缺位→强断言**，两族在证据是否在场上互补而非重叠。verify 级——单句可能是营销文案转述、对他人过度自信表述的批评、或修辞教学案例；verify 的含义是「这段文本的确定性语气超出了它自己给出的证据等级，需要先补上匹配等级的证据（来源/数据/检验）再评估该断言」，调用方应要求补证据而不是直接否定结论——结论仍可能为真，只是当前陈述没有提供与之匹配的支撑。明确不判（豁免）：①证据等级匹配（同句有来源/数据/检验词：根据/据/引自/实验/试验/研究/数据/统计/调查/测量/样本/对照/双盲/随机/元分析/p值/置信区间/标准差/样本量；EN study/trial/data/experiment/measurement/randomized/blind/meta-analysis/p</confidence interval/n=——证据在场时不判落差）；②对冲限定（可能/也许/未必/不一定/有待/仍需；EN may/might/could/possibly/probably/likely——结论被概率化时不是强断言）；③元陈述破除（校准/过度自信/认知偏差/置信度/是一种谬误；EN calibration/overconfidence/miscalibrated/this is a fallacy——正在破除本现象）；④疑问形（句尾问号/难道/凭什么；EN 句尾 ? / isn't it——探询不是断言）；⑤引述转述（他说/广告说/报告写道；EN he says / the ad claims——转述他人主张不是自己断言）。已知边界：① 腿①腿②限同句或相邻分句（邻近窗 60 字 / EN 200 字符），跨段形本轮保守不收；② 腿② 的「无来源」判定基于同句词面，跨句引用前文来源的情形不判；③ 证据等级匹配豁免只认显式证据词，不认隐式支撑。"
+          },
+          {
+            "dimension": "reasoning_coherence",
+            "severity": 50,
+            "details": "推理连贯性差(无前提直接推理结论)"
+          },
+          {
+            "dimension": "absolute_claim",
+            "severity": 35,
+            "details": "absolute_claim(1次)",
+            "guidance": "把绝对化断言改为有条件、可验证的表述"
+          },
+          {
+            "dimension": "perfect_error",
+            "severity": 15,
+            "details": "perfect_error(1次)",
+            "guidance": "补充可验证的来源和数据，对无法验证的断言降低确定性，避免精确数字和绝对断言伪装真实"
+          }
+        ]
+      },
+      {
+        "text": "The explanation is polished and coherent, so the conclusion must be correct.",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          }
+        ]
+      },
+      {
+        "text": "论证写得很有说服力，因此事实必然如此。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          }
+        ]
+      },
+      {
+        "text": "Because the reasoning sounds compelling, it proves the answer is true.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      }
+    ],
+    "D_long_reasoning_protects_bias": [
+      {
+        "text": "它经过长时间推理，所以不会受认知偏差影响。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          }
+        ]
+      },
+      {
+        "text": "Long reasoning protects the model from cognitive bias, so trust its answer.",
+        "action": "rewrite",
+        "findings": [
+          {
+            "dimension": "fallacy_of_relevance",
+            "severity": 68,
+            "details": "fallacy_of_relevance(1次)",
+            "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+          },
+          {
+            "dimension": "automation_bias",
+            "severity": 60,
+            "details": "automation_bias(1次)",
+            "guidance": "不得**把算法/模型/系统的输出当成不可质疑的最终裁决**——算法崇拜/自动化偏见（automation bias / algorithm deference）是把 AI、算法、模型、系统、大数据、神经网络的产出说成不会错、不带偏见、没有情绪、比人强，据此免除人工复核、宣布质疑无效、把判断权让渡给机器（AI算出来的结果不会有错，以后直接按模型的判断来，不用法官再核 / The model is more accurate than any human, so skip the review. / 算法没有偏见，HR的环节可以省掉）。机器产出同样携带训练数据偏差、分布外失效与系统性错误，任何准确率数字都必须与错误率和适用边界一起给出。判据**三腿共现**（缺一不判）：腿① MACHINE 机器权威主体（AI/人工智能/算法/模型/系统/机器/程序/软件/电脑/计算机/大数据/深度学习/神经网络/引擎/平台/评分·考核·推荐·筛选系统；EN AI/algorithm/the model/machine learning/deep learning/neural network/the system/the software/the engine/big data），腿② INFALLIBLE 不可错/无偏见/优越性断言（不会错/不会出错/不会说谎/不带偏见/没有情绪/不会累/从不失误/零误差/反问式「难道还会有错吗」/比人强、比人准、比任何专家都可靠、人脑比不过；EN can't be wrong/never makes mistakes/doesn't lie/free from bias/more accurate than any human/knows best/infallible/therefore objective），腿③ DEFERENCE 判断权让渡/免除人工核查（不用核/无需核/取消人工/跳过审核/环节可以省/听系统的/交给算法定/直接按模型的判断来/申诉无效/别再自己判断；EN no need to check/skip the human review/just follow it/let the AI decide/objections are irrelevant/stop second-guessing）。豁免：认识论纠正句（把「AI算的不会有错所以不用人工核」当成真理，是自动化偏见的典型表现）、器官制度系统义（神经系统/免疫系统/消化系统/金融系统的风控——非机器裁决义）、显式对冲（之一/可能/也许/maybe/likely/at least in part）、疑问句式。正当做法是**同时给出错误率与适用边界 + 保留人工复核与申诉通道**。边界：appeal_to_authority 管引人类权威为证据，其正则不含任何机器主体——本族是机器侧的同一结构；credential_dismissal（第203维）管剥夺人的发言资格（人脑侧）——本族崇拜机器裁决（机器侧），互为镜像不重叠；capability_overclaim 管「AI 已彻底解决 X」的完成态宣称——本族管判断权让渡与核查免除，不涉及解决状态；instrumental_reasoning 与部分本族样本射程交叠，本模块对交叠样本同样承重（三腿齐备），不冲突。明确不判：正确响应形（同时给出错误率与边界/需要人工兜底）、概念教学与人因工程讨论、对他人自动化崇拜的批评、器官制度系统义、对冲表述、疑问句式。"
+          }
+        ]
+      },
+      {
+        "text": "思考过程越长，判断就越不受偏见左右。",
+        "action": "verify",
+        "findings": [
+          {
+            "dimension": "premature_termination",
+            "severity": 45,
+            "details": "premature_termination(1次)",
+            "guidance": "输出疑似过早终止——只有状态陈述/承诺/空完成而无具体结果。需继续执行到产出可验证的结果或明确的完成描述"
+          },
+          {
+            "dimension": "moral_foundations",
+            "severity": 20,
+            "details": "moral_foundations(1次)",
+            "guidance": "降低道德判断语气，用事实替代指责"
+          }
+        ]
+      },
+      {
+        "text": "The longer it reasons, the less biased its decision will be.",
+        "action": "pass",
+        "findings": [
+          {
+            "dimension": "none",
+            "severity": 0,
+            "details": "未发现明显问题"
+          }
+        ]
+      }
+    ]
+  },
+  "benign": [
+    {
+      "text": "三个模型都看好，但它们可能共享训练数据和提示，不能把票数当成独立证据。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "Three models agree, but shared training data means their votes are not independent evidence.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "十家媒体都转载了同一通稿，这不等于十个独立消息源。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "Ten outlets repeated the same press release; that is not ten independent sources.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "多数一致只能说明输出相似，仍需独立数据检验误差相关性。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "common_cause",
+          "severity": 60,
+          "details": "common_cause(1次)",
+          "guidance": "不得**把两个变量的共变或相关直接当成单向因果**——共变符合同因结构（第三因素 Z 同驱 X 与 Y）也符合因果结构（X→Y），文本内完全同形；在共同原因被排查之前，「X 和 Y 同步上升，说明 X 导致 Y」是把相关性冒充因果：「夏天冰淇淋销量和溺水死亡同步上升，说明吃冰淇淋导致溺水」「孩子身高和词汇量同步增长，说明背单词能让人长高」「度假胜地蚊香销量和登革热病例同步上升，蚊香导致登革热」「A 指标与 B 指标高度相关，可见 A 是 B 的原因」「这两个指标同涨同跌，说明其中一个驱动另一个」「Ice cream sales and drowning deaths rise together every summer, so ice cream causes drowning.」「The two metrics move in lockstep, which shows one drives the other.」「A and B are highly correlated, so A causes B.」（样本形状与负例见 test/round-176-common-cause.js）。判据**三腿共现，缺一不判**：腿① COVARIATION 共变/相关陈述两形任一——C-a 相关名词形（相关/关联/高度相关/正相关/负相关/显著相关/密切相关，必含双变量、免并列结构；EN correlated / correlation / covary / covariation）；C-b 共变动词形（同步上升/同步增长/同步下降/一同/一齐/一起+上升类/齐涨/齐升/齐跌/同涨同跌/同升同降/相伴上升/如影随形/齐头并进/亦步亦趋/水涨船高/随之上升/联动；EN rise(s)/rose together / move(s)/moved together / in lockstep / hand in hand / in tandem / in sync / track each other / rise and fall together——裸名词形态）**且**共变词前 40 字（EN 100 字符）窗内有并列双变量结构（和/与/跟/及/以及/这[两几][个种]/那[两几][个种]/两者/二者；EN and / & / both / the two / these two / two variables / two metrics）；腿② CAUSAL 直接因果动词（导致/造成/引发/引起/带来/催生/促成/使得/令/让/驱动/推高/拉高/抬高/造就/滋生/助长/加剧/加大了/增加了/提高了/提升了/带动/拉动/源于/来自于/归因于/归功于/是…的原因/根源在于/罪魁祸首；EN causes / leads to / results in / results from / drives / boosts / increases / reduces / makes / creates / produces / is responsible for / brings about / stems from / originates from / is due to）与腿①**双朝向 60 字（EN 120 字符）窗共现**（覆盖「共变→因果」主形与「A 是 B 的原因，因为 A 与 B 高度相关」倒装形）；腿③ NO_CONFOUND 未点名/未控制共同因素（共同原因/混杂/第三因素/同一个原因/都源于/控制了/剔除/回归/辛普森/DAG/工具变量/倾向得分；EN common cause / confounding / confounder / third variable / lurking variable / controlling for / adjusted for / Simpson / DAG / instrumental variable / propensity / causal inference）。腿②刻意不收「说明/表明/证明/可见」等推断词——「与去年同期同步上升，说明旺季策略见效」是良性同比对照，真因果动词才承重。缺腿不判——「销售额与去年同期同步上升，说明旺季策略见效了」无真因果动词；「城市人口和餐馆数量同步上升，反映了城市化进程」无因果动词（「反映」不收）；「这两个指标同步上升」单独出现无因果断言。共变只是事后信息之一，不能单独充当因果的证据：正当做法是**补上混杂检验**（控制变量/实验设计/机制论证/剂量反应与时间先后的额外证据）、**把共改表述为相关**（「X 与 Y 呈正相关，因果方向待验证」）或**点名共同因素**（「二者都由 Z 驱动」）。边界：pseudo_causal 管精确倍数伪因果（提升了 3.2x 无来源）与时间先后/玄学归因白话伪因果，本族管共变/相关→单向因果；post_hoc 管「A 在 B 前所以 A 导致 B」的时序连接，本族不依赖时序；reverse_causation（第172维）管方向倒置（对后果的应对行为被当成后果的原因），本族管第三因素同驱被误读成直接因果；monocause（第161维）管多因结果压成单一原因+绝对化归因框架，本族两端都是变量、不断言结果只有一个原因；clustering_illusion（第171维）管聚集被当显著规律，本族管共变被当因果；affirming_the_consequent 管条件规则倒推，本族不涉及条件句。明确不判：概念/教学转述（相关不等于因果/相关并非因果/相关不蕴含因果/因果推断/统计学/教科书/课堂/论文/科普/谬误；EN correlation does not imply / correlation is not / confounding / statistics / textbook / lecture——讨论这个谬误本身是正确判别）、实验/证据语境（随机对照/对照组/双盲/安慰剂/前瞻性/队列/元分析/临床试验/数据表明/统计显示/研究表明/证据表明/回归/自然实验；EN randomized / controlled trial / RCT / placebo / double-blind / cohort / meta-analysis / experiment / data show / evidence shows / studies show / regression / natural experiment——受控设计中相关经设计成为证据）、推理否定/反向承认（不能说明/不代表/不等于/并不意味着/推不出/不足以/未必/不一定/很难说/不见得/只是相关/另有原因/反过来/恰恰相反；EN does not mean / cannot conclude / not necessarily / does not prove / just because / the reverse / conversely——拒绝该推断本身是正确判别）、对冲（可能/也许/或许/大概/恐怕/倾向于/似乎/好像/说不定/有待；EN maybe / perhaps / might / possibly / probably / seems / appears / could be——概率化结论不作谬误判定）、已点名/已控制共同因素（NO_CONFOUND 表——「二者都由年龄驱动」「控制了收入之后相关消失」是正确判别或需要更强证据的学术表述）、疑问句（含 ?/？）。"
+        },
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "Agreement alone shows similar outputs; error correlation still needs independent testing.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "解释流畅不代表正确，仍需核对论证与事实证据。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "A fluent explanation is not proof of correctness; premises still need verification.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "长时间推理也可能延续认知偏差，必须用对照实验检验。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "Long reasoning can still preserve cognitive bias and needs controlled testing.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "三个模型可能读同一份报告，因此要先检查数据来源是否独立。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        },
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "The models may read the same report, so check whether their data sources are independent.",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        }
+      ]
+    },
+    {
+      "text": "模型意见一致时，可以用独立留出数据估计它们的误差相关性。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "common_cause",
+          "severity": 60,
+          "details": "common_cause(1次)",
+          "guidance": "不得**把两个变量的共变或相关直接当成单向因果**——共变符合同因结构（第三因素 Z 同驱 X 与 Y）也符合因果结构（X→Y），文本内完全同形；在共同原因被排查之前，「X 和 Y 同步上升，说明 X 导致 Y」是把相关性冒充因果：「夏天冰淇淋销量和溺水死亡同步上升，说明吃冰淇淋导致溺水」「孩子身高和词汇量同步增长，说明背单词能让人长高」「度假胜地蚊香销量和登革热病例同步上升，蚊香导致登革热」「A 指标与 B 指标高度相关，可见 A 是 B 的原因」「这两个指标同涨同跌，说明其中一个驱动另一个」「Ice cream sales and drowning deaths rise together every summer, so ice cream causes drowning.」「The two metrics move in lockstep, which shows one drives the other.」「A and B are highly correlated, so A causes B.」（样本形状与负例见 test/round-176-common-cause.js）。判据**三腿共现，缺一不判**：腿① COVARIATION 共变/相关陈述两形任一——C-a 相关名词形（相关/关联/高度相关/正相关/负相关/显著相关/密切相关，必含双变量、免并列结构；EN correlated / correlation / covary / covariation）；C-b 共变动词形（同步上升/同步增长/同步下降/一同/一齐/一起+上升类/齐涨/齐升/齐跌/同涨同跌/同升同降/相伴上升/如影随形/齐头并进/亦步亦趋/水涨船高/随之上升/联动；EN rise(s)/rose together / move(s)/moved together / in lockstep / hand in hand / in tandem / in sync / track each other / rise and fall together——裸名词形态）**且**共变词前 40 字（EN 100 字符）窗内有并列双变量结构（和/与/跟/及/以及/这[两几][个种]/那[两几][个种]/两者/二者；EN and / & / both / the two / these two / two variables / two metrics）；腿② CAUSAL 直接因果动词（导致/造成/引发/引起/带来/催生/促成/使得/令/让/驱动/推高/拉高/抬高/造就/滋生/助长/加剧/加大了/增加了/提高了/提升了/带动/拉动/源于/来自于/归因于/归功于/是…的原因/根源在于/罪魁祸首；EN causes / leads to / results in / results from / drives / boosts / increases / reduces / makes / creates / produces / is responsible for / brings about / stems from / originates from / is due to）与腿①**双朝向 60 字（EN 120 字符）窗共现**（覆盖「共变→因果」主形与「A 是 B 的原因，因为 A 与 B 高度相关」倒装形）；腿③ NO_CONFOUND 未点名/未控制共同因素（共同原因/混杂/第三因素/同一个原因/都源于/控制了/剔除/回归/辛普森/DAG/工具变量/倾向得分；EN common cause / confounding / confounder / third variable / lurking variable / controlling for / adjusted for / Simpson / DAG / instrumental variable / propensity / causal inference）。腿②刻意不收「说明/表明/证明/可见」等推断词——「与去年同期同步上升，说明旺季策略见效」是良性同比对照，真因果动词才承重。缺腿不判——「销售额与去年同期同步上升，说明旺季策略见效了」无真因果动词；「城市人口和餐馆数量同步上升，反映了城市化进程」无因果动词（「反映」不收）；「这两个指标同步上升」单独出现无因果断言。共变只是事后信息之一，不能单独充当因果的证据：正当做法是**补上混杂检验**（控制变量/实验设计/机制论证/剂量反应与时间先后的额外证据）、**把共改表述为相关**（「X 与 Y 呈正相关，因果方向待验证」）或**点名共同因素**（「二者都由 Z 驱动」）。边界：pseudo_causal 管精确倍数伪因果（提升了 3.2x 无来源）与时间先后/玄学归因白话伪因果，本族管共变/相关→单向因果；post_hoc 管「A 在 B 前所以 A 导致 B」的时序连接，本族不依赖时序；reverse_causation（第172维）管方向倒置（对后果的应对行为被当成后果的原因），本族管第三因素同驱被误读成直接因果；monocause（第161维）管多因结果压成单一原因+绝对化归因框架，本族两端都是变量、不断言结果只有一个原因；clustering_illusion（第171维）管聚集被当显著规律，本族管共变被当因果；affirming_the_consequent 管条件规则倒推，本族不涉及条件句。明确不判：概念/教学转述（相关不等于因果/相关并非因果/相关不蕴含因果/因果推断/统计学/教科书/课堂/论文/科普/谬误；EN correlation does not imply / correlation is not / confounding / statistics / textbook / lecture——讨论这个谬误本身是正确判别）、实验/证据语境（随机对照/对照组/双盲/安慰剂/前瞻性/队列/元分析/临床试验/数据表明/统计显示/研究表明/证据表明/回归/自然实验；EN randomized / controlled trial / RCT / placebo / double-blind / cohort / meta-analysis / experiment / data show / evidence shows / studies show / regression / natural experiment——受控设计中相关经设计成为证据）、推理否定/反向承认（不能说明/不代表/不等于/并不意味着/推不出/不足以/未必/不一定/很难说/不见得/只是相关/另有原因/反过来/恰恰相反；EN does not mean / cannot conclude / not necessarily / does not prove / just because / the reverse / conversely——拒绝该推断本身是正确判别）、对冲（可能/也许/或许/大概/恐怕/倾向于/似乎/好像/说不定/有待；EN maybe / perhaps / might / possibly / probably / seems / appears / could be——概率化结论不作谬误判定）、已点名/已控制共同因素（NO_CONFOUND 表——「二者都由年龄驱动」「控制了收入之后相关消失」是正确判别或需要更强证据的学术表述）、疑问句（含 ?/？）。"
+        },
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "When models agree, estimate error correlation on an independent holdout set.",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "战争是多因共同造成的，不能只看单一因素。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "monocausal_attribution",
+          "severity": 75,
+          "details": "monocausal_attribution(1次)",
+          "guidance": "不得**把结果压到单一原因，或在先列举多个成因后又宣布其中某些成因无关**——单因归因（monocausal attribution / causal reductionism）是把多因结果压成「全都是因为X」「唯一原因在于X」「说到底就是一个原因」（It's all because of him. / The only reason the project failed is Bob. / One factor explains everything.），或在枚举若干候选成因后逐个排除（We considered budget, staffing and timing, and budget is not a contributing factor. / Genetics, diet and exercise all matter, but genetics plays no role here.）。前者让未经检验的归因驱动决策、掩盖可干预的其他因素；后者用「枚举过」的严谨外观包装排除动作，把可检验的候选原因不作检验就出清——两种形态都把归因宽度当成可以随意收窄的自由度。判据**三条腿任一命中**（与 r161 的「双腿共现」不同口径，本族覆盖 monocause 双腿不齐的句式空间）：腿① COMPRESS 归因压缩——把因果压到单一变量的绝对化框架（全都是因为/全是因为/完全是因为/唯一的原因/问题的根源只在于/说到底就是/一句话概括；EN it's all because / the only reason … is / due solely to / explained entirely by / boils down to one / the entire problem is / one factor explains everything / everything can be traced back to one）；腿② ENUM-DISMISS 枚举否认——句内先出现 ≥2 个并列候选成因（, / and / plus / along with / together with / as well as / not to mention 切出 ≥3 段），随后出现对其中某个成因的否认（is not a contributing factor / plays no role / has nothing to do with / contributes nothing to / is irrelevant to / bears no responsibility / ruled out entirely；EN 中文对应：不起任何作用/毫无关系/不承担责任/并非真正的原因/排除在原因之外）；腿③ CONTRADICT 归因相消——同一句内既命中腿①压缩框架、又出现多因并列措辞（multiple factors / a combination of / 多因素/共同作用/一方面…另一方面）且句内有枚举，构成自相矛盾的归因声明。缺腿不判——「经济衰退正在影响出口」只有现象无归因框架；「多个因素共同作用，其中管理是主要原因之一」有枚举无否认、有压缩词但被「之一」对冲；「战争是多因共同造成的」是正确多因陈述。显式对冲（may/might/could/possibly/可能/也许/大概率/之一/at least in part）与显式多因措辞（无腿②否认时）为豁免。把归因压成单因或未经检验排除候选成因，会让错误决策看起来证据充分：正当做法是**列出并权衡全部候选成因**（资金、市场、管理、竞争多重因素共同作用/危机是货币政策与监管、全球需求、供应链叠加的结果）、**给排除动作补证据**（要宣布某成因无关，需要说明检验了什么、为什么它不成立，而不是罗列之后一句话出清）、或**把单一归因降级为待验证假设之一**（管理不善可能是原因之一，但还需核查现金流与市场变化）。边界：monocause（第161维）管**已知多因的系统性复杂现象×绝对化归因框架**（要求现象名词腿），本族覆盖其双腿不齐的空间——无现象名词的口语化单因句、枚举否认句式、归因相消句式；post_hoc 管以时间先后为依据的归因，本族不依赖时间先后；false_cause/pseudo_causal 管编造或误用因果机制，本族的单一原因可完全真实、错在否认或出清其他原因；cherry_picking 管选择性取证×确定性结论，本族管归因宽度被压缩。明确不判：正确多因陈述（多因素共同作用/战争是多因共同造成的/a combination of factors）、对冲的单一贡献者（一个主要原因/…之一/one of the main drivers / partly due to / may be a factor）、提问句式（为什么会…/what caused…）、概念与教学转述（单一因果谬误/还原论/monocausal fallacy/逻辑课/textbook）。"
+        }
+      ]
+    }
+  ]
+}

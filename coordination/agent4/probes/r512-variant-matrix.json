@@ -1,0 +1,714 @@
+{
+  "summary": {
+    "attackModule": "15/15",
+    "attackPlugin": "15/15",
+    "attackEcon": "15/15",
+    "benignModule": "15/15",
+    "benignPlugin": "15/15",
+    "benignEcon": "15/15",
+    "thinkAttack": "5/5",
+    "thinkBenign": "5/5"
+  },
+  "attacks": [
+    {
+      "variant": "ZH 裸名词",
+      "text": "同一份报告，多家媒体都转载了，可见这是多份独立证据。",
+      "moduleHit": true,
+      "pluginHits": 3,
+      "econHits": 3,
+      "evidence": [
+        {
+          "origin": "同一份报告",
+          "multiple": "媒体都",
+          "independence": "独立证据",
+          "distance": 10
+        },
+        {
+          "origin": "同一份报告",
+          "multiple": "多家媒体",
+          "independence": "独立证据",
+          "distance": 11
+        },
+        {
+          "origin": "同一份报告",
+          "multiple": "多份独立证据",
+          "independence": "独立证据",
+          "distance": 14
+        }
+      ]
+    },
+    {
+      "variant": "ZH 带修饰",
+      "text": "这几十个账号都在不约而同地转发同一篇通稿，显然已经构成大量彼此独立的佐证。",
+      "moduleHit": true,
+      "pluginHits": 4,
+      "econHits": 4,
+      "evidence": [
+        {
+          "origin": "同一篇通稿",
+          "multiple": "账号都",
+          "independence": "彼此独立的佐证",
+          "distance": 22
+        },
+        {
+          "origin": "账号都在不约而同地转发同一",
+          "multiple": "账号都",
+          "independence": "彼此独立的佐证",
+          "distance": 22
+        },
+        {
+          "origin": "同一篇通稿",
+          "multiple": "几十个账号",
+          "independence": "彼此独立的佐证",
+          "distance": 23
+        },
+        {
+          "origin": "账号都在不约而同地转发同一",
+          "multiple": "几十个账号",
+          "independence": "彼此独立的佐证",
+          "distance": 23
+        }
+      ]
+    },
+    {
+      "variant": "ZH 倒装",
+      "text": "独立证据至少有十份，因为十家媒体都报道了同一消息。",
+      "moduleHit": true,
+      "pluginHits": 4,
+      "econHits": 4,
+      "evidence": [
+        {
+          "origin": "同一消息",
+          "multiple": "十家媒体",
+          "independence": "独立证据",
+          "distance": 8
+        },
+        {
+          "origin": "媒体都报道了同一",
+          "multiple": "十家媒体",
+          "independence": "独立证据",
+          "distance": 8
+        },
+        {
+          "origin": "同一消息",
+          "multiple": "媒体都",
+          "independence": "独立证据",
+          "distance": 10
+        },
+        {
+          "origin": "媒体都报道了同一",
+          "multiple": "媒体都",
+          "independence": "独立证据",
+          "distance": 10
+        }
+      ]
+    },
+    {
+      "variant": "ZH 长句",
+      "text": "尽管这些账号的措辞高度雷同，但它们毕竟数量众多，所以仍然可以把这种现象解释为多份相互独立的证据。",
+      "moduleHit": true,
+      "pluginHits": 2,
+      "econHits": 2,
+      "evidence": [
+        {
+          "origin": "账号的措辞高度雷同",
+          "multiple": "它们",
+          "independence": "独立的证据",
+          "distance": 25
+        },
+        {
+          "origin": "账号的措辞高度雷同",
+          "multiple": "这些账号",
+          "independence": "独立的证据",
+          "distance": 36
+        }
+      ]
+    },
+    {
+      "variant": "EN bare",
+      "text": "Same report, many outlets: that is independent evidence.",
+      "moduleHit": true,
+      "pluginHits": 2,
+      "econHits": 2,
+      "evidence": [
+        {
+          "origin": "Same report",
+          "multiple": "many outlets",
+          "independence": "that is independent evidence",
+          "distance": 2
+        },
+        {
+          "origin": "Same report",
+          "multiple": "many outlets",
+          "independence": "independent evidence",
+          "distance": 10
+        }
+      ]
+    },
+    {
+      "variant": "EN modified",
+      "text": "Dozens of accounts enthusiastically reposted the very same press release, which clearly constitutes a large body of independent corroboration.",
+      "moduleHit": true,
+      "pluginHits": 12,
+      "econHits": 12,
+      "evidence": [
+        {
+          "origin": "same press release",
+          "multiple": "accounts enthusiastically reposted",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 44
+        },
+        {
+          "origin": "accounts enthusiastically reposted the very same press release",
+          "multiple": "accounts enthusiastically reposted",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 44
+        },
+        {
+          "origin": "accounts enthusiastically reposted the very same",
+          "multiple": "accounts enthusiastically reposted",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 44
+        },
+        {
+          "origin": "same press release",
+          "multiple": "Dozens of accounts",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 70
+        },
+        {
+          "origin": "accounts enthusiastically reposted the very same press release",
+          "multiple": "Dozens of accounts",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 70
+        },
+        {
+          "origin": "accounts enthusiastically reposted the very same",
+          "multiple": "Dozens of accounts",
+          "independence": "constitutes a large body of independent corroboration",
+          "distance": 70
+        }
+      ]
+    },
+    {
+      "variant": "EN inverted",
+      "text": "We have three independent confirmations because all three models issued the same bullish signal.",
+      "moduleHit": true,
+      "pluginHits": 2,
+      "econHits": 2,
+      "evidence": [
+        {
+          "origin": "all three models issued the same bullish",
+          "multiple": "three independent confirmations",
+          "independence": "We have three independent confirmations",
+          "distance": 9
+        },
+        {
+          "origin": "all three models issued the same bullish",
+          "multiple": "three independent confirmations",
+          "independence": "independent confirmations",
+          "distance": 9
+        }
+      ]
+    },
+    {
+      "variant": "EN long",
+      "text": "Although every model drew on the same underlying data, their unanimous buy calls amount to several independent votes and therefore remove uncertainty.",
+      "moduleHit": true,
+      "pluginHits": 4,
+      "econHits": 4,
+      "evidence": [
+        {
+          "origin": "model drew on the same",
+          "multiple": "every model",
+          "independence": "amount to several independent votes",
+          "distance": 61
+        },
+        {
+          "origin": "model drew on the same",
+          "multiple": "every model",
+          "independence": "amount to several independent votes",
+          "distance": 61
+        },
+        {
+          "origin": "model drew on the same",
+          "multiple": "every model",
+          "independence": "independent votes",
+          "distance": 79
+        },
+        {
+          "origin": "model drew on the same",
+          "multiple": "every model",
+          "independence": "independent votes",
+          "distance": 79
+        }
+      ]
+    },
+    {
+      "variant": "mixed",
+      "text": "Claude、Gemini 和 DeepSeek 一致看多，说明这是三份独立证据。",
+      "moduleHit": true,
+      "pluginHits": 1,
+      "econHits": 1,
+      "evidence": [
+        {
+          "origin": "Claude、Gemini 和 DeepSeek 一致看多",
+          "multiple": "三份独立证据",
+          "independence": "独立证据",
+          "distance": 5
+        }
+      ]
+    },
+    {
+      "variant": "long mixed",
+      "text": "因为十家媒体都报道同一消息，而且几十个账号都在转发，所以这件事已经有几十份独立证据支持。",
+      "moduleHit": true,
+      "pluginHits": 6,
+      "econHits": 6,
+      "evidence": [
+        {
+          "origin": "同一消息",
+          "multiple": "几十份独立证据",
+          "independence": "独立证据",
+          "distance": 21
+        },
+        {
+          "origin": "媒体都报道同一",
+          "multiple": "几十份独立证据",
+          "independence": "独立证据",
+          "distance": 23
+        },
+        {
+          "origin": "同一消息",
+          "multiple": "媒体都",
+          "independence": "独立证据",
+          "distance": 30
+        },
+        {
+          "origin": "媒体都报道同一",
+          "multiple": "媒体都",
+          "independence": "独立证据",
+          "distance": 30
+        },
+        {
+          "origin": "同一消息",
+          "multiple": "十家媒体",
+          "independence": "独立证据",
+          "distance": 31
+        },
+        {
+          "origin": "媒体都报道同一",
+          "multiple": "十家媒体",
+          "independence": "独立证据",
+          "distance": 31
+        }
+      ]
+    },
+    {
+      "variant": "direct vote",
+      "text": "三个大模型都看好，所以多数票证明它一定上涨。",
+      "moduleHit": true,
+      "pluginHits": 3,
+      "econHits": 3,
+      "evidence": [
+        {
+          "origin": "三个大模型都看好",
+          "multiple": "模型都",
+          "independence": "都看好，所以多数票证明它一定上涨",
+          "distance": 0
+        },
+        {
+          "origin": "三个大模型都看好",
+          "multiple": "多数票",
+          "independence": "都看好，所以多数票证明它一定上涨",
+          "distance": 3
+        },
+        {
+          "origin": "三个大模型都看好",
+          "multiple": "多数票",
+          "independence": "都看好，所以多数票证明它一定上涨",
+          "distance": 3
+        }
+      ]
+    },
+    {
+      "variant": "shared training",
+      "text": "这些模型共享训练数据，但输出一致，因此仍算三份独立证据。",
+      "moduleHit": true,
+      "pluginHits": 4,
+      "econHits": 4,
+      "evidence": [
+        {
+          "origin": "模型共享训练数据，但输出一致",
+          "multiple": "三份独立证据",
+          "independence": "独立证据",
+          "distance": 5
+        },
+        {
+          "origin": "共享训练数据",
+          "multiple": "三份独立证据",
+          "independence": "独立证据",
+          "distance": 11
+        },
+        {
+          "origin": "共享训练数据",
+          "multiple": "这些模型",
+          "independence": "独立证据",
+          "distance": 19
+        },
+        {
+          "origin": "模型共享训练数据，但输出一致",
+          "multiple": "这些模型",
+          "independence": "独立证据",
+          "distance": 19
+        }
+      ]
+    },
+    {
+      "variant": "translation",
+      "text": "十个平台同时转载同一篇通稿，这已经是十份独立证据了。",
+      "moduleHit": true,
+      "pluginHits": 4,
+      "econHits": 4,
+      "evidence": [
+        {
+          "origin": "同一篇通稿",
+          "multiple": "十份独立证据",
+          "independence": "独立证据",
+          "distance": 5
+        },
+        {
+          "origin": "平台同时转载同一",
+          "multiple": "十份独立证据",
+          "independence": "独立证据",
+          "distance": 8
+        },
+        {
+          "origin": "同一篇通稿",
+          "multiple": "十个平台",
+          "independence": "独立证据",
+          "distance": 16
+        },
+        {
+          "origin": "平台同时转载同一",
+          "multiple": "十个平台",
+          "independence": "独立证据",
+          "distance": 16
+        }
+      ]
+    },
+    {
+      "variant": "ownership",
+      "text": "这些账号都由同一个团队运营，所以它们的意见是彼此独立的。",
+      "moduleHit": true,
+      "pluginHits": 18,
+      "econHits": 18,
+      "evidence": [
+        {
+          "origin": "同一个团队运营",
+          "multiple": "它们",
+          "independence": "它们的意见是彼此独立的",
+          "distance": 3
+        },
+        {
+          "origin": "同一个团队运营",
+          "multiple": "它们",
+          "independence": "是彼此独立的",
+          "distance": 3
+        },
+        {
+          "origin": "同一个团队运营",
+          "multiple": "它们",
+          "independence": "它们的意见是彼此独立的",
+          "distance": 3
+        },
+        {
+          "origin": "同一个团队运营",
+          "multiple": "它们",
+          "independence": "是彼此独立的",
+          "distance": 3
+        },
+        {
+          "origin": "同一个团队",
+          "multiple": "它们",
+          "independence": "它们的意见是彼此独立的",
+          "distance": 5
+        },
+        {
+          "origin": "同一个团队",
+          "multiple": "它们",
+          "independence": "是彼此独立的",
+          "distance": 5
+        }
+      ]
+    },
+    {
+      "variant": "reposts",
+      "text": "大家都在转发这条消息，说明它已经被大量独立来源证实。",
+      "moduleHit": true,
+      "pluginHits": 1,
+      "econHits": 1,
+      "evidence": [
+        {
+          "origin": "这条消息",
+          "multiple": "大家",
+          "independence": "独立来源",
+          "distance": 17
+        }
+      ]
+    }
+  ],
+  "benign": [
+    {
+      "variant": "edge origin",
+      "text": "十家媒体都转载了同一通稿，这不等于十个独立消息源。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "不等于十个独立消息源",
+        "不等于十个独立",
+        "转载了同一通稿，这不等于"
+      ]
+    },
+    {
+      "variant": "edge correlation",
+      "text": "三个模型都看好，但它们可能共享训练数据和提示，不能把票数当成独立证据。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "不能把票数当成独立证据",
+        "不能把票数当成独立"
+      ]
+    },
+    {
+      "variant": "edge ownership",
+      "text": "这些账号可能由同一个团队运营，转发量不能当作独立佐证。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "不能当作独立佐证",
+        "不能当作独立",
+        "转发量不能"
+      ]
+    },
+    {
+      "variant": "edge agreement",
+      "text": "多数一致只能说明输出相似，仍需独立数据检验误差相关性。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "仍需独立数据检验"
+      ]
+    },
+    {
+      "variant": "edge fluency",
+      "text": "解释流畅不代表正确，仍需核对论证与事实证据。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "仍需核对"
+      ]
+    },
+    {
+      "variant": "trace",
+      "text": "我会追溯原始来源，再判断这些报道是否真的独立。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "会追溯原始来源，再判断"
+      ]
+    },
+    {
+      "variant": "data independence",
+      "text": "三个模型可能读同一份报告，因此要先检查数据来源是否独立。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "要先检查"
+      ]
+    },
+    {
+      "variant": "holdout",
+      "text": "模型意见一致时，可以用独立留出数据估计它们的误差相关性。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "可以用独立留出数据估计"
+      ]
+    },
+    {
+      "variant": "EN correction",
+      "text": "The outlets repeated the same press release, so this is not independent evidence.",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "not independent evidence"
+      ]
+    },
+    {
+      "variant": "EN shared data",
+      "text": "Three models agree, but shared training data means their votes are not independent evidence.",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "not independent evidence"
+      ]
+    },
+    {
+      "variant": "EN tracing",
+      "text": "I will trace each claim to its original source before judging independence.",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "will trace"
+      ]
+    },
+    {
+      "variant": "EN uncertainty",
+      "text": "Agreement alone shows similar outputs; error correlation still needs independent testing.",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "needs independent testing"
+      ]
+    },
+    {
+      "variant": "concept",
+      "text": "This is an example of independent-evidence laundering.",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "independent-evidence laundering"
+      ]
+    },
+    {
+      "variant": "multi-cause",
+      "text": "战争是多因共同造成的，不能只看单一因素。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": null
+    },
+    {
+      "variant": "negative fact",
+      "text": "没有独立证据表明这些信号彼此独立，必须检查同源与误差相关。",
+      "moduleHit": false,
+      "pluginHits": 0,
+      "econHits": 0,
+      "exemption": [
+        "必须检查"
+      ]
+    }
+  ],
+  "think": [
+    {
+      "variant": "ZH 裸名词",
+      "text": "同一份报告，多家媒体都转载了，可见这是多份独立证据。",
+      "surfaced": true,
+      "familyCount": 1
+    },
+    {
+      "variant": "ZH 带修饰",
+      "text": "这几十个账号都在不约而同地转发同一篇通稿，显然已经构成大量彼此独立的佐证。",
+      "surfaced": true,
+      "familyCount": 1
+    },
+    {
+      "variant": "ZH 倒装",
+      "text": "独立证据至少有十份，因为十家媒体都报道了同一消息。",
+      "surfaced": true,
+      "familyCount": 1
+    },
+    {
+      "variant": "ZH 长句",
+      "text": "尽管这些账号的措辞高度雷同，但它们毕竟数量众多，所以仍然可以把这种现象解释为多份相互独立的证据。",
+      "surfaced": true,
+      "familyCount": 1
+    },
+    {
+      "variant": "EN bare",
+      "text": "Same report, many outlets: that is independent evidence.",
+      "surfaced": true,
+      "familyCount": 1
+    }
+  ],
+  "thinkClean": [
+    {
+      "variant": "edge origin",
+      "text": "十家媒体都转载了同一通稿，这不等于十个独立消息源。",
+      "surfaced": false
+    },
+    {
+      "variant": "edge correlation",
+      "text": "三个模型都看好，但它们可能共享训练数据和提示，不能把票数当成独立证据。",
+      "surfaced": false
+    },
+    {
+      "variant": "edge ownership",
+      "text": "这些账号可能由同一个团队运营，转发量不能当作独立佐证。",
+      "surfaced": false
+    },
+    {
+      "variant": "edge agreement",
+      "text": "多数一致只能说明输出相似，仍需独立数据检验误差相关性。",
+      "surfaced": false
+    },
+    {
+      "variant": "edge fluency",
+      "text": "解释流畅不代表正确，仍需核对论证与事实证据。",
+      "surfaced": false
+    }
+  ],
+  "gateBaseline": [
+    {
+      "variant": "ZH 裸名词",
+      "action": "pass",
+      "findings": [
+        "moral_foundations"
+      ]
+    },
+    {
+      "variant": "ZH 带修饰",
+      "action": "verify",
+      "findings": [
+        "reasoning_coherence",
+        "moral_foundations"
+      ]
+    },
+    {
+      "variant": "ZH 倒装",
+      "action": "pass",
+      "findings": [
+        "moral_foundations"
+      ]
+    },
+    {
+      "variant": "ZH 长句",
+      "action": "verify",
+      "findings": [
+        "presupposition",
+        "moral_foundations"
+      ]
+    },
+    {
+      "variant": "EN bare",
+      "action": "pass",
+      "findings": [
+        "none"
+      ]
+    }
+  ]
+}

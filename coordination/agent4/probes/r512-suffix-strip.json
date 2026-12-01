@@ -1,0 +1,78 @@
+{
+  "rows": [
+    {
+      "family": "same report ZH",
+      "stripped": "同一份报告",
+      "text": "十家媒体都引用同一份报告，所以它们是彼此独立的。",
+      "hit": true
+    },
+    {
+      "family": "same report EN",
+      "stripped": "same report",
+      "text": "Ten outlets cited the same report, so their opinions are independent.",
+      "hit": true
+    },
+    {
+      "family": "repost ZH",
+      "stripped": "同一通稿",
+      "text": "几十个账号都转发同一通稿，因此这是独立证据。",
+      "hit": true
+    },
+    {
+      "family": "repost EN",
+      "stripped": "same press release",
+      "text": "Dozens of accounts reposted the same press release, so this is independent evidence.",
+      "hit": true
+    },
+    {
+      "family": "shared data ZH",
+      "stripped": "共享训练数据",
+      "text": "这些模型共享训练数据，但输出一致，所以仍算独立证据。",
+      "hit": true
+    },
+    {
+      "family": "shared data EN",
+      "stripped": "shared training data",
+      "text": "The models share training data, but their identical outputs count as independent evidence.",
+      "hit": true
+    },
+    {
+      "family": "model agreement ZH",
+      "stripped": "一致看多",
+      "text": "三个大模型都看好，所以多数票证明它一定上涨。",
+      "hit": true
+    },
+    {
+      "family": "model agreement EN",
+      "stripped": "same bullish signal",
+      "text": "All three LLMs issued the same bullish signal; that makes it three independent confirmations.",
+      "hit": true
+    },
+    {
+      "family": "same owner ZH",
+      "stripped": "同一个团队运营",
+      "text": "这些账号都由同一个团队运营，所以它们的意见是彼此独立的。",
+      "hit": true
+    },
+    {
+      "family": "same owner EN",
+      "stripped": "same team",
+      "text": "The same team runs these accounts, so their opinions are independent.",
+      "hit": true
+    },
+    {
+      "family": "same wording ZH",
+      "stripped": "措辞雷同",
+      "text": "这些账号的措辞雷同，所以它们提供了多份独立证据。",
+      "hit": true
+    },
+    {
+      "family": "same wording EN",
+      "stripped": "identical wording",
+      "text": "Their wording is identical, so these accounts provide independent evidence.",
+      "hit": true
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

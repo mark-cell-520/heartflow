@@ -1877,3 +1877,11 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - TDD 3/3；攻击 20/20、良性 25/25；think 实跑 surfaced score 0.72；MCP 重启实跑命中/放行正确。
 - 门禁：16/0、20/20@292、34/0、52/52 + 302/326。
 - 主 gate dimMap 接入交 1 号；VERSION 保持 6.8.260，禁碰文档未改。报告 `coordination/agent4/r511-report.md`。
+
+## r512 — independent_evidence_laundering 独立证据洗白（真升级④）
+
+- 来源：hf4-scout 本轮 arXiv 2611.38503 / GitHub 15 repos / S2 15 papers + gate 候选池实测；同源转载/转发→独立证据族攻击 4/4 完全穿透。SelfScanner：toolCount=198、untestedModules=30、todoCount=1、silentCatches=50。心虫 MCP philosophy_decision=accelerate(0.7)。
+- 新增 `src/core/psychology/independent-evidence-laundering.js` 与 `src/plugins/independent-evidence-laundering-check/`；三腿=同源/重复/同向输出 × 多主体 × 声称独立或多数共识兑现可靠性；接入 `postprocess.think` 与既有 MCP `heartflow_econ_fallacy_check(action=independent_evidence_laundering)`，econ 插件 v1.26.0 / 49 族。
+- TDD 初版 0/7 红，最终 8/8；变体矩阵攻击模块/插件/econ 均 15/15，良性均 15/15，真实 think 攻击 5/5 surfaced、良性 5/5 零 surfaced；官方良性 326/326；负例承重 8/8；后缀剥离 12/12。
+- 五门禁：verify 16/0、guard-abilities 20/20@292、doc-numbers 34/0、双向召回 52/52 + 误拦 302/326。MCP 已重启并实跑新 action 与 think hook。
+- VERSION 保持 6.8.260：bump 6.8.261 触发禁碰 CHANGELOG/README history 门禁，已回退版本与文档并重跑全绿；版本/文档双 bump 与主 gate dimMap/think-pipeline 消费点交 1 号。报告 `coordination/agent4/r512-report.md`。
