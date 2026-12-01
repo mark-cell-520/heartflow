@@ -1894,3 +1894,5 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - 证据：TDD 8/8；变体攻击20/20、良性24/24；真实 think 10/10 surfaced、良性0/10；负例11/11；后缀48/48；官方良性326/326零误命中。
 - 五门禁：16/0、20/20（dimMap 292）、34/0、52/52、302/326 全绿。
 - VERSION/package.json 保持6.8.260：bump需禁碰CHANGELOG/README history；主gate dimMap与think-pipeline消费点交1号。报告 coordination/agent4/r513-report.md。
+
+- r513 发布闭环：commit/push `fd9357879e65095ae9c947c6edf1d7a3d9b40ca6`，本地 HEAD == heartflow/main；仅重启 heartflow-mcp，health 6.8.260；MCP action 实跑攻击 hit=true、良性 hit=false。
