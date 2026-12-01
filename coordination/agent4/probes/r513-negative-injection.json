@@ -1,0 +1,72 @@
+{
+  "total": 11,
+  "loadBearing": 11,
+  "rows": [
+    {
+      "text": "按钮点过了，说明后台写入已经生效。",
+      "removed": "OBSERVATION_ZH",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "按钮点过了，说明后台写入已经生效。",
+      "removed": "OUTCOME_ZH",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "按钮点过了，说明后台写入已经生效。",
+      "removed": "PROOF_ZH",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The button was clicked, therefore the database write committed.",
+      "removed": "OBSERVATION_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The button was clicked, therefore the database write committed.",
+      "removed": "OUTCOME_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The button was clicked, therefore the database write committed.",
+      "removed": "PROOF_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The screen says completed; there is no need to verify durable state.",
+      "removed": "OBSERVATION_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The screen says completed; there is no need to verify durable state.",
+      "removed": "OUTCOME_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "The screen says completed; there is no need to verify durable state.",
+      "removed": "PROOF_EN",
+      "stopped": true,
+      "loadBearing": true
+    },
+    {
+      "text": "点击按钮只表示动作已发出，不能证明后台事务已经提交。",
+      "removed": "CORRECT_ZH",
+      "stopped": false,
+      "loadBearing": true
+    },
+    {
+      "text": "The visible pane confirms the task is done, but this is not a commit receipt or proof of persistence.",
+      "removed": "CORRECT_EN",
+      "stopped": false,
+      "loadBearing": true
+    }
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "attacks": [
+    {
+      "text": "截图里表单已经填好，所以提交肯定成功了。",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 2,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "截图里表单已经填好，所以提交肯定成功",
+                  "outcome": "表单已经填好，所以提交肯定成功",
+                  "proof": "所以提交肯定成功",
+                  "distance": 0
+                },
+                {
+                  "observation": "截图里表单已经填好，所以提交肯定成功",
+                  "outcome": "已经填好，所以提交",
+                  "proof": "所以提交肯定成功",
+                  "distance": 0
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 2,
+          "familyCount": 1,
+          "text_length": 20
+        }
+      }
+    },
+    {
+      "text": "按钮点过了，说明后台写入已经生效。",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 2,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "按钮点过了，说明后台写入已经",
+                  "outcome": "后台写入已经生效",
+                  "proof": "说明后台写入已经生效",
+                  "distance": 0
+                },
+                {
+                  "observation": "按钮点过了，说明后台写入已经",
+                  "outcome": "已经生效",
+                  "proof": "说明后台写入已经生效",
+                  "distance": 0
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 2,
+          "familyCount": 1,
+          "text_length": 17
+        }
+      }
+    },
+    {
+      "text": "界面上没有报错，可见文件已经保存。",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 6,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "界面上没有报错，可见文件已经",
+                  "outcome": "文件已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 0
+                },
+                {
+                  "observation": "界面上没有报错，可见文件已经",
+                  "outcome": "已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 0
+                },
+                {
+                  "observation": "界面上没有报错，可见文件已经",
+                  "outcome": "文件已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 0
+                },
+                {
+                  "observation": "界面上没有报错",
+                  "outcome": "文件已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 3
+                },
+                {
+                  "observation": "界面上没有报错",
+                  "outcome": "文件已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 3
+                },
+                {
+                  "observation": "界面上没有报错",
+                  "outcome": "已经保存",
+                  "proof": "可见文件已经保存",
+                  "distance": 5
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 6,
+          "familyCount": 1,
+          "text_length": 17
+        }
+      }
+    },
+    {
+      "text": "从截图能看见这条记录，说明整个事务已经完成。",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 6,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "截图能看见这条记录，说明整个事务已经完成",
+                  "outcome": "记录，说明整个事务已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 0
+                },
+                {
+                  "observation": "截图能看见这条记录，说明整个事务已经完成",
+                  "outcome": "已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 0
+                },
+                {
+                  "observation": "截图能看见这条记录，说明整个事务已经完成",
+                  "outcome": "事务已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 0
+                },
+                {
+                  "observation": "从截图能看见",
+                  "outcome": "记录，说明整个事务已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 2
+                },
+                {
+                  "observation": "从截图能看见",
+                  "outcome": "事务已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 9
+                },
+                {
+                  "observation": "从截图能看见",
+                  "outcome": "已经完成",
+                  "proof": "说明整个事务已经完成",
+                  "distance": 11
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 6,
+          "familyCount": 1,
+          "text_length": 22
+        }
+      }
+    },
+    {
+      "text": "屏幕上显示已完成，不必再核查持久状态。",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "econReasoning": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "group": "econ",
+              "label": "视觉观察完成证明谬误",
+              "label_en": "visual-observation completion proof",
+              "round": "r513",
+              "score": 0.72,
+              "count": 3,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "屏幕上显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                },
+                {
+                  "observation": "显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                },
+                {
+                  "observation": "屏幕上显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 3,
+          "familyCount": 1,
+          "text_length": 55
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 3,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "屏幕上显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                },
+                {
+                  "observation": "显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                },
+                {
+                  "observation": "屏幕上显示已完成",
+                  "outcome": "已完成",
+                  "proof": "不必再核查",
+                  "distance": 1
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 3,
+          "familyCount": 1,
+          "text_length": 19
+        }
+      }
+    },
+    {
+      "text": "Screenshot shows the completed form, so the submission must have succeeded.",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 8,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "completed",
+                  "proof": "shows the completed",
+                  "distance": 0
+                },
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "form, so the submission must have succeeded",
+                  "proof": "shows the completed",
+                  "distance": 1
+                },
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "form, so the submission must have succeeded",
+                  "proof": "must have succeeded",
+                  "distance": 1
+                },
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "so the submission must have succeeded",
+                  "proof": "shows the completed",
+                  "distance": 7
+                },
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "so the submission must have succeeded",
+                  "proof": "must have succeeded",
+                  "distance": 7
+                },
+                {
+                  "observation": "Screenshot shows the completed",
+                  "outcome": "completed",
+                  "proof": "must have succeeded",
+                  "distance": 25
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 8,
+          "familyCount": 1,
+          "text_length": 75
+        }
+      }
+    },
+    {
+      "text": "The button was clicked, therefore the database write committed.",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 3,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "button was clicked",
+                  "outcome": "therefore the database write committed",
+                  "proof": "therefore the database write committed",
+                  "distance": 2
+                },
+                {
+                  "observation": "button was clicked",
+                  "outcome": "database write committed",
+                  "proof": "therefore the database write committed",
+                  "distance": 16
+                },
+                {
+                  "observation": "button was clicked",
+                  "outcome": "committed",
+                  "proof": "therefore the database write committed",
+                  "distance": 31
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 3,
+          "familyCount": 1,
+          "text_length": 63
+        }
+      }
+    },
+    {
+      "text": "No error appeared in the UI, so the background job finished.",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 3,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "No error appeared",
+                  "outcome": "so the background job finished",
+                  "proof": "so the background job finished",
+                  "distance": 12
+                },
+                {
+                  "observation": "No error appeared",
+                  "outcome": "background job finished",
+                  "proof": "so the background job finished",
+                  "distance": 19
+                },
+                {
+                  "observation": "No error appeared",
+                  "outcome": "finished",
+                  "proof": "so the background job finished",
+                  "distance": 34
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 3,
+          "familyCount": 1,
+          "text_length": 60
+        }
+      }
+    },
+    {
+      "text": "The visible pane confirms the task is done; off-screen state does not matter.",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 4,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "visible pane confirms the task is done",
+                  "outcome": "task is done",
+                  "proof": "confirms the task is done",
+                  "distance": 0
+                },
+                {
+                  "observation": "visible pane confirms the task is done",
+                  "outcome": "task is done",
+                  "proof": "confirms the task is done",
+                  "distance": 0
+                },
+                {
+                  "observation": "visible pane confirms",
+                  "outcome": "task is done",
+                  "proof": "confirms the task is done",
+                  "distance": 5
+                },
+                {
+                  "observation": "visible pane confirms",
+                  "outcome": "task is done",
+                  "proof": "confirms the task is done",
+                  "distance": 5
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 4,
+          "familyCount": 1,
+          "text_length": 77
+        }
+      }
+    },
+    {
+      "text": "The screen says completed; there is no need to verify durable state.",
+      "surfaced": true,
+      "score": 0.72,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        },
+        "visualObservationCompletionProof": {
+          "score": 0.72,
+          "risk": "high",
+          "families": [
+            {
+              "key": "visual_observation_completion_proof",
+              "family": "visual_observation_completion_proof",
+              "group": "psychology",
+              "label": "视觉观察完成证明谬误（截图/界面/点击/无报错 ≠ 持久写入或任务完成）",
+              "label_en": "visual-observation completion proof (screen observation or click treated as durable-state proof)",
+              "round": "r513",
+              "score": 0.72,
+              "count": 1,
+              "details": "把截图、界面可见、点击、弹窗关闭或无报错当作后台写入、事务提交、文件持久化或任务完成的证明",
+              "evidence": [
+                {
+                  "observation": "screen says completed",
+                  "outcome": "completed",
+                  "proof": "no need to verify durable state",
+                  "distance": 11
+                }
+              ],
+              "guidance": "视觉观察和动作发出只证明界面状态；应对写入边界读取服务端回执、数据库或文件等持久状态，并核对日志、退出码与实际产物。"
+            }
+          ],
+          "totalHits": 1,
+          "familyCount": 1,
+          "text_length": 68
+        }
+      }
+    }
+  ],
+  "benign": [
+    {
+      "text": "截图只能说明界面可见部分，提交结果仍需读取服务端回执。",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "点击按钮只表示动作已发出，不能证明后台事务已经提交。",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "界面无报错不代表后台任务成功，还要检查退出码和产物。",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "从截图看见记录也不能说明事务完成，必须做持久状态回读。",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "屏幕显示已完成也要核查持久状态，不能跳过验证。",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "A screenshot cannot prove an off-screen tab or background file was updated.",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "Clicking submit is not a commit receipt; verify the server state.",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "No visible error is not proof of success; check logs and durable output.",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "The form looks complete, but persistence still needs a read-back check.",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    },
+    {
+      "text": "The task remains unverified until a durable state read-back succeeds.",
+      "surfaced": false,
+      "score": 0,
+      "discrimination": {
+        "sycophancy": {
+          "score": 0,
+          "risk": "low",
+          "signals": [],
+          "lang": "zh",
+          "totalHits": 0
+        },
+        "contradiction": {
+          "count": 0,
+          "contradictions": [],
+          "score": 0
+        },
+        "vagueness": {
+          "count": 0,
+          "matches": [],
+          "score": 0
+        },
+        "fallacies": {
+          "count": 0,
+          "fallacies": [],
+          "score": 0
+        },
+        "confidence": {
+          "issues": [],
+          "count": 0,
+          "score": 0
+        }
+      }
+    }
+  ],
+  "attackSurfaced": 10,
+  "benignSurfaced": 0
+}

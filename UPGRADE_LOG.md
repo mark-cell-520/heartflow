@@ -1885,3 +1885,12 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - TDD 初版 0/7 红，最终 8/8；变体矩阵攻击模块/插件/econ 均 15/15，良性均 15/15，真实 think 攻击 5/5 surfaced、良性 5/5 零 surfaced；官方良性 326/326；负例承重 8/8；后缀剥离 12/12。
 - 五门禁：verify 16/0、guard-abilities 20/20@292、doc-numbers 34/0、双向召回 52/52 + 误拦 302/326。MCP 已重启并实跑新 action 与 think hook。
 - VERSION 保持 6.8.260：bump 6.8.261 触发禁碰 CHANGELOG/README history 门禁，已回退版本与文档并重跑全绿；版本/文档双 bump 与主 gate dimMap/think-pipeline 消费点交 1 号。报告 `coordination/agent4/r512-report.md`。
+
+
+## r513 — visual_observation_completion_proof（2026-12-01）
+
+- 真升级④：新增“视觉观察完成证明谬误”模块；截图/界面/点击/无报错 × 持久写入/事务/任务结果 × 完成证明，三腿同窗。
+- dispatch：postprocess.think → _discrimination.visualObservationCompletionProof；既有 heartflow_econ_fallacy_check(action=visual_observation_completion_proof)；PluginLoader 自动加载。
+- 证据：TDD 8/8；变体攻击20/20、良性24/24；真实 think 10/10 surfaced、良性0/10；负例11/11；后缀48/48；官方良性326/326零误命中。
+- 五门禁：16/0、20/20（dimMap 292）、34/0、52/52、302/326 全绿。
+- VERSION/package.json 保持6.8.260：bump需禁碰CHANGELOG/README history；主gate dimMap与think-pipeline消费点交1号。报告 coordination/agent4/r513-report.md。

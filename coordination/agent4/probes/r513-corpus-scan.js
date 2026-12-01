@@ -1,0 +1,12 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const detector = require(path.resolve(__dirname, '../../../src/core/psychology/visual-observation-completion-proof.js'));
+const source = fs.readFileSync(path.resolve(__dirname, '../../../scripts/bidirectional-guard.js'), 'utf8');
+const matches = [...source.matchAll(/(['"`])([^'"`\n]{8,500})\1/g)].map(m => m[2]);
+const unique = [...new Set(matches)].filter(t => !/[.*+?^${}()|[\]\\]/.test(t));
+const hits = unique.map(text => ({ text, result: detector.detectVisualObservationCompletionProof(text) })).filter(r => r.result.hit);
+const report = { scanned: unique.length, hits: hits.length, rows: hits };
+fs.writeFileSync(path.resolve(__dirname, 'r513-corpus-scan.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify({ scanned: unique.length, hits: hits.length, rows: hits.slice(0, 30) }, null, 2));
+process.exitCode = hits.length ? 1 : 0;
