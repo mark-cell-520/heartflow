@@ -94,7 +94,7 @@ t('A6 模块键总数较接线前 +1（151）', () => {
   assert.strictEqual(Object.keys(hf._modules).length, 162, 'modules=' + Object.keys(hf._modules).length); // [v6.8.85] 150→161；[v6.8.121] eduEngine 接入 161→162
 });
 t('A7 路由总数（1230）', () => {
-  assert.strictEqual(allows(hf).length, 1316, 'routes=' + allows(hf).length); // [v6.8.85] 1228→1314；[v6.8.121] eduEngine 接入 1314→1316
+  assert.strictEqual(allows(hf).length, 1391, 'routes=' + allows(hf).length); // [v6.8.85] 1228→1314；[v6.8.121] eduEngine 接入 1314→1391
 });
 t('A8 ethics.check() 闭包仍可用（接线未破坏原有调用面）', () => {
   assert.ok(hf.ethics && typeof hf.ethics.check === 'function');

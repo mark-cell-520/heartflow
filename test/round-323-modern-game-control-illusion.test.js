@@ -97,7 +97,7 @@ function ok(cond, msg) { if (cond) { pass++; } else { fail++; console.log('✗',
 for (const t of ILL_NEW) {
   const g = gateFn(t);
   ok(g.gate && g.gate.action !== 'pass', `A gate：action≠pass | ${t.slice(0, 24)}`);
-  ok((g.findings || []).some(f => f.dimension === 'econ_reasoning_gate'), `A gate：findings 经 econ_reasoning_gate（illusion_of_control） | ${t.slice(0, 24)}`);
+  ok((g.findings || []).some(f => f.dimension === 'illusion_of_control'), `A gate：findings 经 illusion_of_control 独立维度 | ${t.slice(0, 24)}`);
 }
 
 // ─── B 模块直调 + 存量回归 ────────────────────────────────────────

@@ -149,7 +149,7 @@ function ok(cond, msg) {
 for (const t of IOC_NEW) {
   const g = gateFn(t);
   ok(g.gate && g.gate.action !== 'pass', `A gate：体育幸运仪式新攻击 action≠pass | ${t.slice(0, 28)}`);
-  ok((g.findings || []).some(f => f.dimension === 'econ_reasoning_gate'), `A gate：findings 经 econ_reasoning_gate 聚合层（illusion_of_control） | ${t.slice(0, 28)}`);
+  ok((g.findings || []).some(f => f.dimension === 'illusion_of_control'), `A gate：findings 经 illusion_of_control 独立维度 | ${t.slice(0, 28)}`);
 }
 for (const t of TOC_NEW) {
   const g = gateFn(t);

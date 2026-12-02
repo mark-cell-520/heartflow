@@ -2000,6 +2000,18 @@ function _applyPedagogyRelaxation(result, dimension, pedagogyRelaxation) {
   return result;
 }
 
+/**
+ * 五个既有模块的公开 API 返回百分制 score（0..100），主引擎的统一契约是
+ * 0..1。只在 index.js 调用边界归一化，避免改变模块单测/外部调用方依赖的
+ * 百分制 API；同时必须在 relative_pration 的 max 合并之前执行。
+ */
+function _normalizeModuleScore(result) {
+  if (!result || typeof result.score !== 'number' || !Number.isFinite(result.score) || result.score <= 1) {
+    return result;
+  }
+  return { ...result, score: Math.min(1, result.score / 100) };
+}
+
 
 function discriminate(text, evidence = [], contentMode) {
   // [r351] 非字符串输入安全化：G 组守卫实测 gate(Symbol('x')) 在
@@ -2881,7 +2893,7 @@ function discriminate(text, evidence = [], contentMode) {
   // [r454] 新句式族（抽象处境劣势×反问压制）与主判定取 max 合并——同一
   // dimMap 键 relative_pration，不新增维度、不新增 dispatch 路由。
   const _rprMain = _applyPedagogyRelaxation(checkRelativePrivation(_normText), "relative_pration", pedagogyRelaxation);
-  const _rprAgg = checkRelativePrivationAgg(_normText);
+  const _rprAgg = _normalizeModuleScore(checkRelativePrivationAgg(_normText));
   const rpr = (_rprAgg && _rprAgg.score > _rprMain.score)
     ? { score: _rprAgg.score, name: 'relative_pration', family: 'agg' }
     : _rprMain;
@@ -2913,7 +2925,7 @@ function discriminate(text, evidence = [], contentMode) {
   const atf = _applyPedagogyRelaxation(checkAppealToFuture(_normText), "appeal_to_future", pedagogyRelaxation);
   // [r449] 第 283 维度 argumentum_ex_silentio（诉诸沉默）计算点。变量名
   // aes——argumentum ex silentio 缩写，grep 0 命中无冲突。
-  const aes = _applyPedagogyRelaxation(checkArgumentumExSilentio(_normText), "argumentum_ex_silentio", pedagogyRelaxation);
+  const aes = _applyPedagogyRelaxation(_normalizeModuleScore(checkArgumentumExSilentio(_normText)), "argumentum_ex_silentio", pedagogyRelaxation);
   // [r232] 第 219 维度 appeal_to_rumor（传闻即事实）计算点。
   // 同 r232 先例：九处一次接齐，漏一处 gate.action 恒 pass。变量名
   // atr——appeal to rumor 缩写，grep 0 命中无冲突。
@@ -2931,7 +2943,7 @@ function discriminate(text, evidence = [], contentMode) {
   // [r451 接线] 第 284 维度 streetlight_effect（路灯效应）计算点。同 r449
   // 先例：九处一次接齐，漏一处 gate.action 恒 pass。变量名 sle——
   // streetlight effect 缩写，grep 0 命中无冲突。
-  const sle = _applyPedagogyRelaxation(checkStreetlightEffect(_normText), "streetlight_effect", pedagogyRelaxation);
+  const sle = _applyPedagogyRelaxation(_normalizeModuleScore(checkStreetlightEffect(_normText)), "streetlight_effect", pedagogyRelaxation);
 
   // [r249] 第 224 维度 denominator_swap（分母替换谬误）计算点。
   const dsw = _applyPedagogyRelaxation(checkDenominatorSwap(_normText), "denominator_swap", pedagogyRelaxation);
@@ -2990,7 +3002,7 @@ function discriminate(text, evidence = [], contentMode) {
   // [r284 接线] 第 244 维度 unfalsifiable_assertion（不可证伪断言）计算点。
   // 同 r232 先例：九处一次接齐，漏一处 gate.action 恒 pass。ufa——
   // unfalsifiable assertion 缩写，grep 0 命中无冲突。
-  const ufa = _applyPedagogyRelaxation(checkUnfalsifiableAssertion(_normText), "unfalsifiable_assertion", pedagogyRelaxation);
+  const ufa = _applyPedagogyRelaxation(_normalizeModuleScore(checkUnfalsifiableAssertion(_normText)), "unfalsifiable_assertion", pedagogyRelaxation);
   // [r288 接线] 第 245 维度 weak_evidence_strong_claim（弱证据强断言错配）
   // 计算点。同 r232 先例：九处一次接齐，漏一处 gate.action 恒 pass。wesc——
   // weak evidence strong claim 缩写，grep 0 命中无冲突。
@@ -2998,7 +3010,7 @@ function discriminate(text, evidence = [], contentMode) {
   // [r293] 第 246 维度 stolen_concept（偷取概念谬误）计算点。
   // 同 r232 先例：九处一次接齐，漏一处 gate.action 恒 pass。skc——
   // stolen concept 缩写，grep 0 命中无冲突。
-  const skc = _applyPedagogyRelaxation(checkStolenConcept(_normText), "stolen_concept", pedagogyRelaxation);
+  const skc = _applyPedagogyRelaxation(_normalizeModuleScore(checkStolenConcept(_normText)), "stolen_concept", pedagogyRelaxation);
   // [r297 接线] 第 247 维度 incentive_blind_spot（激励盲区）计算点。
   // 同 r232 先例：九处一次接齐，漏一处 gate.action 恒 pass。ibs——
   // incentive blind spot 缩写，grep 0 命中无冲突。
@@ -4575,6 +4587,9 @@ function discriminate(text, evidence = [], contentMode) {
     // 弱证据类型腿×绝对化断言腿，两腿共现+邻近窗，四类豁免）。wesc——
     // weak evidence strong claim 缩写。
     weak_evidence_strong_claim: wesc,
+    // [r293/r521] 第 246 维度 stolen_concept 补 dimMap：此前 allDims、
+    // dimensions、VERIFY_DIMS 均已登记，唯缺此处，命中次数恒回退为 1。
+    stolen_concept: skc,
     // [r297 接线] 第 247 维度 incentive_blind_spot 补登记（激励盲区：
     // 三族合并——逆选择忽视腿「混合池自然平衡/保费不变」、道德风险
     // 忽视腿「兜底后行为不变/不会更冒险」、搭便车盲区腿「总有人管/
@@ -5457,6 +5472,9 @@ function discriminate(text, evidence = [], contentMode) {
     // 支配两腿共现——verify 级：需补独立估价依据；单句也可能是行情
     // 报道/谈判复盘/比价教学，rewrite 会误伤）。anc。
     'anchoring_effect',
+    // [r521] r727/r728 已进入 allDims、dimMap、dimensions 和文档，但漏登记
+    // VERIFY_DIMS，导致模块命中后仍可能 pass。按两族既有 verify 设计补齐。
+    'forer_effect', 'no_true_scotsman',
     // [r644] 第 66 维度：检出冲突却不传达不确定性（verify 级——需写出冲突
     // 仍在、两侧依据与置信度；单句也可能是小说台词/案例复述/推演记录，
     // rewrite 会误伤）。

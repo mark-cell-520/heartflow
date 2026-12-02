@@ -56,6 +56,7 @@ data/.mcp_token_plain
 data/.run-all.lock       # [r645] 全量回归单例锁，运行时状态不入库
 # 例外之外：upgrade-engine.js 的 flock 锁文件永不入库
 data/.upgrade.lock
+data/.auto-upgrade-hourly.flock # [r522] 全程 flock 运行期文件，不得参与脏工作区判定
 data/audit/
 data/code-graph.json
 data/erasure-log.json

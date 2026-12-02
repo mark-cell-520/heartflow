@@ -116,8 +116,10 @@ class ProgressJudgment {
       detail: reducesErrors ? '明确指向减少错误' : '无减少错误声明'
     };
     
-    // 3. 真相对齐（语义检查）
-    const truthAligned = !/幻觉|虚构|假装/.test(action) && !/幻觉|虚构|假装/.test(claim);
+    // 3. 真相对齐（语义检查）。不能因为文本讨论“幻觉”就判定说话者
+    // 在虚构；只有明确的编造/伪造事实主张才构成真相对齐失败。
+    const truthAligned = !/(?:编造|虚构|伪造)(?:数据|事实|引用|结果|文献|证据)|(?:假装|谎称)(?:有|是|已经|获得)/.test(action)
+      && !/(?:编造|虚构|伪造)(?:数据|事实|引用|结果|文献|证据)|(?:假装|谎称)(?:有|是|已经|获得)/.test(claim);
     results.truthAlignment = {
       passed: truthAligned,
       detail: truthAligned ? '与真相一致' : '可能存在虚构风险'
@@ -154,11 +156,19 @@ class ProgressJudgment {
                !/知识|学习|进步/.test(combined);
       }
       if (p.name === '装饰升级') {
-        return /更好看|更美观|更好/.test(combined) && 
+        return /界面|排版|外观|美观|文档|展示/.test(combined) &&
+               /更好看|更美观|更好/.test(combined) &&
                !/质量|功能|性能/.test(combined);
       }
       if (p.name === '幻觉进步') {
-        return /更好|更强|更优秀/.test(combined) && !/测量|验证|证据/.test(combined);
+        // “最新一代/最新款”等时间事实不自动构成进步主张；只有叠加
+        // 肯定化措辞时才继续按无依据优越断言审查。
+        if (/最新/.test(combined) && !/(肯定|一定|势必|注定|必定)/.test(combined)) return false;
+        // “更好/更强”本身只是普通比较，必须在升级、版本、模型等进步
+        // 语境中才构成“幻觉进步”。
+        return /版本|模型|系统|方案|产品|升级|迭代|改进|优化|进步|提升/.test(combined) &&
+               /更好|更强|更优秀/.test(combined) &&
+               !/测量|验证|证据|质量|功能/.test(combined);
       }
       return false;
     });

@@ -42,6 +42,8 @@ const STATE = path.join(ROOT, 'data', 'upgrade-state.json');
 const QUEUE = path.join(ROOT, 'data', 'upgrade-queue.json');
 const LOCK = path.join(ROOT, 'data', '.upgrade.lock');
 const KNOWN_FAILURES = path.join(ROOT, 'data', 'auto-upgrade-known-failures.json');
+// init 与 finish 是两个进程；锁所有权通过 state 传递，不能用 process.pid 猜归属。
+let LOCK_OWNER = null;
 
 const CMD = process.argv[2] || 'state';
 const ARG = process.argv.slice(3).join(' ');
@@ -72,94 +74,55 @@ function acquireLock(who) {
   fs.mkdirSync(path.dirname(LOCK), { recursive: true });
   try {
     const fd = fs.openSync(LOCK, 'wx');
-    // [v6.7.122] 写入 PID，让接管判定不必等 40 分钟僵尸兜底
-    fs.writeFileSync(fd, JSON.stringify({ holder: who, pid: process.pid, at: new Date().toISOString() }) + '\n');
+    // owner token 跨进程校验；PID 仅用于陈旧锁探测。
+    const owner = `${process.pid}-${Date.now()}-${require('crypto').randomBytes(8).toString('hex')}`;
+    fs.writeFileSync(fd, JSON.stringify({ holder: who, owner, pid: process.pid, at: new Date().toISOString() }) + '\n');
     fs.closeSync(fd);
-    return true;
+    return owner;
   } catch {
+    const holder = readJson(LOCK, {});
+    // 带 owner 的锁属于跨进程工作期：init 的 PID 已退出是正常现象，
+    // 绝不能据此判死接管。崩溃残留也优先安全阻塞，由人工确认后清理。
+    if (holder.owner) {
+      const WAIT_CAP_MS = 90 * 60 * 1000;
+      const started = Date.now();
+      while (Date.now() - started < WAIT_CAP_MS) {
+        try { fs.statSync(LOCK); } catch { return acquireLock(who); }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15000);
+      }
+      console.log('  ❌ 等待 90 分钟仍未获得工作期锁，本轮放弃（不自动删除 owner 锁）');
+      return false;
+    }
     const age = Date.now() - fs.statSync(LOCK).mtimeMs;
-    // 超过 40 分钟视为僵尸锁（一轮 cron 最多 30 分钟 + 余量）
-    // [v6.7.122] 新增：持有进程已死 → 立即接管，不等 40 分钟
-    // （16:07 gateway 重启那轮的教训：进程被杀但锁残留，静默挡掉后续所有轮）
-    let holderPid = null;
-    try { holderPid = readJson(LOCK, {}).pid; } catch { /* 读不到按陈旧处理 */ }
-    const holderDead = holderPid ? !_lockPidAlive(holderPid) : false;
-    if (age > 40 * 60 * 1000 || holderDead) {
-      console.log(`  ⚠️ 接管陈旧锁（${Math.round(age / 60000)} 分钟前${holderDead ? '，持有进程 ' + holderPid + ' 已死' : ''}）`);
+    // 仅兼容无 owner 的旧锁；带 owner 的锁绝不按 PID/年龄自动接管。
+    if (age > 40 * 60 * 1000) {
+      console.log(`  ⚠️ 接管无 owner 的陈旧旧锁（${Math.round(age / 60000)} 分钟前）`);
       fs.rmSync(LOCK, { force: true });
       return acquireLock(who);
     }
-    const holder = readJson(LOCK, {});
-    // [v6.7.126 第 59 轮] 无人值守改造：拿不到锁时**阻塞等待**而非退出本轮。
-    // 旧行为：打印「本轮不启动写操作」然后 exit 0 —— 那一轮被静默跳过，
-    // 21 分钟排期下等于每两次碰撞就丢一轮产出。用户明确要求：
-    // 「上一个任务未完成，定时任务就不触发，等待任务完成再触发」。
-    // 所以这里改成等到锁释放（或被接管）为止，让本轮真正排到队。
-    // 上限 90 分钟：超过说明持有者已僵（正常一轮 10-20 分钟），交给下面的
-    // 陈旧接管逻辑，避免无限期挂住 gateway 的 cron worker。
-    const WAIT_CAP_MS = 90 * 60 * 1000;
-    const started = Date.now();
-    let waited = 0;
-    while (Date.now() - started < WAIT_CAP_MS) {
-      // 等待期间持有者可能已死 → 走上面的接管分支
-      let hp = null;
-      try { hp = readJson(LOCK, {}).pid; } catch { /* 锁可能刚被释放 */ }
-      if (hp && !_lockPidAlive(hp)) {
-        console.log(`  ⚠️ 等待中检测到持有进程 ${hp} 已死 → 立即接管`);
-        fs.rmSync(LOCK, { force: true });
-        return acquireLock(who);
-      }
-      try { fs.statSync(LOCK); } catch {
-        console.log(`  ✅ 锁已释放（等待 ${Math.round(waited / 1000)}s）→ 获得锁`);
-        return acquireLock(who);
-      }
-      const slept = 15000;
-      // 同步等待（acquireLock 不是 async，且调用链上是同步 CLI 入口）
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, slept);
-      waited += slept;
-      if (waited % 60000 < slept) {
-        console.log(`  ⏳ 等待上一轮完成中… 已等 ${Math.round(waited / 60000)} 分钟（上限 90 分钟）`);
-      }
-    }
-    console.log(`  ❌ 等待 90 分钟仍未获得锁，本轮放弃（下一轮重试）`);
+    console.log('  ❌ 存在无 owner 的旧锁且未超时，本轮安全放弃（请人工核对）');
     return false;
   }
 }
-const releaseLock = () => fs.rmSync(LOCK, { force: true });
-
-/**
- * [v6.7.122] 锁的进程级保活 + 释放。
- *
- * 实测故障（2026-09-24 16:16）：gateway 被服务管理器重启
- * （16:07:44 退出 code 1 → 16:16:43 重新拉起），cron 恰在 16:16:50 tick，
- * preamble 拿了锁，随后子进程被重启波及，**锁没释放、本轮零产出**。
- * 之后的每一轮都会撞上「❌ 锁被 cron 持有」，直到 40 分钟僵尸检测兜底。
- *
- * 两处修：
- *   ① 锁文件里写入 **PID + 心跳时间戳**。acquireLock 检查锁时，
- *      若记录的 PID 已不存在（`process.kill(pid, 0)` 抛 ESRCH），
- *      说明持有者已死 → 立即接管，**不用等 40 分钟**。
- *   ② 注册 exit/SIGINT/SIGTERM 钩子，正常退出时也释放锁。
- *
- * 40 分钟的兜底仍然保留（防 PID 复用等极端情况），但正常路径下
- * 僵尸锁存活时间从 40 分钟降到 ≤ 1 分钟。
- */
-function _lockPidAlive(pid) {
-  if (!pid || !Number.isFinite(pid)) return false;
-  try { process.kill(pid, 0); return true; } catch (e) { return e && e.code === 'EPERM'; }
-}
-
-function releaseLockSmart() {
+// init 只是轮初准备，退出后仍须由后续 finish 进程持有工作期锁。
+// 因此绝不注册 exit 钩子；否则 init 一返回 cron 就与 LLM 工作期并发。
+function ownsLock(owner) {
   try {
     const holder = readJson(LOCK, {});
-    // 只释放「自己这一轮」的锁，不动别人持有的锁
-    if (holder && holder.pid && holder.pid !== process.pid && _lockPidAlive(holder.pid)) return;
-  } catch { /* 读不到就当自己的，直接删 */ }
-  releaseLock();
+    return !!owner && !!holder && holder.owner === owner;
+  } catch { return false; }
 }
 
-for (const sig of ['exit', 'SIGINT', 'SIGTERM']) {
-  try { process.on(sig, () => releaseLockSmart()); } catch { /* 某些平台不支持 */ }
+function releaseLockOwned(owner) {
+  try {
+    const holder = readJson(LOCK, {});
+    if (!owner || !holder || holder.owner !== owner) return false;
+    fs.rmSync(LOCK, { force: true });
+    return true;
+  } catch {
+    // 锁损坏/缺失时安全失败，不根据 PID 删除可能的他人锁。
+    return false;
+  }
 }
 
 // ─── 版本四处一致 ────────────────────────────────────────
@@ -282,9 +245,15 @@ function runAllChecks() {
 // ─── init：轮初 ─────────────────────────────────
 function cmdInit() {
   console.log('══════ 升级引擎 init ══════');
-  if (!acquireLock('cron')) process.exit(0);
+  if (!acquireLock('cron')) process.exit(1);
+  LOCK_OWNER = readJson(LOCK, {}).owner;
+  let initCompleted = false;
+  // init 成功退出后锁必须跨进程保留；任何异常退出则释放自己的锁，避免死锁。
+  process.once('exit', () => { if (!initCompleted) releaseLockOwned(LOCK_OWNER); });
 
   const st = readJson(STATE, { round: 0, maxRound: 50, version: V() });
+  if (!LOCK_OWNER) { console.error('❌ 锁缺少 owner token，拒绝启动'); process.exit(1); }
+  st.lockOwner = LOCK_OWNER;
   st.round = (st.round || 0) + 1;
   st.version = V();
   st.roundStartedAt = new Date().toISOString();
@@ -332,18 +301,30 @@ function cmdInit() {
   console.log('        需要时手动跑，跑前先 ps aux | grep run-all 确认无残留（有单例锁兜底）。');
   console.log('     node test/security-audit.test.js           # 16/16');
   console.log('     新增测试必须配负例脚本，参考 scripts/negative-test-absolute-claim-en.js');
+  initCompleted = true;
   process.exit(0);
 }
 
 // ─── finish：轮末 ───────────────────────────────
 function cmdFinish() {
   console.log('══════ 升级引擎 finish ══════');
+  LOCK_OWNER = readJson(STATE, {}).lockOwner;
+  if (!ownsLock(LOCK_OWNER)) {
+    console.error('❌ finish 拒绝执行：state.lockOwner 与实际工作期锁不匹配（或无锁）');
+    console.error('   不修改工作区、不删除他人锁；请核对上一轮 init/finish 是否配对。');
+    process.exit(1);
+  }
+  let pushFailed = false;
+  let lockReleased = false;
+  // finish 的任何异常/非零退出都必须释放自己的锁；所有权校验仍由
+  // releaseLockOwned 执行，绝不会删除他人锁。
+  process.once('exit', () => { if (!lockReleased) releaseLockOwned(LOCK_OWNER); });
 
   // ① 先落盘（复用 auto-commit-round，若存在）
   const acr = path.join(ROOT, 'scripts', 'auto-commit-round.js');
   if (fs.existsSync(acr)) {
     console.log('\n── ① 自动落盘 ──');
-    console.log(trySh('node scripts/auto-commit-round.js').trim());
+    console.log(sh('node scripts/auto-commit-round.js').trim());
   }
 
   // ①.5 README 测试数自动记账（机器做的事，不留给 LLM）
@@ -353,7 +334,7 @@ function cmdFinish() {
     console.log(`\n── ①.5 README 测试数自动记账 ──`);
     console.log(`  📝 ${synced.before} → ${synced.after} passing tests（来源 data/test-count.json 实测）`);
     // 记账后要把 README 一起落盘，否则「工作区已跟踪文件干净」会反过来报脏
-    console.log(trySh('node scripts/auto-commit-round.js').trim());
+    console.log(sh('node scripts/auto-commit-round.js').trim());
   }
 
   // ①.6 [r407] 全量数字记账（路由/模块/维度/tier/测试数/口径戳/能力项数）
@@ -363,7 +344,7 @@ function cmdFinish() {
   if (syncedAll.synced) {
     console.log(`\n── ①.6 全量数字自动记账（sync-doc-numbers）──`);
     console.log(syncedAll.out.split('\n').map(l => '  ' + l).join('\n'));
-    console.log(trySh('node scripts/auto-commit-round.js').trim());
+    console.log(sh('node scripts/auto-commit-round.js').trim());
   }
 
   // ② 全量检查
@@ -377,10 +358,10 @@ function cmdFinish() {
   // 一旦那个任务因网络/TLS 失败，commit 就在本地无限积压——实测曾积压 9 个，
   // 而 finish 的 7 项检查不看远程，照样报全绿，产物其实只在本地。
   // 无人值守要求**产出必须离开本机**，所以把推送内联到轮末。
-  // 网络失败不阻塞本轮（本地 commit 已安全，下轮/同步任务会重试）。
+  // 网络失败不阻塞本地检查，但不得报告完成或退出 0。
   console.log('\n── ②.5 推送远程 ──');
   try {
-    const unpushed = trySh('git log --oneline heartflow/main..HEAD').split('\n').filter(Boolean).length;
+    const unpushed = sh('git log --oneline heartflow/main..HEAD').split('\n').filter(Boolean).length;
     if (unpushed === 0) {
       console.log('  ✅ 无未推送 commit');
     } else {
@@ -393,11 +374,20 @@ function cmdFinish() {
           const r = require('child_process').execSync(
             `${prefix ? prefix + ' ' : ''}git push heartflow main 2>&1`, { cwd: ROOT, encoding: 'utf8', timeout: 90000 });
           if (/main -> main|up-to-date|Everything up-to-date/.test(r)) { console.log(`  ✅ 推送成功（${label}）`); pushed = true; break; }
+          console.log(`  ⚠️ ${label}返回成功但未确认 main 已同步`);
         } catch (e) { console.log(`  ⚠️ ${label}失败: ${String(e.message).split('\n')[0].slice(0, 90)}`); }
       }
-      if (!pushed) console.log('  🟡 推送未成功，本地 commit 已安全；下轮或同步任务会重试');
+      if (!pushed) {
+        pushFailed = true;
+        failed.push({ name: '远程推送', ok: false, msg: '本地 commit 已保留，但 heartflow/main 未同步' });
+        console.log('  ❌ 推送未成功：仅本地完成，远程未完成；下轮或同步任务可重试');
+      }
     }
-  } catch (e) { console.log(`  ⚠️ 推送检查异常（不阻塞本轮）: ${e.message}`); }
+  } catch (e) {
+    pushFailed = true;
+    failed.push({ name: '远程推送检查', ok: false, msg: e.message });
+    console.log(`  ❌ 推送检查失败（本地完成，远程未确认）: ${e.message}`);
+  }
 
   // ③ 归因哨兵
   console.log('\n── ③ 归因哨兵（已知误拦样本，须保持 pass） ──');
@@ -419,7 +409,9 @@ function cmdFinish() {
   const st = readJson(STATE, {});
   st.lastFinishAt = new Date().toISOString();
   st.lastGreen = failed.length === 0;
+  st.lastFinishStatus = failed.length === 0 ? 'completed' : (pushFailed ? 'local-complete-remote-failed' : 'local-incomplete');
   st.lastChecks = results.map(r => `${r.ok ? 'PASS' : 'FAIL'} ${r.name}`);
+  if (pushFailed) st.lastChecks.push('FAIL 远程推送');
   writeJson(STATE, st);
 
   console.log('\n── ④ 队列状态 ──');
@@ -427,7 +419,9 @@ function cmdFinish() {
   const done = q.filter(x => x.status === 'done').length;
   console.log(`  ${done} 完成 / ${q.length} 总数`);
 
-  releaseLock();
+  const released = releaseLockOwned(LOCK_OWNER);
+  lockReleased = true;
+  if (!released) console.log('  ⚠️ 本轮锁所有权已变化或锁缺失，未删除他人锁');
 
   console.log('');
   if (failed.length) {
@@ -435,7 +429,7 @@ function cmdFinish() {
     failed.forEach(f => console.log(`   - ${f.name}: ${f.msg}`));
     process.exit(1);
   }
-  console.log('✅ 本轮完成，锁已释放');
+  console.log(`✅ 本轮完成，锁${released ? '已释放' : '未释放（所有权异常，需人工检查）'}`);
   process.exit(0);
 }
 
@@ -584,10 +578,28 @@ function cmdPublish() {
     process.exit(1);
   }
 
-  // ① push（发布前必须让 remote 有这版代码）
-  if (unpushed.length) {
-    console.log('\n── ① push ──');
-    trySh('git push heartflow main');
+  // ① push（发布前必须让远端确有这版代码；本地 tracking ref 可能陈旧）
+  console.log('\n── ① 校验并同步 heartflow/main ──');
+  try {
+    sh('git fetch heartflow main', 90000);
+    const localHead = sh('git rev-parse HEAD').trim();
+    const remoteBefore = sh('git rev-parse heartflow/main').trim();
+    if (localHead !== remoteBefore) {
+      console.log('  📤 heartflow/main 与 HEAD 不一致，执行普通 push（禁止 force）');
+      sh('git push heartflow main', 90000);
+    }
+    // 普通 push 失败会抛错，绝不继续 npm publish。
+    // push 后重新 fetch，以远端真实 ref 复核，而不是信任 stdout 或旧 tracking ref。
+    sh('git fetch heartflow main', 90000);
+    const remoteAfter = sh('git rev-parse heartflow/main').trim();
+    if (localHead !== remoteAfter) {
+      console.error(`❌ 发布中止：heartflow/main (${remoteAfter}) != HEAD (${localHead})，未执行 npm publish`);
+      process.exit(1);
+    }
+    console.log(`  ✅ heartflow/main == HEAD (${localHead})`);
+  } catch (e) {
+    console.error(`❌ 发布中止：push/远端校验失败，未执行 npm publish: ${e.message}`);
+    process.exit(1);
   }
 
   // ② publish

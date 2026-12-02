@@ -76,6 +76,7 @@ async function main() {
   const pass = results.filter(r => r.pass).length;
   const fail = results.filter(r => !r.pass);
   console.log(JSON.stringify({ pass, fail: fail.length, total: results.length, failed: fail, all: results }, null, 1));
+  console.log(`结果: ${pass} 通过, ${fail.length} 失败, 共 ${results.length} 个`);
   process.exit(fail.length === 0 ? 0 : 1);
 }
 main().then(() => { }, e => { console.log('FATAL', e.message); process.exit(1); });

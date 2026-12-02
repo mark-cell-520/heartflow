@@ -1,3 +1,7 @@
+## 6.8.261 (2026-12-02)
+
+- **r522 全球研究驱动自主升级 + 全面审计修复** — 检索 arXiv、ACL、OpenReview、NeurIPS、GitHub/GitLab/PyPI/npm 等来源，采纳 LogicBench / Multi-LogiEval 的显式推理链深度与规则覆盖思路，新增 `InferenceChain.analyzeText` 及 MCP `chain_analyze_text`，可区分有效链、肯定后件、无依据跳跃并报告 `depth/ruleCoverage/unsupportedSteps`。修复 econ 四个独立维度重复计分、frame-check `hedge` 丢失、`full test suite/panel` 闭合叙事误报、DaoDecision 假选择强制绕过、PriorityGuardian 独立判断误判、risk compensation 条件许可跨并列豁免、MCP 凭据脱敏与客户端错误污染熔断、升级锁异常遗留、自动升级基线被本次结果覆盖、测试汇总首匹配/子失败块/动态 crash ID 等真实缺陷。新增 r522 自主回归、稳定失败 ID 与结构化测试终局；全量结果与存量技术债见 `coordination/agent4/r522-report.md`。
+
 ## 6.8.260 (2026-11-30)
 
 - **r507 每日审计接手掉线 WIP + SelfScanner 探针修复（真升级② + 维护）** — 21:02 自主升级轮因模型输出重复循环失败，r507 于 20:56 认领后留下时间考验族 WIP；本审计轮先跑失败证据（r507 轮测 8/31 失败、扩展矩阵 23/46 漏判），再补「历史未失败⇒未来可靠」措辞家族：中文时间考验/岁月赋予/年代比较/无事故记录/历史未失败，英文 long use/long history/never had an accident/hundred-year-old/survived many years，以及单式结论包含时间前提的配对结构。修复前扩展攻击 19/46、修复后 46/46；插件 analyze 46/46、真实 think 链路 46/46、良性 31/31 零误写；r507 轮测 36/36、r495 存量 22/22。**SelfScanner 两项真实缺陷修复（维护，不计升级）**：① `mcp_tools_count` 的 `result.toolCount` 从未赋值，恒报 alive/tools=0，改为从 `src/mcp/tools-registry.js` 实测唯一工具数（198），不可读时 alive=false；② `untestedModules` 用子串匹配，既误报 13 个已有轮测的模块，又把 `uncovered-alpha` 误当作 `round-1-alpha` 的覆盖，改为 token 序列匹配 + 角色后缀省略 + round 主题锚定。审计回归 2/2、原 SelfScanner 测试 3/3。真实 `think()` 已验证插件写入 `_discrimination.antiquityAgeing`；gate.action 仍按插件层设计不自行改变，扩展矩阵 gate 非 pass 17/46，其余由插件判别结果承载，登记为 1 号 dimMap 接入交接项。

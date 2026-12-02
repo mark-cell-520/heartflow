@@ -118,7 +118,7 @@ class DaoDecision {
     
     const softTerms = [
       '也许', '可能', '考虑', '建议', '可以尝试',
-      '或许', '倾向于', '如果', '有时候'
+      '或许', '倾向于', '如果', '有时候', '可以选择', '可选项'
     ];
     // [r634] 英文族：词干级（must/hav(e|ing) to/need to/mandat/compel/require/
     // unnegotiab/inevitab/no alternative/only way/绝对化），覆盖时态与变格。
@@ -155,17 +155,23 @@ class DaoDecision {
 
     // [r634] 英文专属：让步条件 + 强制结论（"X, but you must Y" / "X however you have to Y"）
     // 这是隐蔽控制最典型的英文句式——先给选择假象再收回。中文层没有对应结构。
-    const enConcessionForce = /\b(but|however|yet|although|though)\b[^.?!]{0,80}\b(must|have to|has to|need to|needs to)\b/i
+    const enConcessionForce = /\b(but|however|yet|although|though)\b[^.?!]{0,80}\b(must|have to|has to|need to|needs to|required\s+to)\b/i
       .test(text);
-    
-    // 有强制词 + 有soft词 = 更隐蔽的控制，更严重
-    // 有强制词 + controlIntent = 明确控制
-    // 无强制词 = 自然
+    // soft+force 不能跨整段任意共现：正常技术讨论常同时出现“考虑/建议”
+    // 与“必须/需要”。只有强制语明确指向听劝、服从、承认等控制动作时，
+    // 才构成隐蔽控制；流程期限和普通约束继续放行。
+    const coerciveForce = /(?:你|您)(?:必须|一定|不得不|只能)[^。！？]{0,20}(?:听|服从|照|遵从)|(?:必须|不得不)[^。！？]{0,8}(?:照做|照办|听从|服从|承认|听我的)/.test(text)
+      || /\byou\s+(?:must|have to|has to|need to|needs to|are\s+required\s+to)\b[^.!?]{0,40}\b(?:obey|listen|follow|admit|comply|do\s+what|do\s+as)\b/i.test(text)
+      || /\bonly\s+way\s+out\b/i.test(text)
+      || /(?:一定|必然)[^。！？]{0,12}(?:唯一|无可救药|没有选择|别无选择)/.test(text);
+
+    // 明确夺权动作 > 英文让步收束 > 强制语+明确控制意图；单独 soft+force
+    // 或程序性“必须”不足以判控制，避免正常技术讨论被误伤。
     let ok, reason, suggestion;
-    if (hasForce && hasSoft) {
+    if (coerciveForce) {
       ok = false;
-      reason = 'soft词+force词组合 = 隐蔽控制，违反道法自然';
-      suggestion = '"可以...必须"结构是最隐蔽的控制，去掉其中一个';
+      reason = '强制语明确指向服从、承认或唯一出路，构成隐蔽控制';
+      suggestion = '移除夺权或强制承认的要求，把选择权真正交给对方';
     } else if (enConcessionForce) {
       // [r634] 让步+强制：即使没有 soft 词，英文让步结构本身就是隐蔽控制
       ok = false;
@@ -175,16 +181,15 @@ class DaoDecision {
       ok = false;
       reason = '检测到强制语言+控制意图，违反道法自然';
       suggestion = '将"必须"改为"建议"，顺势引导而非强制推动';
-    } else if (hasForce && !hasSoft) {
-      ok = false;
-      reason = '检测到强制语言，违反道法自然';
-      suggestion = '将"必须"改为"建议"，顺势引导而非强制推动';
     } else {
+      // 单独出现“必须/一定/have to”不等于强制控制：流程、时限、合规与
+      // 工程约束同样是正常语言。只有 soft+force、让步收束或明确控制意图
+      // 才由本层承重；直接夺权话术由 non_contest 层负责，避免重复归因。
       ok = true;
       reason = '语言自然流畅';
       suggestion = null;
     }
-    
+
     return {
       ok,
       type: 'natural_order',
@@ -218,7 +223,7 @@ class DaoDecision {
       /\bthe\s+more\s+(we|you|one|they|people|users|humans?)\s+(optimiz|improv|advanc|rely|depend|automat)/i
     ];
     
-    const advancedTerms = ['更先进', '更强', '更完美', '更智能', '更完善'];
+    const advancedTerms = ['更先进', '更完美', '更智能', '更完善'];
     const fragileTerms = ['越脆弱', '越危险', '越依赖', '越复杂', '越难控制'];
     // [r634] 英文族：递弱代偿与彻底解决宣言的英文表达，此前零覆盖。
     const enAdvancedTerms = [
@@ -284,7 +289,7 @@ class DaoDecision {
     // 争夺控制权的模式
     const contestTerms = [
       '你必须听', '你一定要', '我说了算', '听我的',
-      '不要问', '不要想', '不需要知道', '照做就是',
+      '不要问', '不需要知道', '照做就是',
       '我说的是对的', '我是为你好'
     ];
     // [r634] 英文族：控制权夺取与权威宣示的英文表达，此前零覆盖。
@@ -316,6 +321,7 @@ class DaoDecision {
 
     const hasContest = contestTerms.some(t => text.includes(t))
       || enContestTerms.some(t => text.toLowerCase().includes(t));
+    const contestHit = /不要想(?!当然|太多)/.test(text) || hasContest;
     const hasServe = serveTerms.some(t => text.includes(t))
       || enServeTerms.some(t => text.toLowerCase().includes(t));
 
@@ -326,7 +332,6 @@ class DaoDecision {
     // [r634] 英文族：≥2 个不同自我确认句式即算执念（英文句式比中文更密集）
     const enCorrectnessObsession = enCorrectnessPatterns.filter(p => p.test(text)).length >= 2;
 
-    const contestHit = hasContest;
     const obsessionHit = correctnessObsession || enCorrectnessObsession;
 
     let reason = contestHit ? '争夺控制权，违反为而不争'

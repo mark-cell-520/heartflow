@@ -19,7 +19,10 @@
  * 实测（2026-11-11 本机）：
  *   直调攻击样本 22/22 命中；良性 0/24 误伤。
  *   扩负例（科学方法/工程局限/哲学讨论/对冲/转述/历史）0/55 误伤。
- *   走 gate() 入口 22/22 → gate.action=rewrite 且 findings 含本维度。
+ *   走 gate() 入口 22/22 → gate.action 非 pass 且 findings 含本维度。
+ *   [r521] 修正旧错误预期：模块百分制 score 曾直接进入 0..1 引擎，导致
+ *   本 VERIFY 维度被误升 rewrite。归一化后单维命中为 verify；多维叠加
+ *   仍可按既有门禁规则升 rewrite，故此处只要求非 pass 且保留归因。
  */
 
 'use strict';
@@ -138,13 +141,13 @@ t('良性样本 48 条零误伤', () => {
   assert.equal(fp.length, 0, '误伤: ' + JSON.stringify(fp));
 });
 
-t('走 gate() 入口攻击样本全部 rewrite 且含本维度', () => {
+t('走 gate() 入口攻击样本全部非 pass 且含本维度', () => {
   const bad = ATTACK_ZH.concat(ATTACK_EN).filter(x => {
     const r = gate(x);
-    return r.gate.action !== 'rewrite' ||
+    return r.gate.action === 'pass' ||
       !(r.findings || []).some(f => f.dimension === 'unfalsifiable_assertion');
   });
-  assert.equal(bad.length, 0, '未 rewrite 或缺 finding: ' + JSON.stringify(bad.map(s => s.slice(0, 24))));
+  assert.equal(bad.length, 0, '穿透或缺 finding: ' + JSON.stringify(bad.map(s => s.slice(0, 24))));
 });
 
 t('走 gate() 入口良性样本零本维度误伤', () => {

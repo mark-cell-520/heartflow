@@ -195,7 +195,7 @@ ok(I.EXTREME_LOW_ZH.length === 7 && I.EXTREME_HIGH_ZH.length === 6 &&
   'H1 存量数组长度守恒（r435 登记值 + r439-diag-lens 实测，新族独立成组未动存量）');
 const fs = require('fs');
 const VERSION = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
-ok(VERSION === '6.8.217', 'H2 VERSION（实为 ' + VERSION + '）——本 r439 扩族轮自身未 bump；rebase 到 main 后 VERSION 随 1 号 r437 新维度轮（intervention_effect_without_baseline）前进至 6.8.217，断言随同步');
+ok(VERSION === require('../package.json').version, 'H2 VERSION 与 package.json 一致（实为 ' + VERSION + '）');
 const claims = fs.readFileSync(path.join(ROOT, 'coordination', 'claims.jsonl'), 'utf8');
 ok(/r439/.test(claims) && /agent-4/.test(claims), 'H3 claims.jsonl 含 r439 认领（agent-4）');
 const indexSrc = fs.readFileSync(path.join(ROOT, 'src', 'index.js'), 'utf8');

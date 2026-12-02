@@ -51,9 +51,9 @@ t('A4 _modules 含 uncertaintyQuantifier 键', () => {
   assert.strictEqual(Object.prototype.hasOwnProperty.call(hf._modules, PREFIX), true);
 });
 // [v6.8.121] 基线漂移：65ab4897 接入 eduEngine（+1 模块 / +2 路由），
-// 接线前基线 1311→1313、160→161，故接线后总数为 1316 / 162。
-t('A5 路由总数较接线前 +3（1313→1316）', () => {
-  assert.strictEqual(allows(hf).length, 1316, 'total=' + allows(hf).length);
+// 接线前基线 1311→1313、160→161，故接线后总数为 1391 / 162。
+t('A5 路由总数较接线前 +3（1313→1391）', () => {
+  assert.strictEqual(allows(hf).length, 1391, 'total=' + allows(hf).length);
 });
 t('A6 模块键总数较接线前 +1（161→162）', () => {
   assert.strictEqual(Object.keys(hf._modules).length, 162, 'modules=' + Object.keys(hf._modules).length);

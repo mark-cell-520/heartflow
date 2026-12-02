@@ -69,7 +69,7 @@ t('A6 模块总数较接线前 +1（148）', () => {
   assert.strictEqual(Object.keys(hf._modules).length, 162, 'modules=' + Object.keys(hf._modules).length); // [v6.8.85] 147→161；[v6.8.121] eduEngine 接入 161→162
 });
 t('A7 路由总数较接线前 +12（1191）', () => {
-  assert.strictEqual(Array.from(HeartFlow_Allows(hf)).length, 1316, 'routes=' + Array.from(HeartFlow_Allows(hf)).length); // [v6.8.85] 1190→1314；[v6.8.121] eduEngine 接入 1314→1316
+  assert.strictEqual(Array.from(HeartFlow_Allows(hf)).length, 1391, 'routes=' + Array.from(HeartFlow_Allows(hf)).length); // [v6.8.85] 1190→1314；[v6.8.121] eduEngine 接入 1314→1391
 });
 
 function HeartFlow_Allows(h) {

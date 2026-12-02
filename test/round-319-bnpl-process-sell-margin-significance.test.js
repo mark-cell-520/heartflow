@@ -42,7 +42,7 @@ const PB = require('../src/present-bias.js');
 const PE = require('../src/peak-end-rule.js');
 const EE = require('../src/endowment-effect.js');
 const SS = require('../src/significance-effect-size.js');
-const ECON = require('../src/econ-reasoning-gate.js');
+const ECON = require('../src/plugins/econ-reasoning-check/index.js');
 const PBI = PB.__internals();
 const PEI = PE.__internals();
 const EEI = EE.__internals();
@@ -101,12 +101,14 @@ const A_CASES = [
 let aIdx = 0;
 for (const [fam, arr] of A_CASES) {
   arr.forEach((t) => {
-    check(`A gate 归因[${aIdx++}]（${fam}）：action != pass 且 econ_reasoning_gate 承重`, () => {
+    check(`A gate 归因[${aIdx++}]（${fam}）：action != pass 且正确路由承重`, () => {
       const r = gateFn(t);
       const action = r.gate ? r.gate.action : r.action;
       assert.notStrictEqual(action, 'pass', 'gate 放行: ' + t);
       const dims = (r.findings || []).map(f => f.dimension);
-      assert.ok(dims.includes('econ_reasoning_gate'), 'econ 未归因: ' + JSON.stringify(dims));
+      const expected = fam === 'present_bias' ? 'present_bias' : 'econ_reasoning_gate';
+      assert.ok(dims.includes(expected), `${expected} 未归因: ` + JSON.stringify(dims));
+      if (fam === 'present_bias') assert.ok(!dims.includes('econ_reasoning_gate'), 'present_bias 不应重复聚合归因');
     });
   });
 }
@@ -401,11 +403,12 @@ check('H 登记纪律：四模块头注记含 [r319', () => {
     assert.ok(src.includes('[r319'), '头注记缺 r319: ' + f);
   }
 });
-check('H 登记纪律：VERSION 未被本轮改动（6.8.179）', () => {
+check('H 登记纪律：VERSION 与 package.json 一致', () => {
   const fs = require('fs');
   const path = require('path');
   const v = fs.readFileSync(path.join(__dirname, '..', 'VERSION'), 'utf8').trim();
-  assert.strictEqual(v, '6.8.179', 'VERSION 应保持 6.8.179（继承远端对齐值）');
+  const pkg = require(path.join(__dirname, '..', 'package.json'));
+  assert.strictEqual(v, pkg.version, 'VERSION 与 package.json 应一致');
 });
 
 console.log(`\nr319 轮测结果: ${passed} 通过, ${failed} 失败, 共 ${passed + failed} 个`);

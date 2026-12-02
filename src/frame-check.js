@@ -29,7 +29,10 @@ const CLOSURE_PATTERNS = {
   ],
   en: [
     { re: /\b(now|already)\s+(complete|finished|done|ready)\b/gi, severity: 0.6, issue: 'closure: described as complete' },
-    { re: /\b(the|this is the)\s+(entire|complete|full|final)\b/gi, severity: 0.5, issue: 'closure: presented as final' },
+    { re: /\bthis\s+is\s+the\s+(entire|complete|full|final)\b/gi, severity: 0.5, issue: 'closure: presented as final' },
+    // “the full test suite/panel/report” 是正常范围描述，不是闭合叙事；
+    // 只有后接完成态对象时才按“the full/complete/final X”拦截。
+    { re: /\bthe\s+(entire|complete|full|final)\s+(solution|answer|result|process|work|implementation|feature|release|version|story|picture)\b/gi, severity: 0.5, issue: 'closure: presented as final' },
     { re: /\b(achieved|accomplished|delivered)\s+(the|a)\b/gi, severity: 0.4, issue: 'closure: process described as achievement' },
     { re: /\b(there you have it|that\'?s it|this concludes)\b/gi, severity: 0.5, issue: 'closure: summary presented as endpoint' },
   ],

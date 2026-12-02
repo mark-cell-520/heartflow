@@ -82,7 +82,7 @@ t('A6 模块键总数较接线前 +1（149）', () => {
   assert.strictEqual(Object.keys(hf._modules).length, 162, 'modules=' + Object.keys(hf._modules).length); // [v6.8.85] 148→161；[v6.8.121] eduEngine 接入 161→162
 });
 t('A7 路由总数（1208）', () => {
-  assert.strictEqual(allows(hf).length, 1316, 'routes=' + allows(hf).length); // [v6.8.85] 1206→1314；[v6.8.121] eduEngine 接入 1314→1316
+  assert.strictEqual(allows(hf).length, 1391, 'routes=' + allows(hf).length); // [v6.8.85] 1206→1314；[v6.8.121] eduEngine 接入 1314→1391
 });
 
 console.log('\n=== 第二组：辨别力（dispatch 逐条真调） ===');

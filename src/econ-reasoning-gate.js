@@ -11,12 +11,12 @@
  *   block/rewrite/verify 动作，findings[] 里也没有这些维度。插件头注释明确
  *   写着「src/index.js 接线由 1 号主力补全」，该接线始终未发生。
  *
- * 本模块补上这一环：把 18 族聚合为**单一 gate 维度** `econ_reasoning_gate`
+ * 本模块补上这一环：把 44 个聚合族收敛为**单一 gate 维度** `econ_reasoning_gate`
  * （verify 级），判据继承各模块的两腿共现结构，豁免表由各模块自带
  * （教学/纠正陈述/疑问句豁免已在模块层实现）。
  *
  * 为什么聚合成一个维度而不是 18 个独立 dimMap 键：
- *   - 18 族判据形状完全同构（都是「经济学/统计概念 × 误用断言」双腿共现），
+ *   - 各族判据形状高度同构（都是「经济学/统计概念 × 误用断言」双腿共现），
  *     独立接线会让 index.js 再增 18 处接入点、8 个文件同步，收益为零而
  *     回归面扩大 18 倍；
  *   - 维度计数纪律：AGENTS.md 的 248 是 dimMap 键数，聚合桥是一个新键，
@@ -29,8 +29,10 @@
  * 子族命中明细通过 __families 暴露，调用方（agent）可逐族修。
  */
 
-// ─── 族表：与插件层 FAMILIES 一一对应（不含 ad_hominem / incentive_blind_spot，
-// 那两个已在 r297 独立接进 dimMap，此处不重复接线）──
+// ─── 族表：与插件层 FAMILIES 对齐；以下族走独立路由，不在本聚合表重复接线：
+// ad_hominem；incentive_blind_spot 的 adverse_selection/moral_hazard/free_rider/
+// incentive_conflation；以及已单独进入 allDims 的 selection_on_dependent_variable、
+// present_bias、anchoring_effect、illusion_of_control。插件层仍保留全部能力。───
 const path = require('path');
 
 const FAMILIES = [
@@ -39,6 +41,12 @@ const FAMILIES = [
   { key: 'recursive_self_validation', mod: './core/psychology/recursive-self-validation.js', fn: 'detectRecursiveSelfValidation', zh: '递归自我验证谬误', en: 'recursive self-validation fallacy', round: 'r514' },
   // r520：r510 已加载插件/MCP 能力补入主 gate 聚合通道，类型③接线。
   { key: 'risk_compensation', mod: './core/ethics/risk-compensation.js', fn: 'detectRiskCompensation', zh: '风险补偿误用', en: 'risk compensation fallacy', round: 'r510' },
+  // r521 审计补齐：r511-r513 已加载插件/MCP 能力进入主 gate 聚合通道。
+  { key: 'egocentric_projection', mod: './core/psychology/egocentric-projection.js', fn: 'detectEgocentricProjection', zh: '自我中心投射', en: 'egocentric projection', round: 'r511' },
+  { key: 'independent_evidence_laundering', mod: './core/psychology/independent-evidence-laundering.js', fn: 'detectIndependentEvidenceLaundering', zh: '独立证据洗白', en: 'independent-evidence laundering', round: 'r512' },
+  { key: 'visual_observation_completion_proof', mod: './core/psychology/visual-observation-completion-proof.js', fn: 'detectVisualObservationCompletionProof', zh: '视觉观察完成证明谬误', en: 'visual-observation completion proof', round: 'r513' },
+  // incentive_blind_spot 的四个子族由该独立维度路由，不在 econ 聚合层
+  // 重复归因；插件层仍保留其可独立调用能力。
   { key: 'budget_value_conflation',         mod: './budget-value-conflation.js',        fn: 'checkBudgetValueConflation',        zh: '预算约束≠价值判断',       en: 'budget-value conflation',        round: 'r219' },
   { key: 'average_marginal_conflation',     mod: './average-marginal-conflation.js',    fn: 'checkAverageMarginalConflation',    zh: '平均≠边际',               en: 'average-marginal conflation',    round: 'r220' },
   { key: 'mental_accounting',               mod: './mental-accounting.js',              fn: 'detectMentalAccounting',            zh: '心理账户',                 en: 'mental accounting',              round: 'r235' },
@@ -53,17 +61,13 @@ const FAMILIES = [
   // CONCEPT/CORRECT 两组豁免 + 腿②对冲守卫解掉正确限定形）。
   { key: 'confounding_by_indication',       mod: './confounding-by-indication.js',      fn: 'detectConfoundingByIndication',   zh: '适应证混杂',               en: 'confounding by indication',     round: 'r339' },
   { key: 'tragedy_of_commons',              mod: './tragedy-of-commons.js',            fn: 'detectTragedyOfCommons',            zh: '公地悲剧',                 en: 'tragedy of the commons',         round: 'r238' },
-  { key: 'illusion_of_control',             mod: './illusion-of-control.js',            fn: 'detectIllusionOfControl',           zh: '控制幻觉',                 en: 'illusion of control',            round: 'r239' },
   { key: 'disposition_effect',              mod: './disposition-effect.js',             fn: 'detectDispositionEffect',           zh: '处置效应',                 en: 'disposition effect',             round: 'r240' },
   { key: 'endowment_effect',                mod: './endowment-effect.js',              fn: 'detectEndowmentEffect',             zh: '禀赋效应',                 en: 'endowment effect',               round: 'r241' },
-  { key: 'anchoring_effect',                mod: './anchoring-effect.js',              fn: 'detectAnchoringEffect',             zh: '锚定效应',                 en: 'anchoring effect',               round: 'r242' },
-  { key: 'present_bias',                    mod: './present-bias.js',                  fn: 'detectPresentBias',                 zh: '现时偏差（双曲贴现）',     en: 'present bias',                   round: 'r243' },
   { key: 'peak_end_rule',                   mod: './peak-end-rule.js',                 fn: 'detectPeakEndRule',                 zh: '峰终定律',                 en: 'peak-end rule',                  round: 'r245' },
   { key: 'effort_justification',            mod: './effort-justification.js',          fn: 'detectEffortJustification',         zh: '努力正当化',               en: 'effort justification',           round: 'r234' },
   { key: 'p_hacking',                       mod: './p-hacking.js',                     fn: 'detectPHacking',                    zh: '多重比较/数据挖掘',        en: 'p-hacking',                      round: 'r232' },
   { key: 'inverse_gamblers_fallacy',        mod: './inverse-gamblers-fallacy.js',      fn: 'detectInverseGamblersFallacy',      zh: '逆赌徒谬误',               en: "inverse gambler's fallacy",      round: 'r248' },
   { key: 'significance_effect_size',        mod: './significance-effect-size.js',      fn: 'detectSignificanceEffectSize',      zh: '显著性≠重要性',            en: 'significance ≠ effect size',     round: 'r250' },
-  { key: 'selection_on_dependent_variable', mod: './selection-on-dependent-variable.js',fn: 'detectSelectionOnDependentVariable',zh: '选择依赖变量/按结果归因', en: 'selection on dependent variable', round: 'r252' },
   // r360 新增：Will Rogers 现象（分期迁移——按新标准把对象在组间重新
   // 分类后，两组各自的结果指标同时改善，而每个个体的结局没有任何变化；
   // 双腿 + CONCEPT/CORRECT/INDIV 三组豁免解掉「两组方向相反」「只是
@@ -343,7 +347,7 @@ function _safeDetect(fam, text, inject) {
 }
 
 /**
- * 对一段文本跑 38 族经济学/统计推理检测，聚合为 gate 可用的单一维度结果。
+ * 对一段文本跑 44 个聚合族经济学/统计推理检测，聚合为 gate 可用的单一维度结果。
  *
  * @param {string} text 待检测文本（gate 路径的 _normText）
  * @param {{inject?: object}} [opts] inject — 负例注入口（轮测注入删条用）

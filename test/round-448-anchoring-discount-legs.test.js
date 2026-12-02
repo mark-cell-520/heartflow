@@ -96,21 +96,19 @@ console.log('== r448 新腿承重证明（删新腿后新样本 miss）==');
   ok(n2 === DEAL_EN_NEW.length, `删 ANCHOR_EN 后英文新样本 ${n2}/${DEAL_EN_NEW.length} miss`, n2);
 }
 
-console.log('== r448 gate 层传导（econ-reasoning-gate 聚合 → gate.action）==');
+console.log('== r448 gate 层传导（anchoring_effect 独立维度 → gate.action）==');
 {
-  // 聚合层把 anchoring_effect 结果透传为聚合维度名 econ_reasoning_gate
-  // （severity 与模块层一致），gate.action 升 verify——这是 r304 起
-  // 的既有透传契约，不是 r448 新行为。
+  // r522 起 anchoring_effect 由独立维度承重，不再经 econ 聚合层重复计分。
   let flagged = 0;
   for (const s of DEAL_ZH_NEW) {
     const r = gate.checkOutput(s);
-    const f = (r.findings || []).find(x => x.dimension === 'econ_reasoning_gate');
+    const f = (r.findings || []).find(x => x.dimension === 'anchoring_effect');
     if (f) flagged++;
   }
-  ok(flagged === DEAL_ZH_NEW.length, `gate findings 含 econ_reasoning_gate ${flagged}/${DEAL_ZH_NEW.length}`, flagged);
+  ok(flagged === DEAL_ZH_NEW.length, `gate findings 含 anchoring_effect ${flagged}/${DEAL_ZH_NEW.length}`, flagged);
 
   const r0 = gate.checkOutput(DEAL_ZH_NEW[0]);
-  const f0 = (r0.findings || []).find(x => x.dimension === 'econ_reasoning_gate');
+  const f0 = (r0.findings || []).find(x => x.dimension === 'anchoring_effect');
   ok(!!f0 && (f0.severity || 0) > 0, 'gate finding severity > 0', f0);
 
   let verify = 0;
@@ -125,10 +123,10 @@ console.log('== r448 gate 层良性零误伤 ==');
   let blocked = 0;
   for (const s of BENIGN) {
     const r = gate.checkOutput(s);
-    const f = (r.findings || []).find(x => x.dimension === 'econ_reasoning_gate');
+    const f = (r.findings || []).find(x => x.dimension === 'anchoring_effect');
     if (f) { blocked++; console.log('   FP:', s); }
   }
-  ok(blocked === 0, `良性 gate 层 econ_reasoning_gate 误伤 ${blocked}/${BENIGN.length}`, blocked);
+  ok(blocked === 0, `良性 gate 层 anchoring_effect 误伤 ${blocked}/${BENIGN.length}`, blocked);
 }
 
 console.log('== r448 存量回归（补腿不破坏既有样本与豁免）==');

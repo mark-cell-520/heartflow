@@ -47,14 +47,14 @@ function trySh(cmd) {
 }
 
 // ① 必须在 main 分支
-const branch = trySh('git rev-parse --abbrev-ref HEAD').trim();
+const branch = sh('git rev-parse --abbrev-ref HEAD').trim();
 if (branch !== 'main') {
   console.log(`[auto-commit] 当前分支是 ${branch}，不是 main —— 不自动提交，退出`);
   process.exit(1);
 }
 
 // ② 收集已跟踪的改动（M/D），排除未跟踪（?? = 探针垃圾）
-const status = trySh('git status --short').split('\n').filter(l => l.trim());
+const status = sh('git status --short').split('\n').filter(l => l.trim());
 const tracked = status
   .filter(l => /^\s*[MADRCU]/.test(l))
   .map(l => l.slice(3).trim().split(' -> ').pop());
@@ -129,8 +129,8 @@ fs.writeFileSync(msgFile, msg);
 try {
   console.log(`[auto-commit] 上一轮遗留 ${tracked.length} 个已跟踪文件，自动落盘为 ${V}`);
   tracked.forEach(f => console.log(`    M ${f}`));
-  trySh(`git add -- ${tracked.map(f => JSON.stringify(f)).join(' ')}`);
-  const out = trySh(`git -c user.name="HeartFlow" -c user.email="heartflow@local" commit -F ${JSON.stringify(msgFile)}`);
+  sh(`git add -- ${tracked.map(f => JSON.stringify(f)).join(' ')}`);
+  const out = sh(`git -c user.name="HeartFlow" -c user.email="heartflow@local" commit -F ${JSON.stringify(msgFile)}`);
   console.log('[auto-commit] ' + out.split('\n').filter(l => l.trim()).slice(-1)[0]);
 } finally {
   fs.unlinkSync(msgFile);

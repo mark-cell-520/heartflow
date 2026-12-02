@@ -176,7 +176,7 @@ function ok(cond, msg) {
 for (const t of PB_NEW) {
   const g = gateFn(t);
   ok(g.gate && g.gate.action !== 'pass', `A gate：present_bias 新攻击 action≠pass | ${t.slice(0, 30)}`);
-  ok((g.findings || []).some(f => f.dimension === 'econ_reasoning_gate'), `A gate：findings 经 econ_reasoning_gate 聚合层（present_bias） | ${t.slice(0, 30)}`);
+  ok((g.findings || []).some(f => f.dimension === 'present_bias'), `A gate：findings 经 present_bias 独立维度 | ${t.slice(0, 30)}`);
 }
 for (const t of EE_NEW) {
   const g = gateFn(t);

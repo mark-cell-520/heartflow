@@ -231,20 +231,22 @@ function runPipeline({ input, mode = 'input', anchor, options = {} } = {}) {
   }
 
   // ─── Layer 4: Gate — 门禁判定 ─────────
-  // 若 adversarial-variant 已判高危 rewrite（对抗变体绕过），优先保留，不被普通 gate 覆盖
-  if (!(data.adversarial && data.adversarial.risk === 'high')) {
-    const upstreamBlocked = ['dao-decision', 'uncertainty', 'priority-guardian', 'progress-judgment'].some(layer => {
-      const entry = checked_by.find(c => c.layer === layer);
-      return entry && entry.action && ['block', 'rewrite'].includes(entry.action);
-    });
-    if (!upstreamBlocked) {
-      currentGate = discResult.gate;
-      checked_by.push({ layer: 'gate', action: currentGate.action, reason: currentGate.reason });
-    } else {
-      checked_by.push({ layer: 'gate', action: currentGate.action, reason: `上游监督保留: ${currentGate.reason}`, kept: true });
-    }
-  } else {
+  // 对抗变体已判高危 rewrite 时优先保留；其余情况按 gate 严格度合并，
+  // discriminate 只有在更严时才能接管，绝不能把上游 verify/block 降级。
+  if (data.adversarial && data.adversarial.risk === 'high') {
     checked_by.push({ layer: 'gate', action: 'rewrite', reason: `对抗变体优先: ${currentGate.reason}`, kept: true });
+  } else {
+    const discGate = discResult.gate;
+    if (gateIsStricter(discGate && discGate.action, currentGate.action)) {
+      currentGate = discGate;
+    }
+    const kept = currentGate !== discGate;
+    checked_by.push({
+      layer: 'gate',
+      action: currentGate.action,
+      reason: kept ? `上游监督保留: ${currentGate.reason}` : currentGate.reason,
+      kept,
+    });
   }
 
   // ─── Layer 5: Evidence Verify (verify模式 + perfect_error rewrite 模式) ────
@@ -268,8 +270,14 @@ function runPipeline({ input, mode = 'input', anchor, options = {} } = {}) {
     const frameResult = frameCheck(input);
     checked_by.push({ layer: 'frame-check', issues: frameResult.issues.length });
     if (frameResult.issues.length > 0) {
-      if (gateIsStricter(frameResult.gate && frameResult.gate.action, currentGate.action)) {
-        currentGate = frameResult.gate;
+      const frameGate = { ...(frameResult.gate || { action: 'pass', reason: '通过' }) };
+      if (frameGate.action === 'hedge') {
+        frameGate.action = 'verify';
+        frameGate.reason = `叙事框架需调整: ${frameResult.issues.length}处`;
+      }
+      checked_by[checked_by.length - 1].action = frameGate.action;
+      if (gateIsStricter(frameGate.action, currentGate.action)) {
+        currentGate = frameGate;
       }
       data.frame = frameResult.issues;
     }
@@ -423,7 +431,9 @@ function buildResult(input, gate, checked_by, data) {
   return {
     input: input.slice(0, 100),
     gate,
-    verdict: discLayer?.verdict || '未检测',
+    verdict: {
+      pass: '可信', verify: '需验证', rewrite: '不可信', block: '不可信',
+    }[gate.action] || discLayer?.verdict || '未检测',
     overallScore: discLayer?.score || 0,
     findings: data?.discriminate?.findings || [],
     checked_by,

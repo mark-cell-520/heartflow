@@ -3327,6 +3327,9 @@ function handleExecutionVerifyTool(args) {
        case 'analyze':
          if (!chainId) return { error: 'chainId 是必填参数' };
          return safeDispatch(R + 'analyze', chainId);
+       case 'analyzeText':
+         if (typeof text !== 'string' || !text.trim()) return { error: 'text 是必填参数（自然语言论证全文）' };
+         return safeDispatch(R + 'analyzeText', text);
        case 'expandChain':
          if (!chainId) return { error: 'chainId 是必填参数' };
          return safeDispatch(R + 'expandChain', chainId);
@@ -4909,6 +4912,13 @@ const HANDLERS = {
       return { action, ...r, timestamp: Date.now() };
     }
 
+    if (action === 'chain_analyze_text') {
+      const text = typeof args?.text === 'string' ? args.text.trim() : '';
+      if (!text) return { error: 'chain_analyze_text 需要 text（自然语言论证全文）' };
+      const r = ic.analyzeText(text);
+      return { action, ...r, timestamp: Date.now() };
+    }
+
     if (action === 'chain_expand') {
       const chainId = args?.chainId;
       if (!chainId) return { error: 'chain_expand 需要 chainId' };
@@ -5958,6 +5968,80 @@ function makeError(id, code, message, data) {
 
 
 
+// [r521] tools/call 统一错误语义。
+// 审计结论：HANDLERS 的顶层 { error: ... } 多为参数校验、模块不可用、
+// 未知 action 或 catch 的错误信封；但透传业务对象里也存在合法的 error:null
+// 与数值型 error 计数。因此只把“活动错误值”视为失败，避免误伤业务字段。
+function isActiveToolError(value) {
+  if (value === null || value === undefined || value === false || value === '') return false;
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (typeof value === 'number') return false; // 业务计数/评分，不是错误信封
+  if (value instanceof Error) return true;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === 'object') return Object.keys(value).length > 0;
+  return value === true;
+}
+
+function isToolErrorResult(result) {
+  if (!result || typeof result !== 'object' || Array.isArray(result)) return false;
+  return Object.prototype.hasOwnProperty.call(result, 'error')
+    && isActiveToolError(result.error);
+}
+
+function sanitizeToolErrorMessage(message) {
+  let msg = String(message == null ? 'Internal tool error' : message);
+  // [AUDIT-FIX P1-4] 只回传 message，不回传 stack；常见凭据先脱敏，
+  // 再将本机路径收敛为 [path] 并限制长度。
+  msg = msg.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [redacted]');
+  msg = msg.replace(/\b([A-Z][A-Z0-9_]*(?:TOKEN|SECRET|PASSWORD|API[_-]?KEY|ACCESS[_-]?KEY)[A-Z0-9_]*)\b(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;}]+)/gi, '$1$2[redacted]');
+  msg = msg.replace(/\b(api[_-]?key|token|secret|password|authorization)\b(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;}]+)/gi, '$1$2[redacted]');
+  msg = msg.replace(/\b([a-z][a-z0-9+.-]*:\/\/)[^/\s:@]+:[^/\s@]+@/gi, '$1[redacted]@');
+  msg = msg.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, '[redacted]');
+  msg = msg.replace(/\b(?:sk|pk)-[A-Za-z0-9_-]{8,}\b/g, '[redacted]');
+  msg = msg.replace(/\/[A-Za-z0-9_./-]*(?:\.hermes|\.claude|\.ssh|\.npm|node_modules|mark-heartflow-skill)[A-Za-z0-9_./-]*/g, '[path]');
+  msg = msg.replace(/\/[A-Za-z0-9_./-]{40,}/g, '[path]');
+  msg = msg.replace(/(?:[A-Za-z]:\\|\/)[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+/g, '[path]');
+  if (msg.length > 300) msg = msg.slice(0, 300) + '…';
+  return msg;
+}
+
+function normalizeToolCallResult(result) {
+  const isError = isToolErrorResult(result);
+  let payload = result;
+  if (isError && typeof result.error === 'string') {
+    payload = { ...result, error: sanitizeToolErrorMessage(result.error) };
+  } else if (isError && result.error instanceof Error) {
+    payload = { ...result, error: sanitizeToolErrorMessage(result.error.message) };
+  }
+  return {
+    content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+    isError,
+  };
+}
+
+function finalizeToolCall(result, options = {}) {
+  const normalized = normalizeToolCallResult(result);
+  // 客户端错误（权限/参数校验）不是服务故障：仍返回 isError:true，但不污染
+  // 全局熔断率。只有 handler 执行失败或真实运行异常才记录失败。
+  if (options.recordOutcome === false) return normalized;
+  try {
+    const breaker = require('./circuit-breaker.js');
+    if (breaker && typeof breaker.recordOutcome === 'function') {
+      breaker.recordOutcome(!normalized.isError);
+    }
+  } catch (_) { /* 防御性：熔断统计不阻断主流程 */ }
+  return normalized;
+}
+
+function toolErrorFromException(err) {
+  const message = err && typeof err.message === 'string'
+    ? err.message
+    : (typeof err === 'string' ? err : 'Internal tool error');
+  return { error: sanitizeToolErrorMessage(message) };
+}
+
+
+
 // ═══════════════════════════════════════════════
 
 // 请求处理
@@ -6054,18 +6138,18 @@ async function handleRequest(request, sessionId, httpHeaders, forcedRole) {
       // 所以「没暴露在 tools/list」不等于「调不到」—— 权限必须在这里收口。
       const needsWrite = WRITE_TOOLS.has(name);
       if (needsWrite && role === 'guest') {
-        return { content: [{ type: 'text', text: JSON.stringify({
+        return finalizeToolCall({
           error: '权限不足：guest 角色不可写，请升级身份认证'
-        }) }], isError: true };
+        }, { recordOutcome: false });
       }
 
       // [AUDIT-FIX 2026-11-23] guest 敏感读收口：错误结构与上面的 needsWrite
       // 分支完全一致（{error} + isError:true），文案说明"需要认证"而非"不可写"。
       const needsAuthRead = GUEST_DENY_TOOLS.has(name);
       if (needsAuthRead && role === 'guest') {
-        return { content: [{ type: 'text', text: JSON.stringify({
+        return finalizeToolCall({
           error: '权限不足：该工具返回用户私密记忆/决策日志/经验沉淀，guest 角色不可读，请携带 Bearer token 认证后调用'
-        }) }], isError: true };
+        }, { recordOutcome: false });
       }
 
       const handler = HANDLERS[name];
@@ -6083,7 +6167,7 @@ async function handleRequest(request, sessionId, httpHeaders, forcedRole) {
             if ((v.type === 'string' || v.type === 'number') && typeof args[k] !== v.type) {
               if (v.type === 'number' && typeof args[k] === 'number') { cleaned[k] = args[k]; continue; }
               if (v.type === 'string' && (typeof args[k] === 'string' || typeof args[k] === 'number')) { cleaned[k] = String(args[k]); continue; }
-              return { content: [{ type: 'text', text: JSON.stringify({ error: `参数 ${k} 类型错误: 期望 ${v.type}`, timestamp: Date.now() }) }], isError: true };
+              return finalizeToolCall({ error: `参数 ${k} 类型错误: 期望 ${v.type}`, timestamp: Date.now() }, { recordOutcome: false });
             }
             cleaned[k] = args[k];
           }
@@ -6104,12 +6188,12 @@ async function handleRequest(request, sessionId, httpHeaders, forcedRole) {
           && Object.keys(toolDef.inputSchema.properties).length > 0
           && Object.keys(args).length === 0) {
         const expected = Object.keys(toolDef.inputSchema.properties);
-        return { content: [{ type: 'text', text: JSON.stringify({
+        return finalizeToolCall({
           error: '未收到任何有效参数（传入的参数名都不在工具的 schema 里？）',
           expectedParams: expected,
           receivedKeys: Object.keys(args),
           timestamp: Date.now(),
-        }) }], isError: true };
+        }, { recordOutcome: false });
       }
 
 
@@ -6131,9 +6215,14 @@ async function handleRequest(request, sessionId, httpHeaders, forcedRole) {
       //   · 形参个数为 0/1 的 handler 传第二个参数本就被 JS 忽略，改后行为不变；
       //     形参个数 >= 2 的 handler 原本也能收到 sessionId，同样不变。
       //   · async handler 的 await 语义由下一行原样保留，未改动。
-      result = handler.length >= 2 ? handler(args, sessionId) : handler(args);
-
-      if (result && typeof result.then === 'function') result = await result;
+      try {
+        result = handler.length >= 2 ? handler(args, sessionId) : handler(args);
+        if (result && typeof result.then === 'function') result = await result;
+      } catch (err) {
+        // handler 抛错与 handler 返回 { error } 走同一出口，客户端和熔断器
+        // 都能看到真实失败；只暴露脱敏后的 message，不暴露 stack。
+        result = toolErrorFromException(err);
+      }
 
       // ─── [v6.7.70] 统一硬闸门：所有工具的 block 判定都在此层撤内容 ───
       // 心虫 decision.decide 选定（0.90 分，身份对齐 100%）。
@@ -6156,25 +6245,8 @@ async function handleRequest(request, sessionId, httpHeaders, forcedRole) {
         }
       } catch (_) { /* 防御性: 闸门故障不阻断服务，fail-open 到原结果 */ }
 
-      // [AUDIT-FIX P1-4] 错误信息收敛：过滤绝对路径，截断超长消息，避免内部结构泄露
-      if (result && typeof result === 'object' && result.error && typeof result.error === 'string') {
-        let msg = result.error;
-        msg = msg.replace(/\/[A-Za-z0-9_./-]*(?:\.hermes|\.claude|\.ssh|\.npm|node_modules|mark-heartflow-skill)[A-Za-z0-9_./-]*/g, '[path]');
-        msg = msg.replace(/\/[A-Za-z0-9_./-]{40,}/g, '[path]');
-        if (msg.length > 300) msg = msg.slice(0, 300) + '…';
-        result.error = msg;
-      }
-
-
-      // [P0-3] 熔断接入 MCP 统计流：recordOutcome() 嵌入 handleTool
-      try {
-        if (typeof cb !== 'undefined' && cb.recordOutcome) {
-          cb.recordOutcome(!(result && result.isError));
-        }
-      } catch (_) { /* 防御性：熔断统计不阻断主流程 */ }
-
-
-      return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }], isError: false };
+      // 唯一出口：统一 isError、content 文本兼容与熔断开销统计。
+      return finalizeToolCall(result);
 
     }
 

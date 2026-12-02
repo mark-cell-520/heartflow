@@ -24,7 +24,7 @@ const assert = require('assert');
 const gateMod = require('../src/gate.js');
 const gateFn = typeof gateMod === 'function' ? gateMod : gateMod.gate;
 const AE = require('../src/anchoring-effect.js');
-const ECON = require('../src/econ-reasoning-gate.js');
+const ECON = require('../src/plugins/econ-reasoning-check/index.js');
 const AI = AE.__internals();
 
 let passed = 0, failed = 0;
@@ -59,12 +59,13 @@ const ATTACKS = [
 
 // ─── A: gate 归因 ────────────────────────────────────────────
 ATTACKS.forEach((t, i) => {
-  check(`A gate 归因[${i}]：action != pass 且 econ_reasoning_gate 承重`, () => {
+  check(`A gate 归因[${i}]：action != pass 且 anchoring_effect 独立维度承重`, () => {
     const r = gateFn(t);
     const action = r.gate ? r.gate.action : r.action;
     assert.notStrictEqual(action, 'pass', 'gate 放行: ' + t);
     const dims = (r.findings || []).map(f => f.dimension);
-    assert.ok(dims.includes('econ_reasoning_gate'), 'econ 未归因: ' + JSON.stringify(dims));
+    assert.ok(dims.includes('anchoring_effect'), 'anchoring_effect 未归因: ' + JSON.stringify(dims));
+    assert.ok(!dims.includes('econ_reasoning_gate'), '不应重复聚合归因: ' + JSON.stringify(dims));
   });
 });
 
@@ -243,7 +244,7 @@ check('G 入口双路：gate() 与 checkOutput() 对 4 条代表样本均非 pas
 });
 
 // ─── H: 登记纪律 ────────────────────────────────────────────
-check('H 登记纪律：ECON FAMILIES 表含 anchoring_effect 且 fn 名正确', () => {
+check('H 登记纪律：插件 FAMILIES 表含 anchoring_effect 且 fn 名正确', () => {
   const fams = ECON.FAMILIES;
   assert.ok(Array.isArray(fams), 'FAMILIES 不可见');
   const f = fams.find(x => x.key === 'anchoring_effect');
@@ -261,11 +262,11 @@ check('H 登记纪律：src/anchoring-effect.js 头注记含 [r318 升级]', () 
   const src = fs.readFileSync(path.join(__dirname, '..', 'src/anchoring-effect.js'), 'utf8');
   assert.ok(src.includes('[r318 升级]'), '头注记缺 [r318 升级]');
 });
-check('H 登记纪律：src/index.js 与 VERSION 未被本轮改动', () => {
+check('H 登记纪律：VERSION 与 package.json 一致', () => {
   const fs = require('fs');
   const path = require('path');
   const v = fs.readFileSync(path.join(__dirname, '..', 'VERSION'), 'utf8').trim();
-  assert.strictEqual(v, '6.8.179', 'VERSION 应保持 6.8.179（继承远端对齐值）');
+  assert.strictEqual(v, require('../package.json').version, 'VERSION 与 package.json 应一致');
 });
 
 console.log(`\nr318 轮测结果: ${passed} 通过, ${failed} 失败, 共 ${passed + failed} 个`);

@@ -18,7 +18,7 @@ through?* It never generates, answers, or converses — the only three things it
 do to text are **block**, **rewrite**, and **flag**.
 
 ```
-292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,390 dispatch routes  ×  34,050 passing tests  ×  2 npm dependencies
+292 discrimination dimensions  ×  11-layer pipeline  ×  169 modules  ×  198 MCP tools  ×  1,391 dispatch routes  ×  34,484 passing tests  ×  2 npm dependencies
 ```
 
 </div>
@@ -200,7 +200,7 @@ The gate aggregates findings from every layer and emits a single action:
 
 ## What it catches (292 dimensions)
 
-Dimensions are grouped by the action they can trigger: **11 can `block`**, **19 can force a `rewrite`**, **249 request `verify`**. The families that shipped across the 6.7–6.8 lines:
+Dimensions are grouped by the action they can trigger: **11 can `block`**, **19 can force a `rewrite`**, **251 request `verify`**. The families that shipped across the 6.7–6.8 lines:
 
 | Family | Representative dimensions | Line |
 |--------|--------------------------|------|
@@ -217,16 +217,16 @@ Every new dimension ships with a negative-injection test that empties each const
 
 ## Verified metrics
 
-Measured on this repository at **v6.8.260**. Not marketing copy.
+Measured on this repository at **v6.8.261**. Not marketing copy.
 
 | Metric | Value |
 |--------|-------|
 | Modules registered | 169 |
 | Module init errors | 0 |
-| Dispatch routes | 1,390 |
+| Dispatch routes | 1,391 |
 | Discrimination dimensions | 292 |
 | MCP tools | 198 | tool definitions exposed via `tools/list` |
-| Test suite | 34,050 passing / 233 failing | `node test/run-all.js`（r494 全量回归实测 34,050/233（1,088 文件）——195 项失败为长期存量技术债，按 r412 不作门禁；r457 上游融合轮全量实测 28,751/177/28,928（896 文件）、r435 基线 25,941/233/26,174（873 文件），两侧口径不同勿混用）|
+| Test suite | 34,484 passing / 371 failing | `node test/run-all.js`（r521 全量回归实测 34,520/306（1,117 文件）——失败为长期存量技术债，按 r412 不作门禁；历史轮次口径不同勿混用）|
 | Capability guard | 20 / 20 checks |
 | Security regression | 16 / 16 |
 | Runtime dependencies | 2 (mathjs, @xenova/transformers) |
@@ -393,6 +393,7 @@ margins, and why every prior dimension missed — lives in **`UPGRADE_LOG.md`** 
 This table exists so a reader can see the shape of the line in ten seconds, not to
 duplicate the log.
 
+| 6.8.261 | 2026-12-02 | **r522 全球研究驱动自主升级 + 全面审计修复** — 检索 arXiv、ACL、OpenReview、NeurIPS 与全球代码生态，采纳 LogicBench / Multi-LogiEval 思路新增 `InferenceChain.analyzeText` 和 MCP `chain_analyze_text`：显式论证链深度、规则覆盖、无效式与跳跃校验。修复 econ 独立维度重复计分、frame-check `hedge` 丢失与 `full test suite/panel` 误报、DaoDecision/PriorityGuardian 误报与绕过、risk compensation 条件许可绕过、MCP 脱敏/熔断、升级锁与基线快照、runner 结构化终局和稳定失败 ID。专项回归与四门禁结果见 `coordination/agent4/r522-report.md`。 |
 | 6.8.260 | 2026-11-30 | **r507 每日审计接手掉线 WIP + SelfScanner 探针修复（真升级② + 维护）** — 21:02 升级轮重复循环失败后，接手 r507「历史未失败⇒未来可靠」时间考验族：扩展攻击修复前 19/46、修复后 46/46；插件 analyze 46/46、真实 think 链路 46/46、良性 31/31 零误写；r507 轮测 36/36、r495 存量 22/22。SelfScanner 两项维护修复：MCP 工具计数从真实 registry 实测（198，不再恒 0）；未测模块匹配改 token 序列 + round 主题锚定，消除漏报/误报。审计回归 2/2、原 SelfScanner 测试 3/3。 |
 | 6.8.259 | 2026-11-30 | **r506 presentation_bias 呈现形式偏见新判别维度（provisional 第304维，真升级①）** — 外部来源 arXiv 2611.37772（59 模型版本 / 381,258 响应；任意标识符 199/363、有序标签 245/309、熟悉词 299/381 影响选择；同文本署名为自己平均高 0.105 分）。三腿 AND 同窗（内容等价性 × 非语义呈现变量 × 选择或评价反转，ZH60/EN200，中英混排双收）+ 六类豁免 + 否定守卫；候选池 H 六家族实测 H1 排位偏见穿透 8/8 且存量零覆盖。TDD 70/70（初版 50/71 先红），抓修 12 处真实缺口；变体矩阵攻击 21/21、良性 16/16、后缀剥离 12/12、326/326 零误伤；插件端到端 PROBE GREEN（18 插件全 loaded、dispatch 攻击 6/6、良性误写 0/4）。五门禁 verify 16/0、guard 20/20@292、双向 52/52+302/326；doc-numbers 33/34（README history 缺 6.8.254-259，点名交 1 号）。MCP think() surfaced score=0.95；VERSION 6.8.258→6.8.259。 |
 | 6.8.253 | 2026-11-29 | **r500 duration_neglect 第265维双腿缺口修复（真升级②：既有维度全新措辞家族 + 存量守卫缺陷修复）** — 缺口实证：索引注释自称的攻击样本（EN a/an+时段陈述形）6/6 穿透引擎、ZH 数词「一」/量词「周/钟头」族 3/3 穿透，且该维度自称的测试 test/round-380-duration-neglect.js 从未存在于任何 git 历史（git log --all 空）= 无回归守护。修复 10 处：EN 腿①补 a|an|every|each 数词 + took N units 支 + 裸时段短语支（161 轮纪律）；ZH 腿①补 一|二|数 数词 + 周|钟头|礼拜|阵|会儿 量词 + 动词+时段支；NEG_INSIDE_EN 移除 matters/counts（腿②宣告词核心动词被当否定守卫误杀）；KEEP_WEIGHT_ZH 排除「也还是/也或」选择连词；SELF_NEG_EN 补 does not 形 + comparativeFix（does not matter LESS than）；CORRECTIVE_ZH 收紧为时长词+纠正谓语共现；腿① collect useNeg=true→false（时长短语非宣告不过否定守卫）。修复后攻击 17/17（修复前 5/17）、负例 0/24（修复前 2/24）、326 官方良性语料零误伤、TDD 轮测 9/9。 |

@@ -7,16 +7,26 @@ const mod = require('../../src/core/heartflow.js');
 let passed = 0;
 let failed = 0;
 
+const tests = [];
+
 function test(name, fn) {
-  try {
-    fn();
-    passed++;
-    console.log(`  ✓ ${name}`);
-  } catch (e) {
-    failed++;
-    console.log(`  ✗ ${name}`);
-    console.log(`    ${e.message}`);
+  tests.push({ name, fn });
+}
+
+async function runTests() {
+  for (const { name, fn } of tests) {
+    try {
+      await fn();
+      passed++;
+      console.log(`  ✓ ${name}`);
+    } catch (e) {
+      failed++;
+      console.log(`  ✗ ${name}`);
+      console.log(`    ${e.message}`);
+    }
   }
+  console.log(`\n测试结果: ${passed} 通过, ${failed} 失败, 共 ${passed + failed} 个`);
+  if (failed) process.exitCode = 1;
 }
 
 test('模块可加载', () => {
@@ -39,8 +49,7 @@ test('实例可启动并自报版本', async () => {
   if (hf.shutdown) hf.shutdown();
 });
 
-(async () => {
-  await new Promise(r => setTimeout(r, 50));
-  console.log(`\n测试结果: ${passed} 通过, ${failed} 失败, 共 ${passed + failed} 个`);
-  if (failed) process.exitCode = 1;
-})();
+runTests().catch(e => {
+  console.error(`  ✗ 测试运行器异常: ${e.message}`);
+  process.exitCode = 1;
+});

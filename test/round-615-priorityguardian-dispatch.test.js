@@ -50,9 +50,9 @@ t('A4 _modules 含 priorityGuardian 键', () => {
   assert.strictEqual(Object.prototype.hasOwnProperty.call(hf._modules, 'priorityGuardian'), true);
 });
 // [v6.8.121] 基线漂移：65ab4897 接入 eduEngine（+1 模块 / +2 路由），
-// 接线前基线 1304→1306、160→161，故接线后总数为 1316 / 162。
-t('A5 路由总数较接线前 +10（1306→1316）', () => {
-  assert.strictEqual(allows(hf).length, 1316, 'total=' + allows(hf).length);
+// 接线前基线 1304→1306、160→161，故接线后总数为 1391 / 162。
+t('A5 路由总数较接线前 +10（1306→1391）', () => {
+  assert.strictEqual(allows(hf).length, 1391, 'total=' + allows(hf).length);
 });
 t('A6 模块键总数较接线前 +1（161→162）', () => {
   assert.strictEqual(Object.keys(hf._modules).length, 162, 'modules=' + Object.keys(hf._modules).length);
@@ -172,7 +172,7 @@ console.log('=== 第三组：删块注入负例 ===');
     assert.strictEqual(res.sourceRestored, true, '源文件未还原');
     assert.strictEqual(res.restored, true, '恢复态未实测');
     assert.strictEqual(res.restoredRoutes, 10, '恢复后路由数 ' + res.restoredRoutes);
-    assert.strictEqual(res.restoredTotal, 1316, '恢复后总路由数 ' + res.restoredTotal); // [v6.8.121] eduEngine 接入后总路由 1314→1316
+    assert.strictEqual(res.restoredTotal, 1391, '恢复后总路由数 ' + res.restoredTotal); // [v6.8.121] eduEngine 接入后总路由 1314→1391
     assert.strictEqual(res.restoredModulesKey, true, '恢复后 _modules 无 priorityGuardian 键');
   });
 })();

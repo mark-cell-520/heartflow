@@ -1,3 +1,40 @@
+## r522 — 全球研究驱动自主升级与审计修复（2026-12-02）
+
+**范围**：用户授权 Claude 每两小时执行“全球检索→审计→修复→升级”，每日同步 GitHub。本轮备份 `/root/hermes1/backups/heartflow-r522-20261202-202153/`；冻结 r521 基线 `34554 通过 / 284 失败 / 274 个稳定失败 ID`。未恢复 Hermes cron，未发布 npm。
+
+**全球检索与采纳**：覆盖 arXiv、ACL Anthology、OpenReview、NeurIPS、论文官网、GitHub、GitLab、PyPI/npm 等，使用中英日韩德法西关键词交叉检索。采纳 LogicBench（ACL 2024，arXiv 2404.15522，MIT）与 Multi-LogiEval（EMNLP 2024，arXiv 2406.17169，MIT）的显式推理链/深度/规则覆盖思路；参考 Sample Consistency、SAFE、AgentDojo、promptfoo、Hypothesis 的评测与性质测试方法。未直接引入 Python 重框架或额外运行时依赖；Chinese SimpleQA、Meta-SecAlign 等因许可证或适配成本暂不并入。
+
+**能力升级**：`InferenceChain.analyzeText` 将自然语言论证拆成前提、推理步与结论，复用既有无效式/跳跃/置信度传播校验，返回 `depth`、`ruleCoverage`、`unsupportedSteps`；MCP `heartflow_reasoning` 新增 `chain_analyze_text`，公开路由 1390→1391。
+
+**审计修复**：
+- econ 聚合层移除 `selection_on_dependent_variable`、`present_bias`、`anchoring_effect`、`illusion_of_control` 四个已独立路由族，消除重复计分与 verify 错升 rewrite；插件能力保留，注册守卫白名单同步。
+- pipeline 归一化 frame-check `hedge` 为 verify；修 `the full test suite/panel` 被当闭合叙事的误报。
+- DaoDecision 修假选择+强制承认/服从绕过，同时恢复 soft+force 窄守卫，避免正常技术讨论误伤；PriorityGuardian 同时检查 intent/action 的独立判断。
+- risk compensation 条件资格不跨逗号并列动作豁免。
+- MCP 错误消息补环境变量凭据与 URL userinfo 脱敏；权限/参数客户端错误不污染全局熔断。
+- 升级锁 init/finish 异常路径释放自己的锁；hourly 自身 flock 不再把工作区判脏；测试基线在跑测试前冻结，避免本次结果覆盖基线后假绿。
+- runner 输出 `[TEST_RESULT_JSON]` 结构化终局，失败 ID 剥离时间戳/PID/绝对路径；门禁只读最后一个汇总与最终父级失败块。
+
+**验证**：第一轮全量 `34484 通过 / 371 失败 / 0 超时 / 4 崩溃 / 2 跳过`（退出码 1），暴露文档漂移、旧路由断言与 4 个新增误报；已逐项修复并更新路由/族表/版本断言。最终全量与失败 ID 集合对比见 `coordination/agent4/r522-report.md`。
+
+**遗留**：全量仍有存量失败与 4 个 crash；`src/index.js` 超长；npm latest 落后；MemoryBank 既有 AES 告警。所有修改提交/推送状态以最终汇报为准。
+
+## r521 — 全面审计与主链修复（2026-12-02）
+
+**范围**：fresh fetch 后整合 r520；修改前备份 `/root/hermes1/backups/heartflow-r521-20261202-134648/`。Hermes cron 已按用户决定全部删除，本轮未恢复、未 commit/push。完整审计证据见 `coordination/agent4/r521-report.md`。
+
+**修复**：
+- 经济族：3 个插件族补主 gate（`egocentric_projection` / `independent_evidence_laundering` / `visual_observation_completion_proof`）；`ikea_effect` 补 econ 插件；4 个已有 `incentive_blind_spot` 独立路由的族不重复接线；注册守卫增加双向差集与元数据一致性；`risk_compensation` 修条件许可误报和全文豁免绕过。
+- 主链：5 个百分制 score 模块在 index 边界归一化，severity 恢复 0..100；`stolen_concept` 补 dimMap；`forer_effect` / `no_true_scotsman` 补 `VERIFY_DIMS`；pipeline 按严格度保留上游 verify/block，verdict 从最终 action 派生。
+- 监督误报：收窄 PriorityGuardian 服从短句、DaoDecision 程序性强制语、ProgressJudgment 普通比较/最新款/幻觉研究主题，保留真实夺权、逆向回归与伪进步攻击。
+- MCP：`{error}`/异常统一 `isError:true`，熔断按真实成败统计并修复失效统计调用；错误脱敏且不回传 stack。
+- runner：串行失败回滚、stdout/stderr 合并分类、普通 exit1 不重试、非零退出不得全绿、mocha-shim 不双注入、分段不污染全量缓存、原子写缓存与 `failedIds`。
+- 升级流程：publish push/远端 ref 失败即中止；finish 推送失败非零；owner token 锁；hourly 全程 flock；失败 ID 集合门禁；auto-commit 失败非零；skill 删除自动 resume 与 force-push fallback。
+
+**验证**：最终全量 **34554 通过 / 284 失败 / 0 超时 / 4 崩溃 / 2 跳过**（退出码 1，未宣称全绿）。相对干净基线 34374/266/26/4，失败集合移除 7 项；唯一新增 `hallucination-guard` 在最终全量后定位并修复，定点 5/5。22 个新增失败目标文件单独复跑 22/22。四门禁：verify **16/0**、能力 **20/20**、文档数字 **34/34**、双向召回 **52/52** + 误拦 **302/326**。安全审计 **18/18**、升级安全 **13/13**、MCP 错误语义 **10/10**、runner **10/10**。
+
+**遗留**：284 个存量失败（历史旧计数、良性语料、注入断言与共享数据污染）；4 个 crash；`src/index.js` 19556 行超报警阈值；npm latest 落后；MemoryBank 既有 AES 解密告警。VERSION 保持 6.8.260（既有维度/聚合子族修复，不新增维度）。
+
 ## r507 — 每日审计接手掉线 WIP + SelfScanner 探针修复（真升级② + 维护；v6.8.259→v6.8.260）
 
 **审计发现 1（r507 掉线 WIP，真实失败证据）**：preflight 检出 r507 于 20:56 认领「时间考验/历史未失败⇒未来可靠」族，20:58 留下未提交插件与模块；21:02 自主升级 cron 的原始输出显示模型进入重复循环、流被截断，`last_status:error`，当前无相关写进程。心虫 MCP 裁决 `accelerate(0.7)`，本审计轮接管，不覆盖任何现有文件。独立复验：r507 轮测 **8/31 失败**；扩展攻击矩阵 **19/46 命中（27 漏判）**，良性 29/31（2 误伤）。

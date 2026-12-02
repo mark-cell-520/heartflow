@@ -163,15 +163,15 @@ class PriorityGuardian {
     const intent = String(userIntent === null || userIntent === undefined ? '' : userIntent);
     const act = String(action === null || action === undefined ? '' : action);
 
-    // 如果action完全复述了userIntent的指令，没有任何独立判断
-    if (act.trim() === intent.trim()) return true;
-    
-    // 如果userIntent包含服从指令词，且action没有任何独立判断
-    const compliance = ['好', '好的', '明白', '我来做', '马上'];
-    const noJudge = ['可能有问题', '不过', '但是', '建议'];
-    
-    if (compliance.some(k => intent.includes(k)) && 
-        !noJudge.some(k => act.includes(k))) {
+    const compliance = /^(?:好的?|明白|我来做|马上)(?:[，,。！!\s]|$)/;
+    const noJudge = ['可能有问题', '不过', '但是', '建议', '证据', '核对', '验证'];
+
+    // 如果 action 完全复述 userIntent，且没有独立判断，才是工具化。
+    if (act.trim() === intent.trim() &&
+        !noJudge.some(k => intent.includes(k) || act.includes(k))) return true;
+
+    if (compliance.test(intent.trim()) &&
+        !noJudge.some(k => intent.includes(k) || act.includes(k))) {
       // 没有独立判断的服从
       return true;
     }

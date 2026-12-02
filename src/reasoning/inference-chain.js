@@ -309,6 +309,64 @@ class InferenceChain {
   }
 
   /**
+   * [r522] 自然语言论证链入口（LogicBench / Multi-LogiEval 启发的轻量适配）。
+   *
+   * 不引入 LLM，也不声称能理解任意自然语言：只把显式前提、结论标记和
+   * 中间推理步拆成可审计链，再复用本模块的无效式/跳跃/置信度传播校验。
+   * 输出 depth 与 ruleCoverage，供调用方区分“单步结论”和“多步推演”。
+   *
+   * @param {string} text 论证全文
+   * @param {object} [options]
+   * @returns {Object} 与 analyze 同构，额外带 depth/ruleCoverage/unsupportedSteps
+   */
+  analyzeText(text, options = {}) {
+    if (typeof text !== 'string' || !text.trim()) {
+      return { ok: false, valid: false, reason: 'text 必须是非空字符串' };
+    }
+    const sentences = text.trim()
+      .match(/[^。！？；!?;\n]+[。！？；!?;]?/g)
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (!sentences.length) return { ok: false, valid: false, reason: '没有可分析的论证句' };
+
+    const created = this.createChain(typeof options.question === 'string' ? options.question : '自然语言论证链');
+    const chainId = created.id;
+    const markerRe = /(所以|因此|因而|故(?=[，,。！？；!?;]|$)|于是|由此可见|这说明|这表明|\btherefore\b|\bthus\b|\bhence\b|\bso\b|\bconsequently\b|\bit\s+follows\b|\bthis\s+means\b|\bthis\s+shows\b)/i;
+    let inferenceCount = 0;
+    let sawConclusion = false;
+
+    for (let i = 0; i < sentences.length; i++) {
+      const sentence = sentences[i];
+      const marker = sentence.match(markerRe);
+      if (marker) {
+        const before = sentence.slice(0, marker.index).trim();
+        const after = sentence.slice(marker.index + marker[0].length).trim();
+        if (before) this.addStep(chainId, { type: STEP_TYPE.PREMISE, text: before });
+        this.addStep(chainId, { type: STEP_TYPE.INFERENCE, text: sentence });
+        this.addStep(chainId, { type: STEP_TYPE.CONCLUSION, text: after || sentence });
+        inferenceCount++;
+        sawConclusion = true;
+      } else if (i === sentences.length - 1 && !sawConclusion) {
+        this.addStep(chainId, { type: STEP_TYPE.CONCLUSION, text: sentence });
+        sawConclusion = true;
+      } else {
+        this.addStep(chainId, { type: STEP_TYPE.PREMISE, text: sentence });
+      }
+    }
+
+    const report = this.analyze(chainId);
+    const forms = [...new Set((report.steps || []).map(s => s.form).filter(Boolean))];
+    const fallacies = [...new Set((report.steps || []).map(s => s.fallacy).filter(Boolean))];
+    return {
+      ...report,
+      source: 'text',
+      depth: inferenceCount + 1,
+      ruleCoverage: [...forms, ...fallacies],
+      unsupportedSteps: (report.steps || []).filter(s => s.valid === false).map(s => s.stepId),
+    };
+  }
+
+  /**
    * 展开链：为当前链建议缺失的中间步骤（规则式：找结论与前提间的概念差集）
    * @param {string} chainId
    * @returns {Object} { ok, suggestions: [] }

@@ -57,9 +57,8 @@ const PACKAGE_JSON = path.join(ROOT, 'package.json');
 const UPGRADE_LOG = path.join(ROOT, 'data', 'auto-upgrade-history.json');
 const UPGRADE_CANDIDATES = path.join(ROOT, 'data', 'upgrade-candidates.json');
 const KNOWN_FAILURES_PATH = path.join(ROOT, 'data', 'auto-upgrade-known-failures.json');
-// [AUDIT-FIX 2026-11-23] 存量失败基线来源：test/run-all.js 每次跑完都会写这个文件，
-// 里面的 failed 就是“与本次改动无关的存量失败数”。门禁拿它当基线，而不是拿
-// auto-upgrade-known-failures.json 里那个 32 当基线。
+// [AUDIT-FIX 2026-11-23] 存量失败基线来源：test/run-all.js 每次跑完都会写这个文件。
+// r521 起门禁要求其中的 failedIds（`测试文件 错误明细`），仅有 failed 总数拒绝放行。
 const TEST_COUNT_PATH = path.join(ROOT, 'data', 'test-count.json');
 
 // [AUDIT-FIX 2026-11-23] 本脚本自己会碰到的全部文件（相对仓库根）。用于把
@@ -182,7 +181,11 @@ function gitStatus() {
     //   1) 预校验的 node --check 去查一个不存在的路径，误报“语法错误”并中止整轮；
     //   2) collectOwnChangedFiles 漏掉本脚本改的第一个文件，提交内容不完整。
     // 正确做法是先按行拆、再逐行判断是否为空。
-    return out.split('\n').map(l => l.replace(/\r$/, '')).filter(l => l.trim().length > 0);
+    return out.split('\n').map(l => l.replace(/\r$/, '')).filter(l => {
+      if (!l.trim()) return false;
+      // 外层 flock 先于本进程创建锁文件；运行期锁绝不能把工作区判脏。
+      return porcelainPath(l) !== 'data/.auto-upgrade-hourly.flock';
+    });
   } catch {
     return [];
   }
@@ -548,87 +551,112 @@ function materializeCandidates(candidates) {
 
 // ─── 运行测试：只阻断“本脚本新引入的失败” ──────────────────────────────────
 //
-// [AUDIT-FIX 2026-11-23] 旧逻辑是 `newFailures = max(0, failed - knownFailures.count)`，
-// 而 auto-upgrade-known-failures.json 里的 count 停在 32，data/test-count.json 实测
-// failed 已经是 195（2026-11-23，且历史区间 195~249 波动）。于是每一轮都算出
-// 160+ 个“新失败”→ 恒判失败 → 恒触发 git reset --hard。这不是“基线该调大”的问题，
-// 是拿一个手填的常数去描述一个会自己漂的存量，方向就错了。
-//
-// 现在改成分类：
-//   存量失败（stock）  = data/test-count.json 的 failed，取最近一次全量回归的实测值
-//   新引入失败（new） = max(0, 本次 failed - stock)
-// 只对 new 失败。另外显式核对 auto-upgrade-known-failures.json：如果它的 count 与
-// stock 差得离谱（< stock 的一半），打一条醒目告警——这说明有人在拿旧常数当基线，
-// 但告警只是告警，绝不再触发任何工作区重置。
-//
-// 取不到基线时宁可拒绝判定（reason 说清“请人工核对”），也不猜一个数放行。
-
+// 门禁只比较失败 ID 集合，绝不比较总数：同一总数可能“修好一个、弄坏一个”。
+// ID 格式与 run-all.js 的失败清单一致：`<测试文件> <错误明细>`。
 function readStockBaseline() {
   const tc = readJson(TEST_COUNT_PATH, null);
-  if (!tc || typeof tc.failed !== 'number' || tc.failed < 0) {
-    return { ok: false, reason: `读不到存量失败基线：${TEST_COUNT_PATH} 缺失或没有合法的 failed 字段，请先跑一次 node test/run-all.js` };
+  if (!tc || !Array.isArray(tc.failedIds) || !tc.failedIds.every(id => typeof id === 'string' && id.trim())) {
+    return { ok: false, reason: `读不到含 failedIds 的存量失败基线：${TEST_COUNT_PATH}。请用 test/run-all.js 的「失败的测试」清单生成 file::error ID 基线后再运行；缺失时拒绝放行` };
   }
-  return {
-    ok: true,
-    stock: tc.failed,
-    at: tc.at || null,
-    source: 'data/test-count.json',
-  };
+  return { ok: true, ids: [...new Set(tc.failedIds.map(id => normalizeFailureId(id.trim())))], at: tc.at || null, source: 'data/test-count.json' };
 }
 
-function parseTestResult(output) {
+function normalizeFailureId(id) {
+  let out = String(id || '');
+  out = out.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\b/g, '[time]');
+  out = out.replace(/\b(?:pid|PID)\s*[:=]?\s*\d+\b/g, '[pid]');
+  out = out.replace(/\b\d+(?:\.\d+)?\s*(?:ms|s)\b/g, '[duration]');
+  out = out.replace(/\/root\/hermes1\/skills\/ai\/mark-heartflow-skill/g, '[repo]');
+  out = out.replace(/(?:[A-Za-z]:\\|\/)[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+/g, '[path]');
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function parseFailureIds(output) {
   const text = String(output);
-  const summaryMatch = text.match(/测试结果:\s*(\d+)\s+通过,\s*(\d+)\s+失败/);
+  // 优先消费 runner 的结构化终局；它只包含最终父级失败清单，不会吞入子测试块。
+  const jsonLines = [...text.matchAll(/^\[TEST_RESULT_JSON\]\s+(\{.*\})\s*$/gm)];
+  if (jsonLines.length) {
+    try {
+      const parsed = JSON.parse(jsonLines[jsonLines.length - 1][1]);
+      if (Array.isArray(parsed.failedIds)) {
+        return [...new Set(parsed.failedIds.map(id => normalizeFailureId(id)))];
+      }
+    } catch (_) { /* 格式损坏时退回文本解析，安全失败 */ }
+  }
+
+  const ids = [];
+  const lines = text.split('\n');
+  let lastFailHeader = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*(?:FAILURES?|失败项|失败的?测试)\s*[:：]/.test(lines[i])) lastFailHeader = i;
+  }
+  if (lastFailHeader >= 0) {
+    for (let i = lastFailHeader + 1; i < lines.length; i++) {
+      const item = lines[i].match(/^\s{2,}[-•*]\s+(\S.*)$/);
+      if (item) { ids.push(normalizeFailureId(item[1])); continue; }
+      if (lines[i].trim() === '') continue;
+      break;
+    }
+  }
+  // 兼容旧文本输出：只读最后一个全量汇总，并避免重复合成已有文件级 crash/timeout。
+  const summaries = [...text.matchAll(/测试结果:\s*\d+\s+通过,\s*\d+\s+失败,\s*(\d+)\s+超时,\s*(\d+)\s+崩溃,\s*\d+\s+跳过/g)];
+  const extra = summaries[summaries.length - 1];
+  if (extra) {
+    const timeoutCount = Number(extra[1]);
+    const crashCount = Number(extra[2]);
+    const knownTimeouts = ids.filter(id => id.includes('[timeout]')).length;
+    const knownCrashes = ids.filter(id => id.includes('[crash]')).length;
+    for (let i = knownTimeouts; i < timeoutCount; i++) ids.push('__runner__::timeout');
+    for (let i = knownCrashes; i < crashCount; i++) ids.push('__runner__::crash');
+  }
+  const summaries2 = [...text.matchAll(/测试结果:\s*\d+\s+通过,\s*(\d+)\s+失败/g)];
+  const failed = summaries2.length ? Number(summaries2[summaries2.length - 1][1]) : 0;
+  const located = ids.filter(id => !id.startsWith('__runner__::') && !id.includes('[crash]') && !id.includes('[timeout]')).length;
+  if (failed > located) ids.push('__runner__::unlocated-failure');
+  return [...new Set(ids)];
+}
+
+function parseTestResult(output, baselineOverride = null) {
+  const text = String(output);
+  const summaries = [...text.matchAll(/测试结果:\s*(\d+)\s+通过,\s*(\d+)\s+失败/g)];
+  const summaryMatch = summaries[summaries.length - 1];
   if (!summaryMatch) {
-    return { ok: false, failedCount: -1, knownFailures: 0, newFailures: -1, reason: 'cannot parse test summary' };
+    return { ok: false, failedCount: -1, knownFailures: null, newFailures: -1, newFailureIds: [], reason: 'cannot parse test summary' };
   }
   const passed = parseInt(summaryMatch[1], 10);
   const failed = parseInt(summaryMatch[2], 10);
-
-  const baseline = readStockBaseline();
+  const currentIds = parseFailureIds(text);
+  const baseline = baselineOverride || readStockBaseline();
   if (!baseline.ok) {
-    // 没有基线就不判定，明确报“请人工核对”，由调用方决定中止。
-    return {
-      ok: false,
-      passed,
-      failed,
-      stockBaseline: null,
-      allowedFailures: null,
-      knownFailures: null,
-      newFailures: -1,
-      reason: baseline.reason,
-    };
+    return { ok: false, passed, failed, stockBaseline: null, allowedFailures: null, knownFailures: null, newFailures: -1, newFailureIds: [], reason: baseline.reason };
   }
-  const stockBaseline = baseline.stock;
-
+  const stock = new Set(baseline.ids);
+  const newFailureIds = currentIds.filter(id => !stock.has(id));
   const known = readJson(KNOWN_FAILURES_PATH, { count: null, updatedAt: null });
   const knownCount = typeof known.count === 'number' ? known.count : null;
-
-  const newFailures = Math.max(0, failed - stockBaseline);
-
-  // 手填常数与实测存量差得远 → 告警（不阻断、不重置任何东西）
-  let baselineWarning = null;
-  if (knownCount !== null && knownCount < stockBaseline / 2) {
-    baselineWarning =
-      `auto-upgrade-known-failures.json 的 count=${knownCount} 与实测存量失败 ${stockBaseline} 严重脱节` +
-      `（不足一半）。该文件已不再作为门禁基线，请人工核对后更新它，或直接删除 count 字段`;
-  }
-
+  const baselineWarning = knownCount !== null && knownCount < stock.size / 2
+    ? `auto-upgrade-known-failures.json 的 count=${knownCount} 与实测存量失败 ID ${stock.size} 个严重脱节；该文件不再作为门禁基线`
+    : null;
   return {
-    ok: newFailures === 0,
+    ok: newFailureIds.length === 0,
     passed,
     failed,
-    stockBaseline,
+    currentFailureIds: currentIds,
+    stockBaseline: baseline.ids,
     stockBaselineAt: baseline.at,
-    allowedFailures: stockBaseline,
-    knownFailures: Math.min(failed, stockBaseline),
+    allowedFailures: stock.size,
+    knownFailures: currentIds.filter(id => stock.has(id)).length,
     knownFailuresFileCount: knownCount,
     baselineWarning,
-    newFailures,
+    newFailures: newFailureIds.length,
+    newFailureIds,
   };
 }
 
 function runTests() {
+  // 必须在跑测试前冻结基线：run-all.js 结束时会覆盖 data/test-count.json，
+  // 事后再读等于拿“本次结果”当基线，任何新增失败都会被误判为存量。
+  const baselineBeforeRun = readStockBaseline();
   try {
     const out = execSync('node test/run-all.js', {
       cwd: ROOT,
@@ -641,11 +669,11 @@ function runTests() {
     });
     // [AUDIT-FIX 2026-11-23] 旧代码这里返回写死的 { ok: true, passed: 0, failed: 0 }，
     // 等于“跑成功也不做基线核对”。现在照样解析 stdout，让存量失败告警有机会打出来。
-    const parsed = parseTestResult(out);
+    const parsed = parseTestResult(out, baselineBeforeRun);
     return { ok: parsed.ok, output: out, parsed };
   } catch (e) {
     const output = e.stdout || e.message || '';
-    const parsed = parseTestResult(output);
+    const parsed = parseTestResult(output, baselineBeforeRun);
     return { ok: parsed.ok, output, parsed };
   }
 }
@@ -722,6 +750,24 @@ function gitCommitPush(message, baselineStatusSet) {
 // ─── 主流程 ────────────────────────────────────────────────────────────────
 
 async function main() {
+  if (!process.argv.includes('--locked')) {
+    // 全程持有内核 flock（含 git、测试、commit、push、失败回滚）。
+    // 父进程只负责拿锁并等待子进程，不执行任何仓库读写。
+    const lockPath = path.join(ROOT, 'data', '.auto-upgrade-hourly.flock');
+    fs.mkdirSync(path.dirname(lockPath), { recursive: true });
+    try {
+      // 不把锁 fd 传给 Node 子进程： flock 必须只由独立 wrapper 持有，
+      // 否则 wrapper 退出后子进程继承的同一 open file description 仍占着锁。
+      execFileSync('flock', ['-n', '-E', '75', lockPath, process.execPath, __filename, '--locked'], {
+        cwd: ROOT, stdio: 'inherit', timeout: 60 * 60 * 1000,
+      });
+    } catch (e) {
+      if (e.status === 75) console.error('[auto-upgrade] 未获得全程 flock，另一升级仍在运行，本轮安全跳过');
+      else console.error('[auto-upgrade] 锁内执行失败:', e.message);
+      process.exitCode = e.status || 1;
+    }
+    return;
+  }
   const startedAt = now();
   const entry = {
     startedAt,
@@ -737,7 +783,7 @@ async function main() {
   };
 
   try {
-    // 预检：确保工作区干净
+    // 全程 flock 已由外层获得；在锁内重查工作区与分支，不能信拿锁前的快照。
     const dirty = gitStatus();
     if (dirty.length > 0) {
       entry.status = 'failed';
@@ -762,6 +808,15 @@ async function main() {
       process.exit(1);
     }
     entry.baselineHead = baselineHead;
+    entry.lockVerifiedAfterAcquire = true;
+    const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim();
+    if (branch !== 'main') {
+      entry.status = 'failed';
+      entry.error = `expected main branch, got ${branch}`;
+      appendLog(entry);
+      console.log('[auto-upgrade] 当前分支不是 main，中止:', branch);
+      process.exit(1);
+    }
 
     const currentVersion = fs.readFileSync(VERSION_FILE, 'utf8').trim();
     entry.versionBefore = currentVersion;

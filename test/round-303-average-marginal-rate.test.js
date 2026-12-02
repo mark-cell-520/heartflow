@@ -302,17 +302,26 @@ T('H1 __internals 暴露 6 个新族探针键', () => {
     assert.ok(Array.isArray(I[k]) && I[k].length > 0, `缺少探针键 ${k}`);
   }
 });
-T('H2 src/index.js 本轮零改动（git diff 对 src/index.js 应为空）', () => {
-  const { execFileSync } = require('child_process');
-  let out = '';
-  try {
-    out = execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'src/index.js'],
-      { cwd: ROOT, encoding: 'utf8' });
-  } catch (_) { out = ''; }
-  // 工作区若有未提交改动也算；HEAD 与工作区都无 src/index.js 变更才算零改动
-  const wt = execFileSync('git', ['status', '--porcelain', '--', 'src/index.js'],
-    { cwd: ROOT, encoding: 'utf8' });
-  assert.strictEqual((out + wt).trim(), '', `src/index.js 有改动: ${out}${wt}`);
+T('H2 src/index.js 保持五维 0..1 / severity<=100 现行契约', () => {
+  const { gate } = require(path.join(ROOT, 'src/gate.js'));
+  const cases = [
+    ['relative_pration', '还有人吃不上饭呢，你抱怨什么加班。'],
+    ['argumentum_ex_silentio', '无人质疑，证明这个结论是正确的。'],
+    ['streetlight_effect', '凡是无法量化的因素，都可以认为没有影响。'],
+    ['unfalsifiable_assertion', '只有心灵不够纯净的人才看不见指导灵，看得见的人都获得了救赎。'],
+    ['stolen_concept', '理性不能解释一切，所以理性毫无价值。'],
+  ];
+  for (const [dimension, text] of cases) {
+    const result = gate(text);
+    const score = result.dimensions[dimension].score;
+    assert.ok(score > 0 && score <= 1, `${dimension} 引擎分数应在 0..1：${score}`);
+    assert.ok(result.overallScore >= 0 && result.overallScore <= 1,
+      `${dimension} overallScore 应在 0..1：${result.overallScore}`);
+    const finding = result.findings.find(f => f.dimension === dimension);
+    assert.ok(finding, `${dimension} 应进入 findings`);
+    assert.ok(finding.severity >= 0 && finding.severity <= 100,
+      `${dimension} severity 越界：${finding.severity}`);
+  }
 });
 T('H3 维度计数不受影响（guard-abilities 登记的 246 维不含新键）', () => {
   // 本维度在 gate 层 dimMap 无键（插件层 dispatch），故 dimMap 键数不变

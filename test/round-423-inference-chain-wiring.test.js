@@ -14,7 +14,7 @@ test('r423 接线：inferenceChain 与 causalInference 实例非 null 且已挂�
   assert.ok(hf._modules.causalInference, 'causalInference 必须注册进 _modules');
 });
 
-test('r423 接线：17 条路由自动生成且全部可 dispatch', async () => {
+test('r423 接线：18 条路由自动生成且全部可 dispatch', async () => {
   const hf = new HeartFlow({ silent: true });
   await hf.start();
   // r423 实测：hf.routes() 返回的是「子系统名 → 路由字符串数组」的对象表，
@@ -24,7 +24,7 @@ test('r423 接线：17 条路由自动生成且全部可 dispatch', async () => 
   const registered = routes.filter(r => !r.includes('[未注册'));
   const expected = [
     'inferenceChain.createChain', 'inferenceChain.addStep', 'inferenceChain.declareAssumption',
-    'inferenceChain.analyze', 'inferenceChain.expandChain', 'inferenceChain.getChain',
+    'inferenceChain.analyze', 'inferenceChain.analyzeText', 'inferenceChain.expandChain', 'inferenceChain.getChain',
     'inferenceChain.getStats', 'inferenceChain.clear',
     'causalInference.buildGraph', 'causalInference.trace', 'causalInference.getCauses',
     'causalInference.getEffects', 'causalInference.counterfactual',
@@ -33,9 +33,11 @@ test('r423 接线：17 条路由自动生成且全部可 dispatch', async () => 
   ];
   const missing = expected.filter(r => !registered.includes(r));
   assert.deepStrictEqual(missing, [], `缺失路由: ${missing.join(', ')}`);
-  assert.strictEqual(registered.length, 17, `17 条公开路由应全部可注册，实际 ${registered.length}`);
+  assert.strictEqual(registered.length, 18, `18 条公开路由应全部可注册，实际 ${registered.length}`);
   const stats = await hf.dispatch('inferenceChain.getStats');
   assert.ok(stats && typeof stats.totalChains === 'number', 'inferenceChain.getStats 须真实返回');
+  const textReport = await hf.dispatch('inferenceChain.analyzeText', '如果下雨，地面就会湿。下雨了，所以地面会湿。');
+  assert.strictEqual(textReport.valid, true, 'inferenceChain.analyzeText 须可 dispatch');
   const cstats = await hf.dispatch('causalInference.getStats');
   assert.ok(cstats && cstats.version === '2.0.0', 'causalInference.getStats 须真实返回');
 });

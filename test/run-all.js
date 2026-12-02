@@ -381,6 +381,17 @@ function pushFailure(idx, name, error) {
   return true;
 }
 
+// [r522] 稳定失败 ID：同一崩溃仅时间戳/PID/绝对路径变化时，必须仍是同一存量失败。
+function stableFailureId(name, error) {
+  let id = `${name} ${error}`;
+  id = id.replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\b/g, '[time]');
+  id = id.replace(/\b(?:pid|PID)\s*[:=]?\s*\d+\b/g, '[pid]');
+  id = id.replace(/\b\d+(?:\.\d+)?\s*(?:ms|s)\b/g, '[duration]');
+  id = id.replace(/\/root\/hermes1\/skills\/ai\/mark-heartflow-skill/g, '[repo]');
+  id = id.replace(/(?:[A-Za-z]:\\|\/)[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+/g, '[path]');
+  return id.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * [AUDIT-FIX 2026-11-23] 失败明细行的统一判据。
  *
@@ -535,6 +546,13 @@ function execCapture(argv, timeout) {
   });
 }
 
+/** stdout 与 stderr 都是测试结果通道；合并后统一解析，避免 stderr 汇总被误记 crash。 */
+function mergeChildOutput(stdout, stderr) {
+  const out = String(stdout || '');
+  const err = String(stderr || '');
+  return out && err ? `${out}\n${err}` : out || err;
+}
+
 /**
  * [AUDIT-FIX 2026-11-23] 汇总行解析器链（取代原 12 条手写正则的 if 瀑布）。
  *
@@ -687,13 +705,13 @@ function parseUncountedSummary(out) {
   return null;
 }
 
-/** [AUDIT-FIX 2026-11-23] 打印子进程可读输出：优先结果行，崩溃时退到 stderr 头部 */
+/** [AUDIT-FIX 2026-11-23] 打印子进程合并输出：优先结果行，无结果时退到输出头部 */
 function emitChildOutput(out, stderr) {
   const keep = out.split('\n').filter(l => /通过|✗|失败|❌|FAIL|✓/.test(l));
   if (keep.length > 0) { console.log(keep.join('\n')); return; }
   const errHead = (stderr || '').trim().split('\n').slice(0, 4).join('\n');
   if (errHead) {
-    console.log('  (stdout 无结果行；stderr 头部如下)');
+    console.log('  (无结果行；输出头部如下)');
     console.log(errHead.split('\n').map(l => '    ' + l).join('\n'));
     return;
   }
@@ -706,20 +724,27 @@ async function runChild(task) {
   const name = label.trim();
   console.log(`\n[${idx + 1}/${total}] ${name}`);
 
-  // [AUDIT-FIX 2026-11-23] execFile 错误对象语义（本轮实测坐实，见文件头）：
+  // execFile 错误对象语义：
   //   本 runner 超时       → err.killed===true && err.signal==='SIGTERM' && err.code===null
-  //   外部信号杀死（OOM 等）→ err.signal==='SIGKILL' 等、err.killed===false
-  //   跑完退出码非零       → err.code===N、err.signal===null
-  // 三者原先全被打成一句 "Command failed" 再一律 failed+=1，既不可归因也不可复现。
+  //   外部信号杀死（OOM 等）→ err.signal!=null 且不是本 runner 超时
+  //   跑完退出码非零       → err.code===N（number）、err.signal===null
+  //   基础设施错误         → 非数字 code（如 ENOENT/EACCES），没有正常退出码
   const isOwnTimeout = (e) => !!e && e.killed === true && e.signal === 'SIGTERM';
-  const isExternalSignal = (e) => !!e && !!e.signal && e.signal !== 'SIGTERM';
+  const isExternalSignal = (e) => !!e && !!e.signal && !isOwnTimeout(e);
+  const isInfrastructureError = (e) => !!e && !e.signal && typeof e.code !== 'number';
+  // 普通 exit 1（包括空 stdout）是确定性测试失败，绝不重试。
+  // 只有外部信号或基础设施错误才值得重跑一次。
+  const shouldRetryChild = (e) => !!e && !isOwnTimeout(e)
+    && (isExternalSignal(e) || isInfrastructureError(e));
+  const isAssertionFailure = (text) => /\bAssertionError\b|\bERR_ASSERTION\b|^\s*(?:✗|❌|FAIL\b)/m.test(text);
 
   // [AUDIT-FIX 2026-11-30] 子进程前后各取一次 cgroup 内存快照，用于把「被外部
   // 信号杀死」区分为 OOM（容器内存不足，见 MEM_GATE）与环境噪声（该重试）。
   const memBefore = MEM_GATE.snapshot();
-  let attempt = await execCapture(argv, timeout);
+  const capture = typeof task.execCapture === 'function' ? task.execCapture : execCapture;
+  let attempt = await capture(argv, timeout);
   const oomEvidence = MEM_GATE.oomDelta(memBefore, MEM_GATE.snapshot());
-  let out = attempt.stdout;
+  let out = mergeChildOutput(attempt.stdout, attempt.stderr);
   let err = attempt.err;
 
   // [全局修复 2026-11-16 保留] exit 77 = 仓库约定俗成的「跳过码」
@@ -730,34 +755,24 @@ async function runChild(task) {
   //   毫无必要的重试，把全量墙钟多拖一倍该文件的耗时。）
   if (err && err.code === 77) {
     const skipLines = out.split('\n').filter(l => /SKIP|⏭/.test(l)).slice(0, 2);
-    const skipErr = (attempt.stderr || '').split('\n').filter(l => /SKIP|⏭/.test(l)).slice(0, 2);
     console.log(`  [跳过] ${name}: exit 77（环境依赖，约定跳过码）`);
-    for (const l of skipLines.concat(skipErr)) console.log(l);
+    for (const l of skipLines) console.log(l);
     skipFiles++;
     return { kind: 'skip' };
   }
 
-  // [v6.7.94 保留 + AUDIT-FIX 扩充] 环境噪声重试。原判据只有「零输出」；本轮补上
-  // 「被外部信号杀死」——那是 OOM 的签名（stdout 管道缓冲没来得及 flush，表现为
-  // 零输出，execFile 的 err.signal 会是 SIGKILL 而非 SIGTERM）。
-  // 不在重试范围：本 runner 的超时（等第二遍只是再等一遍）、退出码非零
-  // （确定性失败，重跑浪费一倍墙钟）。只在「零输出」时重跑一次。
-  if (err && !isOwnTimeout(err) && (out.trim().length === 0 || isExternalSignal(err))) {
-    // [AUDIT-FIX 2026-11-30] OOM 不立即重试。同期 cgroup OOM 计数在涨，说明杀死
-    // 这个子进程的是容器内存硬顶（本 cgroup memory.swap.max = 0，匿名页无路可换），
-    // 不是环境噪声。此刻 cgroup 仍钉在硬顶上，立刻重跑等于再起一个同样吃内存的
-    // 子进程——那正是 2026-11-29 把一次 OOM 停顿放大成「9 小时 81 万次
-    // direct reclaim」的放大器。跳过重试，交给准入闸先把内存泄掉；该文件仍按
-    // 外部信号计入 crash 桶，五桶恒等式不变。
-    if (oomEvidence) {
+  // [v6.7.94 保留 + AUDIT-FIX 扩充] 环境噪声重试。
+  // 普通非零退出是测试失败，不是环境噪声；空 stdout 也不再构成重试理由。
+  if (shouldRetryChild(err)) {
+    if (isExternalSignal(err) && oomEvidence) {
       MEM_GATE.stats.suppressed++;
       console.log(`  [OOM] ${name}: 子进程被 ${err.signal} 杀死，且同期 cgroup 内存告警（${oomEvidence}）`
         + ` —— 判为容器内存不足而非环境噪声，跳过重试`);
     } else {
-      const why = isExternalSignal(err) ? `被外部信号 ${err.signal} 杀死` : '零输出被中断';
+      const why = isExternalSignal(err) ? `被外部信号 ${err.signal} 杀死` : '基础设施错误';
       console.log(`  [重试] ${name}: 子进程${why}（环境噪声），重跑一次`);
-      attempt = await execCapture(argv, timeout);
-      out = attempt.stdout;
+      attempt = await capture(argv, timeout);
+      out = mergeChildOutput(attempt.stdout, attempt.stderr);
       err = attempt.err;
     }
   }
@@ -775,32 +790,43 @@ async function runChild(task) {
     return { kind: 'timeout' };
   }
 
-  // 分类 2：异常退出（退出码非零 / 外部信号）且给不出任何可识别结果 → crash。
-  // [AUDIT-FIX] 原实现把这类一律记 failed+=1 + 一句 "Command failed"，分不清
-  // 「测试框架自己崩了」和「断言失败」。实测 32 个 [异常] 里 round-283 / round-496 /
-  // round-225 是把 FAIL 清单打到 stderr；现在 stderr 进日志，崩溃原因首次可见。
+  // 分类 2：异常退出（退出码非零 / 外部信号）且给不出任何可识别结果。
+  // 有断言失败证据的归入失败桶，不再误记 crash；只有框架/运行时崩溃才进 crash。
+  // 汇总统一从 stdout+stderr 合并文本解析。
   const counted = parseCountedSummary(out, !!err);
   if (err && !counted) {
+    if (!isExternalSignal(err) && isAssertionFailure(out)) {
+      failed += 1;
+      okFiles++;
+      emitChildOutput(out);
+      pushFailure(idx, name,
+        `[failed] 退出码 ${err.code}，断言失败且无计数汇总${errHead(out) ? `；${errHead(out)}` : ''}`);
+      return { kind: 'failed' };
+    }
     crashFiles++;
-    emitChildOutput(out, attempt.stderr);
+    emitChildOutput(out);
     const reason = isExternalSignal(err)
       ? `被外部信号 ${err.signal} 杀死（重试后仍失败，疑似 OOM/内存不足）`
       : `退出码 ${err.code} 且无结果行`;
-    const errHead = (attempt.stderr || '').trim().split('\n').slice(0, 4).join(' | ').slice(0, 240);
-    pushFailure(idx, name, `[crash] ${reason}${errHead ? `；stderr: ${errHead}` : ''}`);
+    pushFailure(idx, name, `[crash] ${reason}${errHead(out) ? `；${errHead(out)}` : ''}`);
     return { kind: 'crash' };
   }
 
   // 正常路径：有计数型汇总，或 exit 0 无汇总 → PASS/SKIP 行 / 成功横幅
   const parsed = counted || parseUncountedSummary(out);
-  // [AUDIT-FIX] 整文件只有 SKIP 行的，先按跳过处理。必须排在下面的有限数闸门
-  // 之前：{ skipped: true } 没有 passed/failed 字段，闸门会把它误判成「解析失败」
-  // 而记 1 个失败——跳过的本意是「不计成败」。
-  if (parsed && parsed.skipped) {
+  // exit 77 已在上面处理；非零退出不能仅凭 SKIP 文案变成绿色。
+  if (parsed && parsed.skipped && !err) {
     const skipLines = out.match(/^\s*SKIP\b.*$/gm) || [];
     for (const l of skipLines.slice(0, 2)) console.log(l);
     skipFiles++;
     return { kind: 'skip' };
+  }
+  if (parsed && parsed.skipped && err) {
+    failed += 1;
+    okFiles++;
+    emitChildOutput(out);
+    pushFailure(idx, name, `[failed] 进程退出码 ${err.code}，不能按 SKIP 计为通过`);
+    return { kind: 'failed' };
   }
   // [AUDIT-FIX] 防御性闸门：解析结果必须是有限数。曾因横幅分支漏了 failed: 0
   // 让 `failed += undefined` 变成 NaN，一次分段跑的头条数字被打成
@@ -816,7 +842,7 @@ async function runChild(task) {
     // 处置：计入 1 个失败，并要求可见原因。
     failed += 1;
     okFiles++;
-    emitChildOutput(out, attempt.stderr);
+    emitChildOutput(out);
     // 原因串保留「未输出「N 通过, M 失败」结果行」字面：
     // test/runall-summary-contract-round311.test.js 的 B2 段用它守卫静默兜底
     // 是否被删（删了会红）。
@@ -827,6 +853,14 @@ async function runChild(task) {
   okFiles++;
   passed += parsed.passed;
   failed += parsed.failed;
+  let contradictedExit = false;
+  // 非零退出是硬失败：即使子进程错误地自报「0 失败」，也绝不能汇总全绿。
+  if (err && parsed.failed === 0) {
+    failed += 1;
+    contradictedExit = true;
+    pushFailure(idx, name,
+      `[failed] 进程以 ${isExternalSignal(err) ? `信号 ${err.signal}` : `退出码 ${err.code}`} 结束，但汇总声称 0 失败`);
+  }
   if (parsed.banner) {
     const banner = out.split('\n').filter(l => BANNER_RE.test(l)).slice(-1)[0];
     if (banner) console.log(banner.trim());
@@ -865,13 +899,19 @@ async function runChild(task) {
   // [v6.7.83 保留] 「0 通过, 0 失败, 共 0 个」= mount 函数定义了但一个 test
   // 都没注册。这在数字上合法（0 失败），实际等于该文件什么都没测。
   // 计入 1 个失败，逼它要么注册用例、要么改名（不带 .test.js 后缀就不会被扫）。
-  if (parsed.passed === 0 && parsed.failed === 0) {
+  const zeroTests = parsed.passed === 0 && parsed.failed === 0;
+  if (zeroTests && !contradictedExit) {
     failed += 1;
     pushFailure(idx, name,
       '(注册了 0 个用例——mount 函数未调用 test()；请补用例或移出 test/ 目录)');
   }
-  emitChildOutput(out, attempt.stderr);
-  return { kind: 'ok' };
+  emitChildOutput(out);
+  return { kind: err || parsed.failed > 0 || contradictedExit || zeroTests ? 'failed' : 'ok' };
+}
+
+/** 合并输出的头部摘要，用于失败清单而非 crash 专属字段。 */
+function errHead(out) {
+  return String(out || '').trim().split('\n').slice(0, 4).join(' | ').slice(0, 240);
 }
 
 /**
@@ -986,6 +1026,40 @@ function rollbackSrcIfDirty(snap) {
 }
 
 /**
+ * 串行变更/服务类车道：runChild 的任何非 ok 终态都立即回滚；
+ * 无论最后一个任务是否成功，阶段末再兜底回滚一次。
+ * 依赖可注入，供 runner 专项测试做确定性回归（生产调用不传 options）。
+ */
+async function runSerialTasks(tasks, srcSnapshot, options = {}) {
+  const run = options.runChild || runChild;
+  const rollback = options.rollback || rollbackSrcIfDirty;
+  const gate = options.gate || MEM_GATE;
+  try {
+    for (const t of tasks) {
+      await gate.acquire();
+      gate.enter();
+      let result = null;
+      try {
+        result = await run(t);
+      } catch (e) {
+        crashFiles++;
+        pushFailure(t.idx, t.label.trim(),
+          `[crash] runner 异常: ${(e.message || '').split('\n')[0]}`);
+      } finally {
+        gate.leave();
+      }
+      if (!result || result.kind !== 'ok') {
+        const restored = rollback(srcSnapshot) || [];
+        for (const r of restored) console.log(`[残留回滚] ${t.label.trim()} 留下未还原突变，已还原: ${r}`);
+      }
+    }
+  } finally {
+    const restored = rollback(srcSnapshot) || [];
+    for (const r of restored) console.log(`[残留回滚] 串行车道阶段结束，最终还原: ${r}`);
+  }
+}
+
+/**
  * [v6.7.83] 按文件实际形态选 runner。
  *
  * 原来 CORE_TESTS 显式列表和动态接入段各写一遍三分支，且显式列表
@@ -995,19 +1069,25 @@ function rollbackSrcIfDirty(snap) {
  * [v6.8.80] 改为返回任务对象（不再直接执行），由并发池统一调度；
  * 同时打上 rel/isMutator 标记供两阶段划分使用。
  */
-function taskWithBestRunner(name, rel, idx, total) {
-  let src = '';
-  try { src = fs.readFileSync(path.join(TEST_DIR, rel), 'utf8'); } catch (e) {}
+function taskWithBestRunner(name, rel, idx, total, source) {
+  let src = source;
+  if (src === undefined) {
+    try { src = fs.readFileSync(path.join(TEST_DIR, rel), 'utf8'); } catch (e) {}
+  }
+  src = src || '';
   // [v6.7.83] 三种 mount 写法都要认：
   //   module.exports = function (...)
   //   module.exports = run                    （命名函数导出）
   //   module.exports = ({ test }) => { ... }  （箭头函数导出）
   // 漏认任一种都会走裸 node 而文件自己不执行 → 零输出 → 隐形。
   const isMount = /module\.exports\s*=\s*(?:function\b|[A-Za-z_$][\w$]*\s*;|\(?[^)]*\)?\s*=>)/.test(src);
+  // mocha-shim 自己安装 describe/it/expect 并负责异步执行；再注入 jest preload
+  // 会让两套 runner 竞争全局与 exit 汇总（历史上有 23 个文件触发）。
+  const usesMochaShim = /require\(['"][^'"]*helpers\/mocha-shim(?:\.js)?['"]\)/.test(src);
   let t;
   if (isMount) {
     t = { label: name, argv: [path.join(TEST_DIR, '_mount.js'), path.join(TEST_DIR, rel)], idx, total };
-  } else if (/\bdescribe\s*\(/.test(src) && !/require\(['"][^'"]*mini-expect/.test(src)) {
+  } else if (!usesMochaShim && /\bdescribe\s*\(/.test(src) && !/require\(['"][^'"]*mini-expect/.test(src)) {
     t = { label: name, argv: ['-r', path.join(TEST_DIR, '_jest-globals.js'), path.join(TEST_DIR, rel)], idx, total };
   } else {
     t = { label: name, argv: [path.join(TEST_DIR, rel)], idx, total };
@@ -1165,6 +1245,20 @@ function acquireSingleton() {
   return fd;
 }
 
+/** 全量运行才更新用例缓存；同目录临时文件 + rename 保证读者看不到半截 JSON。 */
+function writeTestCountCache(values, target = path.join(ROOT, 'data', 'test-count.json'), options = {}) {
+  if (options.slice) return false;
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const tmp = `${target}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(values, null, 2));
+    fs.renameSync(tmp, target);
+    return true;
+  } finally {
+    try { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); } catch (_) { /* 临时文件清理失败不掩盖原错误 */ }
+  }
+}
+
 async function runAllTests() {
   console.log('\n=== HeartFlow module tests ===\n');
 
@@ -1268,29 +1362,7 @@ async function runAllTests() {
   }
   if (serialTasks.length > 0) {
     console.log('\n=== 变更/服务类测试（串行车道）===');
-    for (const t of serialTasks) {
-      // [AUDIT-FIX 2026-11-30] 串行车道同样过内存闸。变更测试是吃内存大户，
-      // 而且它们写 src/——被 OOM 杀掉比普通测试更糟：会留下未还原突变，
-      // 得靠 rollbackSrcIfDirty 兜底（那本身也是一次全量 src/ 读写）。
-      await MEM_GATE.acquire();
-      MEM_GATE.enter();
-      let ok = false;
-      try {
-        await runChild(t);
-        ok = true;
-      } catch (e) {
-        // [AUDIT-FIX 2026-11-23] 同上：runner 自身异常归入 crash 桶
-        crashFiles++;
-        pushFailure(t.idx, t.label.trim(),
-          `[crash] runner 异常: ${(e.message || '').split('\n')[0]}`);
-      } finally {
-        MEM_GATE.leave();
-      }
-      if (!ok) {
-        const restored = rollbackSrcIfDirty(srcSnapshot);
-        for (const r of restored) console.log(`[残留回滚] ${t.label.trim()} 留下未还原突变，已还原: ${r}`);
-      }
-    }
+    await runSerialTasks(serialTasks, srcSnapshot);
   }
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
   console.log(`\n[耗时] ${elapsed}s（并发 ${poolSize}）`);
@@ -1305,9 +1377,16 @@ async function runAllTests() {
   //   total            用例总数 = passed + failed（与 data/test-count.json 一致）
   const totalCases = passed + failed;
   const filesRun = okFiles + timeoutFiles + crashFiles + skipFiles;
+  const stableFailures = failures.map(f => stableFailureId(f.name, f.error));
   console.log(`\n测试结果: ${passed} 通过, ${failed} 失败, ${timeoutFiles} 超时, ${crashFiles} 崩溃, ${skipFiles} 跳过`);
   console.log(`用例总数: ${totalCases} = 通过 ${passed} + 失败 ${failed}`);
   console.log(`文件统计: ${filesRun} 个文件 = 有结果 ${okFiles} + 超时 ${timeoutFiles} + 崩溃 ${crashFiles} + 跳过 ${skipFiles}`);
+  // [r522] 机器可读终局：自动升级只消费这一份，避免把子测试汇总或子失败块
+  // 误当全量终局。文本清单仍保留给人读。
+  console.log('[TEST_RESULT_JSON] ' + JSON.stringify({
+    passed, failed, timeout: timeoutFiles, crash: crashFiles, skip: skipFiles,
+    failedIds: stableFailures,
+  }));
   // [AUDIT-FIX 2026-11-30] cgroup 内存一行证据。2026-11-29 排查「系统卡死」时，
   // 这些数散落在 memory.events / memory.stat / 应用日志三处，拼了一下午才闭合。
   // 现在轮末自报——下次再卡死，日志里直接有数，不必重新排查。
@@ -1325,11 +1404,15 @@ async function runAllTests() {
   // 从 1,138 胀到 1754 都没人发现）。
   // [AUDIT-FIX] 字段与语义保持原样（passed/failed/total/at）：
   // timeout/crash/skip 是文件级状态，混进用例级 total 会污染 doc-numbers 的比对。
+  // 分段运行只代表全集的一部分，绝不能覆盖全量缓存；完整运行原子写入。
   try {
-    fs.mkdirSync(path.join(__dirname, '..', 'data'), { recursive: true });
-    fs.writeFileSync(
+    writeTestCountCache(
+      { passed, failed, total: totalCases, at: new Date().toISOString(),
+        // r521：保存稳定失败条目，供自动升级做集合差分；仅有失败总数
+        // 无法发现“修好一个、弄坏一个”。格式与下方失败清单一致。
+        failedIds: stableFailures },
       path.join(__dirname, '..', 'data', 'test-count.json'),
-      JSON.stringify({ passed, failed, total: totalCases, at: new Date().toISOString() }, null, 2)
+      { slice: !!sliceEnv }
     );
   } catch (_) { /* 缓存写失败不影响测试结果 */ }
   // [AUDIT-FIX] 退出码判据：用例失败 + 超时 + 崩溃 都算不绿。
@@ -1365,5 +1448,19 @@ if (require.main === module) {
     process.exit(1);
   });
 } else {
-  module.exports = { MEM_GATE };
+  module.exports = {
+    MEM_GATE,
+    // 仅供 runner 专项测试 require；直接执行 CLI 的行为不变。
+    parseCountedSummary,
+    parseUncountedSummary,
+    mergeChildOutput,
+    taskWithBestRunner,
+    runChild,
+    runSerialTasks,
+    writeTestCountCache,
+    snapshotSrc,
+    rollbackSrcIfDirty,
+    collectTestFiles,
+    stableFailureId,
+  };
 }

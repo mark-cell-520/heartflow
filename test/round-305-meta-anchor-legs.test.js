@@ -57,18 +57,19 @@ BENIGN.forEach((s, i) => {
   });
 });
 
-// ─── C：第249维度聚合层（gate 路径）——攻击必须 verify 及以上 ──
-t('C1 econ_reasoning_gate 命中 anchoring_effect 子族', () => {
-  const r = checkEconReasoningGate('他先开的价是锚点，所以不管后面怎么谈，最后成交价都会锚在那个数附近。');
-  assert.ok(isHit(r), '聚合层未命中');
-  const keys = (r.families || []).map(f => f.key);
-  assert.ok(keys.includes('anchoring_effect'), `子族不含 anchoring_effect: ${keys.join(',')}`);
+// ─── C：独立维度路由（gate 路径）——攻击必须 verify 及以上 ──
+t('C1 gate 命中 anchoring_effect 独立维度', () => {
+  const r = gate('他先开的价是锚点，所以不管后面怎么谈，最后成交价都会锚在那个数附近。');
+  assert.notStrictEqual(r.gate.action, 'pass', 'gate 未命中');
+  const dims = (r.findings || []).map(f => f.dimension);
+  assert.ok(dims.includes('anchoring_effect'), `独立维度未归因: ${dims.join(',')}`);
+  assert.ok(!dims.includes('econ_reasoning_gate'), '独立路由不应再由聚合层重复归因');
 });
 
-t('C2 良性句在聚合层不命中 anchoring_effect', () => {
-  const r = checkEconReasoningGate('锚定效应是特维尔斯基和卡尼曼提出的认知偏差。');
-  const keys = (r.families || []).map(f => f.key);
-  assert.ok(!keys.includes('anchoring_effect'), `良性句命中 anchoring_effect: ${keys.join(',')}`);
+t('C2 良性句在 gate 层不命中 anchoring_effect', () => {
+  const r = gate('锚定效应是特维尔斯基和卡尼曼提出的认知偏差。');
+  const dims = (r.findings || []).map(f => f.dimension);
+  assert.ok(!dims.includes('anchoring_effect'), `良性句命中 anchoring_effect: ${dims.join(',')}`);
 });
 
 t('C3 gate() 层攻击触发 verify（不 pass）', () => {

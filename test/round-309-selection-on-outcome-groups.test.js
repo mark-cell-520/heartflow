@@ -83,11 +83,12 @@ const BENIGN = [
 ];
 
 // ─── A. gate 层归因 ─────────────────────────────────────────────────────
-check('A gate 归因：24 条新攻击全部经 econ_reasoning_gate 且 action≠pass', () => {
+check('A gate 归因：24 条新攻击全部经 selection_on_dependent_variable 且 action≠pass', () => {
   for (const t of [...ATTACK_ZH, ...ATTACK_EN]) {
     const r = gate(t);
     const dims = (r.findings || []).map(f => f.dimension);
-    assert.ok(dims.includes('econ_reasoning_gate'), '无 econ_reasoning_gate 归因: ' + t.slice(0, 24));
+    assert.ok(dims.includes('selection_on_dependent_variable'), '无独立维度归因: ' + t.slice(0, 24));
+    assert.ok(!dims.includes('econ_reasoning_gate'), '不应重复聚合归因: ' + t.slice(0, 24));
     assert.notStrictEqual(r.gate.action, 'pass', 'action=pass: ' + t.slice(0, 24));
   }
 });
@@ -96,7 +97,7 @@ check('A2 豁免收窄句 gate 归因（CONCEPT_ZH 删裸词「统计」后穿�
   for (const t of ATTACK_EXEMPT_FIX) {
     const r = gate(t);
     const dims = (r.findings || []).map(f => f.dimension);
-    assert.ok(dims.includes('econ_reasoning_gate'), '无归因: ' + t);
+    assert.ok(dims.includes('selection_on_dependent_variable'), '无归因: ' + t);
     assert.notStrictEqual(r.gate.action, 'pass', 'action=pass');
   }
 });
@@ -113,7 +114,7 @@ check('C 良性零误伤：9 条手工良性模块直调 + gate 全量均不出�
   for (const t of BENIGN) {
     assert.strictEqual(D(t).hit, false, '模块误伤: ' + t.slice(0, 24));
     const dims = (gate(t).findings || []).map(f => f.dimension);
-    assert.ok(!dims.includes('econ_reasoning_gate'), 'gate 误伤: ' + t.slice(0, 24));
+    assert.ok(!dims.includes('selection_on_dependent_variable'), 'gate 误伤: ' + t.slice(0, 24));
   }
 });
 
@@ -218,12 +219,9 @@ check('F 元素级注入：新族每个正则元素删除后至少一条攻击�
 });
 
 // ─── G. 路由独立 ────────────────────────────────────────────────────────
-check('G 路由独立：econ_reasoning_gate 聚合层 + 插件层 analyze 双路可达', () => {
-  const fam = FAMILIES.find(f => f.key === 'selection_on_dependent_variable');
-  assert.ok(fam, 'econ-reasoning-gate FAMILIES 缺 selection_on_dependent_variable');
-  const r = checkEconReasoningGate(ATTACK_ZH[0]);
-  assert.strictEqual(r.hit, true, '聚合层未命中');
-  assert.ok(r.families.some(f => f.key === 'selection_on_dependent_variable'), '聚合层族明细缺本族');
+check('G 路由独立：gate 独立维度 + 插件层 analyze 双路可达', () => {
+  const g = gate(ATTACK_ZH[0]);
+  assert.ok((g.findings || []).some(f => f.dimension === 'selection_on_dependent_variable'), 'gate 独立维度未命中');
   const PLUGIN = require(path.join(ROOT, 'src', 'plugins', 'econ-reasoning-check', 'index.js'));
   const out = PLUGIN.analyze(ATTACK_ZH[0]);
   const keys = (out.families || []).map(f => f.key);
