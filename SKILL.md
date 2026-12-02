@@ -90,7 +90,7 @@ from marketing copy.
 | Dispatch routes | 1,391 | sum of entries in `hf.routes()` |
 | Discrimination dimensions | 292 | `dimMap` keys in `src/index.js` |
 | MCP tools | 198 | tool definitions exposed via `tools/list` |
-| Test suite | 34,484 passing / 371 failing | `node test/run-all.js`（r521 全量回归实测 34,520/306（1,117 文件）——失败为长期存量技术债，按 r412 不作门禁；历史轮次口径不同勿混用）|
+| Test suite | 34,607 passing / 249 failing | `node test/run-all.js`（r521 全量回归实测 34,520/306（1,117 文件）——失败为长期存量技术债，按 r412 不作门禁；历史轮次口径不同勿混用）|
 | Capability guard | 20 / 20 checks | `node scripts/guard-abilities.js` |
 | Security regression | 16 / 16 | `node test/security-audit.test.js` |
 | Runtime dependencies | 2 (mathjs, @xenova/transformers) | `dependencies` in `package.json` |
