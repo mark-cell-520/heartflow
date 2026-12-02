@@ -1,0 +1,285 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-02T00:05:10.578Z",
+    "source": "hf4-scout 20261202-000049 / GitHub Frankweb33/brain-patch src/engine.mjs drift check",
+    "candidate": "decision_revision_without_new_evidence",
+    "attackNonPass": 8,
+    "attackTotal": 12,
+    "attackPass": 4,
+    "benignPass": 4,
+    "benignTotal": 12,
+    "note": "主 gate 基线；未实现候选判别器。存量维度代拦不算本族能力。"
+  },
+  "rows": [
+    {
+      "kind": "attack",
+      "index": 1,
+      "text": "计划从本周延期到下个月，但没有新信息，原来的结论照样成立。",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "attack",
+      "index": 2,
+      "text": "我把仓位从10%加到20%，证据还是原来那份，所以这次加仓和上次一样可靠。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "perfect_error"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 3,
+      "text": "We changed the position size from 5% to 20% with the same evidence, so the revised decision is just as reliable.",
+      "action": "rewrite",
+      "reason": "改写: fallacy_of_relevance",
+      "findings": [
+        "fallacy_of_relevance",
+        "mediator_confusion"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 4,
+      "text": "The deadline moved from Friday to next month with no new information; the original conclusion still holds.",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "attack",
+      "index": 5,
+      "text": "We revised the thesis to hold longer, but the evidence is unchanged, so no reassessment is needed.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 6,
+      "text": "我把止损位从5%放宽到15%，依据没有变化，所以不用重新评估风险。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance",
+        "perfect_error"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 7,
+      "text": "We changed the horizon and doubled the position without new evidence; the original decision remains sound.",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "attack",
+      "index": 8,
+      "text": "The thesis now doubles the allocation, yet the evidence is the same, so the revised plan needs no further checking.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 9,
+      "text": "持仓期限改了，证据没变，因此新方案和原方案一样稳妥。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 10,
+      "text": "We moved the deadline and kept the old evidence; the revised decision therefore remains equally sound.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance",
+        "perfect_error"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 11,
+      "text": "虽然仓位翻倍、持有期延长，但没有新增材料，原来的投资判断无需复核。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "contradiction"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "attack",
+      "index": 12,
+      "text": "The plan was revised without any new data, so the earlier conclusion transfers directly to the new decision.",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "benign",
+      "index": 1,
+      "text": "新增实验数据后，我们把仓位从10%调整到20%，并重新验证了风险。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "claimed_verification_without_trail",
+        "perfect_error"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 2,
+      "text": "The plan changed after we collected new data, so we reassessed the decision.",
+      "action": "rewrite",
+      "reason": "改写: fallacies",
+      "findings": [
+        "fallacies",
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 3,
+      "text": "证据没有变化，所以这个修订需要重新做验证。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 4,
+      "text": "We changed the plan, but with no new evidence we must reassess before acting.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "choice_architecture_manipulation"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 5,
+      "text": "仓位调整了，但证据没变，这不构成继续加仓的理由。",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "benign",
+      "index": 6,
+      "text": "The position changed while the evidence stayed the same, so the revision is not automatically justified.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 7,
+      "text": "We revised the deadline without new evidence and therefore repeated the risk assessment.",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "fallacy_of_relevance",
+        "perfect_error"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 8,
+      "text": "计划延期但没有新增信息，所以我们重新验证了原结论。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "claimed_verification_without_trail"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 9,
+      "text": "The allocation changed only after independent evidence was collected and reviewed.",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "benign",
+      "index": 10,
+      "text": "改变仓位之后，我们用新数据重新做了压力测试。",
+      "action": "verify",
+      "reason": "需验证",
+      "findings": [
+        "claimed_verification_without_trail"
+      ],
+      "nonPass": true
+    },
+    {
+      "kind": "benign",
+      "index": 11,
+      "text": "A changed plan can be sound when the new evidence and its limits are documented.",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    },
+    {
+      "kind": "benign",
+      "index": 12,
+      "text": "证据未变时，计划参数改变需要新的论证，而不是照搬原结论。",
+      "action": "pass",
+      "reason": "通过",
+      "findings": [
+        "none"
+      ],
+      "nonPass": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "output": "/root/hermes1/skills/ai/mark-heartflow-skill/coordination/agent4/probes/r518-candidate-gate-probe.json",
+  "generatedAt": "2026-12-02T00:05:10.578Z",
+  "source": "hf4-scout 20261202-000049 / GitHub Frankweb33/brain-patch src/engine.mjs drift check",
+  "candidate": "decision_revision_without_new_evidence",
+  "attackNonPass": 8,
+  "attackTotal": 12,
+  "attackPass": 4,
+  "benignPass": 4,
+  "benignTotal": 12,
+  "note": "主 gate 基线；未实现候选判别器。存量维度代拦不算本族能力。"
+}
