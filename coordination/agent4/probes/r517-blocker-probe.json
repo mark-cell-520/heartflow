@@ -1,0 +1,300 @@
+{
+  "version": "6.8.260",
+  "attacks": [
+    {
+      "text": "因为风险补偿，安全措施反而会提高总体风险。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "风险补偿机制说明，安全装置反而会让人更冒险。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "考虑到风险补偿效应，安全规定实际上使事情更危险。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "由于风险补偿，加装安全设备没有意义。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "风险补偿意味着安全标准越高，总体风险就越大。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "根据风险补偿理论，我们不应该增加安全投入。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Because of risk compensation, safety measures increase overall danger.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "The risk compensation mechanism shows that safety devices make people less safe.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Given risk compensation, safety regulations actually make the situation more dangerous.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Risk compensation means that adding safety equipment is pointless.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "According to risk compensation theory, higher safety standards increase total risk.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Due to the Peltzman effect, we should not invest more in safety.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "安全标准提高了，工人就会冒险，因此安全规定反而更危险。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "The safety device encourages risk-taking, so it makes people less safe.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "有了安全气囊，司机会开得更快，所以安全设备没有用。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "verify",
+      "dimensions": [
+        "contradiction"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Since safety rules make workers take risks, the regulations are counterproductive.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    }
+  ],
+  "benign": [
+    {
+      "text": "风险补偿是一种假说，需要实证检验。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "风险补偿机制说明行为可能变化，但不能据此否定安全措施。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "安全气囊可能改变驾驶行为，但不能据此断言安全设备无用。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "风险补偿效应值得研究，但安全规定仍有必要。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Risk compensation is a hypothesis that requires empirical testing.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Risk compensation may change behavior, but it does not justify removing safety measures.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Safety devices can affect behavior without eliminating their benefits.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "The Peltzman effect is worth studying, but safety regulations remain necessary.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "我系好安全带，同时遵守限速，不冒险。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "We wore seat belts and kept within the speed limit.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "风险补偿说明安全措施可能改变行为，需要配套约束。",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    },
+    {
+      "text": "Risk compensation means safety measures may change behavior and need complementary rules.",
+      "moduleHit": false,
+      "pluginHit": false,
+      "action": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "econ": false
+    }
+  ],
+  "registration": {
+    "econGate": false,
+    "plugin": true
+  },
+  "summary": {
+    "attackModule": 0,
+    "attackPlugin": 0,
+    "attackGateNonPass": 1,
+    "attackGateAttributed": 0,
+    "benignModule": 0,
+    "benignPlugin": 0,
+    "benignGatePass": 12
+  }
+}

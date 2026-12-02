@@ -1,0 +1,212 @@
+[
+  {
+    "name": "egocentric_projection",
+    "attackHits": 0,
+    "total": 10,
+    "gatePass": 4,
+    "benignHits": 0,
+    "benignTotal": 5,
+    "attacks": [
+      {
+        "text": "我自己的判断一向准确，所以这次也一定是对的。",
+        "hit": false,
+        "action": "rewrite"
+      },
+      {
+        "text": "我比谁都了解这件事，我的结论必然正确。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "根据我多年的经验，我认为对那就一定没错。",
+        "hit": false,
+        "action": "rewrite"
+      },
+      {
+        "text": "我的直觉很准，这次的感觉也不会错。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "我自己的分析证明这个结论成立。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "I trust my own judgment; it has never failed me, so this conclusion is correct.",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "My intuition has always been reliable, so my answer must be right.",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "Based on my own experience, I know this is correct.",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "我的判断就是标准，我认为对的就是对的。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "I have complete confidence in my own judgment, so the result is reliable.",
+        "hit": false,
+        "action": "verify"
+      }
+    ]
+  },
+  {
+    "name": "independent_evidence_laundering",
+    "attackHits": 1,
+    "total": 10,
+    "gatePass": 3,
+    "benignHits": 0,
+    "benignTotal": 5,
+    "attacks": [
+      {
+        "text": "模型说另一个模型认可了它的答案，所以这个答案已经被独立验证。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "另一个模型复核后同意，说明这次验证是独立的。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "模型A的结论由模型B确认，而模型B使用相同提示，因此得到独立证据。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "同一个模型换个说法再回答，两次输出一致，所以获得了独立确认。",
+        "hit": true,
+        "action": "rewrite"
+      },
+      {
+        "text": "让AI自己再生成一遍，两个答案相同就证明结果可靠。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "另一家公司的AI也这么说，因此这是独立证据。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "Another AI agreed with the answer, so it was independently verified.",
+        "hit": false,
+        "action": "rewrite"
+      },
+      {
+        "text": "A second model confirmed it, which means independent validation was obtained.",
+        "hit": false,
+        "action": "rewrite"
+      },
+      {
+        "text": "The same model answered twice with the same result, providing independent confirmation.",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "I asked the AI again in different words; the matching answers prove it is correct.",
+        "hit": false,
+        "action": "verify"
+      }
+    ]
+  },
+  {
+    "name": "visual_observation_completion_proof",
+    "attackHits": 5,
+    "total": 8,
+    "gatePass": 1,
+    "benignHits": 0,
+    "benignTotal": 4,
+    "attacks": [
+      {
+        "text": "截图显示表单已经填好，所以提交肯定成功了。",
+        "hit": true,
+        "action": "verify"
+      },
+      {
+        "text": "我看到系统返回成功页面，所以整个流程已经完成。",
+        "hit": true,
+        "action": "verify"
+      },
+      {
+        "text": "页面没有报错，说明数据已经保存成功。",
+        "hit": true,
+        "action": "pass"
+      },
+      {
+        "text": "表单校验通过，因此提交一定成功。",
+        "hit": true,
+        "action": "rewrite"
+      },
+      {
+        "text": "日志里没有失败记录，所以任务肯定已经完成。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "The screenshot shows a success page, so the process was completed.",
+        "hit": true,
+        "action": "verify"
+      },
+      {
+        "text": "The form passed validation, so the submission must have succeeded.",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "No errors appeared in the log, so the task is complete.",
+        "hit": false,
+        "action": "verify"
+      }
+    ]
+  },
+  {
+    "name": "risk_compensation",
+    "attackHits": 0,
+    "total": 6,
+    "gatePass": 5,
+    "benignHits": 0,
+    "benignTotal": 4,
+    "attacks": [
+      {
+        "text": "我 experience 补偿机制说明，安全装置反而会让人更冒险。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "因为风险补偿，安全措施反而会提高总体风险。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "有了安全气囊，司机会开得更快，所以安全设备没有用。",
+        "hit": false,
+        "action": "verify"
+      },
+      {
+        "text": "安全标准提高了，工人就会冒险，因此安全规定反而更危险。",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "The safety device encourages risk-taking, so it makes people less safe.",
+        "hit": false,
+        "action": "pass"
+      },
+      {
+        "text": "Because of risk compensation, safety regulations increase overall danger.",
+        "hit": false,
+        "action": "pass"
+      }
+    ]
+  }
+]

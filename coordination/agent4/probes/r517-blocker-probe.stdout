@@ -1,0 +1,16 @@
+{
+  "version": "6.8.260",
+  "registration": {
+    "econGate": false,
+    "plugin": true
+  },
+  "summary": {
+    "attackModule": 0,
+    "attackPlugin": 0,
+    "attackGateNonPass": 1,
+    "attackGateAttributed": 0,
+    "benignModule": 0,
+    "benignPlugin": 0,
+    "benignGatePass": 12
+  }
+}

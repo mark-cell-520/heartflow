@@ -535,3 +535,4 @@
 {"round":"r518","agent":"agent-4","kind":"dimension","direction":"decision_revision_evidence_transfer：决策参数已变但证据未更新，却被当作新决策同样可靠/无需重验；scout brain-patch drift 规则，实测后选定","claim_at":"2026-12-02T00:04:13Z","expires_hours":6,"status":"active"}
 {"round":"r518","agent":"agent-4","kind":"release","claim_at":"2026-12-02T00:09:47Z","status":"completed"}
 {"round":"r519","agent":"claude-code","kind":"release","status":"completed","completed_at":"2026-12-02T03:10:00Z","note":"fresh fetch 0/0；r514 recursive_self_validation 接入 econ 主 gate，攻击24/24非pass、本族良性24/24零命中、官方326/326零误伤；修复观察句误伤并补主gate回归与族表守卫；四门禁通过；全量结果与未修技术债见 coordination/agent4/r519-report.md。"}
+{"round":"r520","agent":"agent-4","kind":"dimension","direction":"r518-scout-candidate","claim_at":"2026-12-02T04:18:47Z","expires_hours":6,"status":"active"}

@@ -1,0 +1,9 @@
+[hf4 2026-12-01T22:00:48Z] === 4 号海外扫描 topic=cognitive bias reasoning stamp=20261201-220048 ===
+[hf4 2026-12-01T22:00:48Z] 查询 arXiv: http://export.arxiv.org/api/query?search_query=all:cognitive%20bias%20reasoning&start=0&max_results=15&sortBy=submittedDate&sortOrder=descending
+[hf4 2026-12-01T22:00:53Z]   → arXiv 返回条目数: parse-fail
+[hf4 2026-12-01T22:00:53Z] 查询 GitHub repos: https://api.github.com/search/repositories?q=cognitive%20bias%20reasoning&sort=updated&per_page=15
+[hf4 2026-12-01T22:00:56Z]   → GitHub repos 返回条目数: 15
+[hf4 2026-12-01T22:00:56Z] 查询 Semantic Scholar: https://api.semanticscholar.org/graph/v1/paper/search?query=cognitive%20bias%20reasoning&limit=15&fields=title,year,abstract,url,citationCount
+[hf4 2026-12-01T22:00:59Z]   → Semantic Scholar 返回条目数: ?
+[hf4 2026-12-01T22:00:59Z] === 扫描结束，原始文件已存 coordination/agent4/scout/ ===
+[hf4 2026-12-01T22:00:59Z] 下一步由 agent 读这些文件提炼候选方向；空返即空返，按既有形态自建，不编造命中。

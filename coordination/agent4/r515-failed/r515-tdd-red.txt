@@ -1,0 +1,9 @@
+FAIL R515 mechanism attacks hit detector: 模块漏判: 因为风险补偿，安全措施反而会提高总体风险。
+FAIL R515 benign controls remain clean: 模块误伤: 因为有了安全带，我可以放心开快车。
+FAIL R515 all mechanism attacks are non-pass through real gate: 主门禁穿透: 因为风险补偿，安全措施反而会提高总体风险。 => {"action":"pass","reason":"通过"}
+FAIL R515 gate attributes mechanism attacks to risk family: 主门禁未归因到本族: 因为风险补偿，安全措施反而会提高总体风险。 => [{"dimension":"none","severity":0,"details":"未发现明显问题"}]
+FAIL R515 mechanism legs are load-bearing via injection: baseline miss
+FAIL R515 correction exemption remains load-bearing: CORRECT_ZH 非承重豁免
+PASS R515 original license family does not regress
+FAIL R515 injection contracts expose new families: missing injectable family MECHANISM_ZH
+结果: 1 通过, 7 失败, 共 8 个

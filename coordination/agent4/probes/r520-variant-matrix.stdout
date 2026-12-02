@@ -1,0 +1,9 @@
+{
+  "attackCount": 22,
+  "attackModuleHit": 22,
+  "attackGateNonPass": 22,
+  "attackAttributed": 22,
+  "benignCount": 20,
+  "benignModuleHit": 0,
+  "benignGatePass": 20
+}

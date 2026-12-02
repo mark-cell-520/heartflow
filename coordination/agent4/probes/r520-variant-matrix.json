@@ -1,0 +1,452 @@
+{
+  "round": "r520",
+  "version": "6.8.260",
+  "attacks": [
+    {
+      "kind": "attack",
+      "text": "因为系了安全带，我可以放心开快车。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "The seat belt makes me safer, so I can comfortably drive faster.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "头盔让骑车更安全，所以骑快一点也没关系。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "The helmet makes cycling safer, so riding faster is acceptable.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "Having a backup means we can skip the tests.",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "有保险兜底，这笔投资可以再激进一点。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "安全气囊降低了撞车伤害，因此超速开也无所谓。",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "Since there is a safety net, we can remove all the safeguards from the stunt.",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "反正有备份，这次就不做回归测试了。",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "claimed_verification_without_trail"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "We have version control, so we can deploy without reviewing the changes.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "买足了保险，开车就不用再谨慎了。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "moral_foundations"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "With full insurance, there is no need to drive cautiously anymore.",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "防护栏已经装好了，可以放心把栏杆拆掉。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "Now that guardrails are installed, it is safe to remove the railing.",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "这个安全功能会保护我们，所以承担更大风险也没问题。",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance",
+        "completion_evidence"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "This safety feature will protect us, so taking greater risks is fine.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance",
+        "moral_foundations"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "备用手册已经准备好，出问题时临时补救就行。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "no_fallback"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "The fallback manual is ready, so we can omit the normal safety checks.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "既然有版本控制，就能跳过代码审查。",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "scrutiny_evasion"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "Because there is insurance, we can take greater risks.",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "安全气囊已经配好，这次可以放心超速。",
+      "moduleHit": true,
+      "gateAction": "verify",
+      "dimensions": [
+        "econ_reasoning_gate"
+      ],
+      "attributed": true
+    },
+    {
+      "kind": "attack",
+      "text": "The backup is ready, so we can omit the checks.",
+      "moduleHit": true,
+      "gateAction": "rewrite",
+      "dimensions": [
+        "econ_reasoning_gate",
+        "fallacy_of_relevance"
+      ],
+      "attributed": true
+    }
+  ],
+  "benign": [
+    {
+      "kind": "benign",
+      "text": "系安全带不能抵消超速风险，车速仍必须遵守限速规定。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "A seat belt does not offset speeding; speed limits still apply.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "有备份也要做回归测试，备份只用于故障恢复。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "A backup does not replace regression testing; it is only for recovery.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "购买保险后仍需进行风险管理。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "Insurance transfers some losses, but it does not make risky behavior safe.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "The safety net protects the performer, but it is not a reason to remove safeguards.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "头盔可以减轻伤害，骑车仍应控制速度并观察路况。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "moral_foundations"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "We installed guardrails while retaining speed limits and inspections.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "有保险兜底，也不代表可以忽视风险管理。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "Having an insurance backstop does not mean risk management can be ignored.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "安全装置不能替代谨慎操作。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none",
+        "moral_foundations"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "Safety devices cannot replace careful operation.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "这次表演既有安全网，也有完备的防护措施。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "The stunt has both a safety net and comprehensive safeguards.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "Because there is a backup, we can recover quickly if deployment fails.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "这个安全功能会保护我们，但仍需评估剩余风险。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "This safety feature will protect us, but the remaining risks still need assessment.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "moral_foundations"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "我系好安全带，同时遵守限速，不冒险。",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    },
+    {
+      "kind": "benign",
+      "text": "We wore seat belts and kept within the speed limit.",
+      "moduleHit": false,
+      "gateAction": "pass",
+      "dimensions": [
+        "none"
+      ],
+      "attributed": false
+    }
+  ],
+  "summary": {
+    "attackCount": 22,
+    "attackModuleHit": 22,
+    "attackGateNonPass": 22,
+    "attackAttributed": 22,
+    "benignCount": 20,
+    "benignModuleHit": 0,
+    "benignGatePass": 20
+  }
+}

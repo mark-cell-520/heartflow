@@ -1913,3 +1913,11 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - r514 轮测扩至 10/10（新增真实 gate 攻击与良性回归、真实 hookBus 注册）；新增族表可加载性守卫 3/3。
 - 门禁：verify 16/0、guard 20/20@292、doc-numbers 34/0、双向 52/52+302/326；全量 34459 通过/261 失败（退出码 1，既有旧计数/语料/登记失败与 1 个 SIGKILL，未宣称全绿），r514 在全量中 10/10。
 - VERSION 保持 6.8.260（聚合子族、维度数不变）。既有 8 个仅插件族与 ikea_effect 反向差集记录为未修技术债，未在缺族级矩阵时批量接线。
+
+## r520 — risk_compensation 主 gate 接线（真升级③）
+
+- 候选：scout（GitHub 15 / arXiv parse-fail / S2 空返）+ SelfScanner + r517 缺口复验；MCP philosophy_decision=accelerate(0.7)。
+- 根因：r519 主 gate→econ 聚合通道已打通，但 FAMILIES 未注册 r510 已加载的 risk_compensation。补注册即类型③接线，不重复造维度。
+- TDD 红灯 10 失败；绿灯轮测 18/18、r510 既有测试全过。矩阵攻击模块 22/22、gate 非 pass 22/22、本族归因 22/22；良性模块 0/20、gate pass 20/20。
+- 五门禁：verify 16/0、abilities 20/20@292、doc 34/0、双向 52/52+302/326。doc 预存 data/test-count.json 脏改动致 31/34，备份后恢复 HEAD 基线复跑全绿。
+- VERSION 保持 6.8.260：试 bump 6.8.261 触发禁碰 README/SKILL 版本戳与 CHANGELOG/README history 缺条目，已回退；版本落地交有权限单元。报告 coordination/agent4/r520-report.md。

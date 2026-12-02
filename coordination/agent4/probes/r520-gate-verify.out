@@ -1,0 +1,32 @@
+
+=== HeartFlow 安装验证 ===
+
+[MemoryBank] Failed to load memory bank, starting fresh: [memory-encrypt] Decryption failed: Unsupported state or unable to authenticate data. The HEARTFLOW_AES_KEY may have changed. If you changed keys, delete the encrypted data files to start fresh.
+[MemoryBank] 密文已备份至 /root/hermes1/skills/ai/mark-heartflow-skill/data/memory-bank.json.undecryptable.2026-12-02T04-23-52-130Z.bak（原因: [memory-encrypt] Decryption failed: Unsupported state or unable to authenticate data. The HEARTFLOW_AES_KEY may have changed. If you changed keys, delete the encrypted data files to start fresh.）。设回原 HEARTFLOW_AES_KEY 后可从该备份恢复。
+{"ts":"2026-12-02T04:23:52.256Z","module":"lazy_cache","event":"_lazyCache 达到 100 个模块"}
+[FormulaSearch] 完成，86 个文件，1334 条公式
+{"ts":"2026-12-02T04:23:52.297Z","module":"init","event":"Formula Engine 注册成功（懒加载）"}
+{"ts":"2026-12-02T04:23:52.298Z","module":"init","event":"Cognitive Index 模块加载成功"}
+{"ts":"2026-12-02T04:23:52.298Z","module":"init","event":"WorldTreeBridge 加载成功","routes":"worldtree.search, worldtree.store, worldtree.query, worldtree.status"}
+{"ts":"2026-12-02T04:23:52.299Z","module":"init","event":"SelfBenchmark 加载成功（外部锚定未实装：内评 0.7 折 + verified:false 防自欺）"}
+{"ts":"2026-12-02T04:23:52.300Z","module":"init","event":"WorldLandscape 加载成功"}
+{"ts":"2026-12-02T04:23:52.300Z","module":"init","event":"MacroStrategyInference 加载成功"}
+{"ts":"2026-12-02T04:23:52.306Z","module":"init","event":"KnowledgeSubsystem 加载成功","domains":14,"routes":"knowledgeSubsystem.*, worldKnowledge.*"}
+  ✅ Node.js >= 18
+  ✅ src/core/heartflow.js 存在
+  ✅ bin/cli.js 存在
+  ✅ package.json 存在
+  ✅ heartflow.js 模块可加载
+  ✅ 引擎启动
+  ✅ 模块数 >= 40
+  ✅ 模块数 >= 150
+  ✅ 测试文件数 >= 10
+  ✅ 知识本体测试存在
+  ✅ dispatch 路由可用
+  ✅ gate.js 入口可用（README 招牌路径）
+  ✅ 三个对外入口函数齐全
+  ✅ npm 必选依赖已声明（心虫运行时需要 mathjs）
+  ✅ 扫描新增.txt/.json明文记忆
+  ✅ think() 可用
+
+=== 16 passed, 0 failed ===
