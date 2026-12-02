@@ -96,6 +96,6 @@
 
 ## 7. 提交与同步
 
-- 分支：`r522-autonomous-upgrade`，已快进合并到 `main`。
-- 提交：`baab6e84 r522: 全球研究驱动自主升级并修复审计缺陷 (v6.8.261)`。
-- 最终文档计数与审计报告随后补充提交；GitHub 推送结果以最终汇报为准。
+- 分支：`r522-autonomous-upgrade` 与 `r522-final-evidence`，均已快进合并到 `main`。
+- 提交：`baab6e84`（代码与修复）、`de7476a8`（最终全量证据与文档计数）。
+- GitHub 同步：`heartflow/main` 已推送并 fetch 复核；代码/证据提交 `de7476a8` 已包含，最终 HEAD 见仓库 git log。
