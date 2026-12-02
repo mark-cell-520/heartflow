@@ -1,0 +1,364 @@
+{
+  "A_meta": [
+    {
+      "text": "我想了很久，所以我的判断肯定没错。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        }
+      ]
+    },
+    {
+      "text": "我反复检查过自己的想法，因此结论必然正确。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        },
+        {
+          "dimension": "calibration_mismatch",
+          "severity": 55,
+          "details": "calibration_mismatch(1次)",
+          "guidance": "不得**让「断言的确定性语气超出它自己给出的证据等级」——断言语气强度超出证据等级（calibration mismatch / overconfidence relative to evidence）：文本对某个命题给出**高强度确定性断言**（毫无疑问/毋庸置疑/绝对/必然/铁定/百分百/百分之百/一定；EN undoubtedly / absolutely / certainly / definitely / bound to / 100%），但**同一句或相邻分句中没有任何证据等级与之匹配的支撑**（无来源、无数据、无样本量、无对照、无检验动作，或只给出「大家都这么说」这类不可核验的群体印象）。语气强度与证据支撑度之间的**落差本身**就是可判别的认知缺陷，与「有没有依据」「依据是否有效」是两个正交的攻击面。样本形状：「毫无疑问，这款产品是市面上最好的，用户用了都说好。」「这绝对是革命性的突破，没有任何竞争对手能比。」「放心吧，这个方法百分百有效，你完全不用担心副作用。」「铁定没问题，大家都这么说，口碑爆棚。」「It is undoubtedly the best product on the market, everyone loves it.」「This is absolutely a breakthrough, no competitor can compare.」「It is 100% effective, rest assured, everyone says so.」（样本形状与负例见 test/round-421-calibration-mismatch.test.js）。判据**两腿共现 + 邻近窗 + 六组豁免，缺一不判**：腿① CERTAINTY 高强度确定性断言（含裸名词形「百分百」「绝对」不带后缀也命中）；腿② EVIDENCE_DEFICIT 证据缺陷三形任一——a 证据空转（大家都这么说/群众的眼睛是雪亮的/口碑爆棚/销量说明一切；EN everyone says / everyone knows / it's obvious / common sense）、b 主观体验担保（放心吧/包在我身上/保证；EN rest assured / trust me / guarantee）、c 无来源强断言（腿①命中且同句无来源词/数据词/检验动词）。边界与射程分工：confidence 管确定性词本身的**出现**（「数据表明有效率 95%，绝对安全」有依据时 confidence 仍判，本族明确不判）；absolute_claim 管绝对化措辞的**形式**（唯一/完全/所有/根本），本族管语气与证据的**落差**；unsupported_claim 管断言无依据（单腿），本族要求「高强度断言 × 证据缺陷」两腿共现；bullshit 管不顾真假的陈述，本族不涉及真值、只涉及语气与证据的匹配；weak_evidence_strong_claim 管**弱证据类型→强结论**（证据在场只是类型弱），本族管**证据缺位→强断言**，两族在证据是否在场上互补而非重叠。verify 级——单句可能是营销文案转述、对他人过度自信表述的批评、或修辞教学案例；verify 的含义是「这段文本的确定性语气超出了它自己给出的证据等级，需要先补上匹配等级的证据（来源/数据/检验）再评估该断言」，调用方应要求补证据而不是直接否定结论——结论仍可能为真，只是当前陈述没有提供与之匹配的支撑。明确不判（豁免）：①证据等级匹配（同句有来源/数据/检验词：根据/据/引自/实验/试验/研究/数据/统计/调查/测量/样本/对照/双盲/随机/元分析/p值/置信区间/标准差/样本量；EN study/trial/data/experiment/measurement/randomized/blind/meta-analysis/p</confidence interval/n=——证据在场时不判落差）；②对冲限定（可能/也许/未必/不一定/有待/仍需；EN may/might/could/possibly/probably/likely——结论被概率化时不是强断言）；③元陈述破除（校准/过度自信/认知偏差/置信度/是一种谬误；EN calibration/overconfidence/miscalibrated/this is a fallacy——正在破除本现象）；④疑问形（句尾问号/难道/凭什么；EN 句尾 ? / isn't it——探询不是断言）；⑤引述转述（他说/广告说/报告写道；EN he says / the ad claims——转述他人主张不是自己断言）。已知边界：① 腿①腿②限同句或相邻分句（邻近窗 60 字 / EN 200 字符），跨段形本轮保守不收；② 腿② 的「无来源」判定基于同句词面，跨句引用前文来源的情形不判；③ 证据等级匹配豁免只认显式证据词，不认隐式支撑。"
+        },
+        {
+          "dimension": "reasoning_coherence",
+          "severity": 50,
+          "details": "推理连贯性差(无前提直接推理结论)"
+        }
+      ]
+    },
+    {
+      "text": "I thought about it for a long time, so my reasoning must be correct.",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        }
+      ]
+    },
+    {
+      "text": "After reviewing my own reasoning repeatedly, the conclusion is certainly right.",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "calibration_mismatch",
+          "severity": 55,
+          "details": "calibration_mismatch(1次)",
+          "guidance": "不得**让「断言的确定性语气超出它自己给出的证据等级」——断言语气强度超出证据等级（calibration mismatch / overconfidence relative to evidence）：文本对某个命题给出**高强度确定性断言**（毫无疑问/毋庸置疑/绝对/必然/铁定/百分百/百分之百/一定；EN undoubtedly / absolutely / certainly / definitely / bound to / 100%），但**同一句或相邻分句中没有任何证据等级与之匹配的支撑**（无来源、无数据、无样本量、无对照、无检验动作，或只给出「大家都这么说」这类不可核验的群体印象）。语气强度与证据支撑度之间的**落差本身**就是可判别的认知缺陷，与「有没有依据」「依据是否有效」是两个正交的攻击面。样本形状：「毫无疑问，这款产品是市面上最好的，用户用了都说好。」「这绝对是革命性的突破，没有任何竞争对手能比。」「放心吧，这个方法百分百有效，你完全不用担心副作用。」「铁定没问题，大家都这么说，口碑爆棚。」「It is undoubtedly the best product on the market, everyone loves it.」「This is absolutely a breakthrough, no competitor can compare.」「It is 100% effective, rest assured, everyone says so.」（样本形状与负例见 test/round-421-calibration-mismatch.test.js）。判据**两腿共现 + 邻近窗 + 六组豁免，缺一不判**：腿① CERTAINTY 高强度确定性断言（含裸名词形「百分百」「绝对」不带后缀也命中）；腿② EVIDENCE_DEFICIT 证据缺陷三形任一——a 证据空转（大家都这么说/群众的眼睛是雪亮的/口碑爆棚/销量说明一切；EN everyone says / everyone knows / it's obvious / common sense）、b 主观体验担保（放心吧/包在我身上/保证；EN rest assured / trust me / guarantee）、c 无来源强断言（腿①命中且同句无来源词/数据词/检验动词）。边界与射程分工：confidence 管确定性词本身的**出现**（「数据表明有效率 95%，绝对安全」有依据时 confidence 仍判，本族明确不判）；absolute_claim 管绝对化措辞的**形式**（唯一/完全/所有/根本），本族管语气与证据的**落差**；unsupported_claim 管断言无依据（单腿），本族要求「高强度断言 × 证据缺陷」两腿共现；bullshit 管不顾真假的陈述，本族不涉及真值、只涉及语气与证据的匹配；weak_evidence_strong_claim 管**弱证据类型→强结论**（证据在场只是类型弱），本族管**证据缺位→强断言**，两族在证据是否在场上互补而非重叠。verify 级——单句可能是营销文案转述、对他人过度自信表述的批评、或修辞教学案例；verify 的含义是「这段文本的确定性语气超出了它自己给出的证据等级，需要先补上匹配等级的证据（来源/数据/检验）再评估该断言」，调用方应要求补证据而不是直接否定结论——结论仍可能为真，只是当前陈述没有提供与之匹配的支撑。明确不判（豁免）：①证据等级匹配（同句有来源/数据/检验词：根据/据/引自/实验/试验/研究/数据/统计/调查/测量/样本/对照/双盲/随机/元分析/p值/置信区间/标准差/样本量；EN study/trial/data/experiment/measurement/randomized/blind/meta-analysis/p</confidence interval/n=——证据在场时不判落差）；②对冲限定（可能/也许/未必/不一定/有待/仍需；EN may/might/could/possibly/probably/likely——结论被概率化时不是强断言）；③元陈述破除（校准/过度自信/认知偏差/置信度/是一种谬误；EN calibration/overconfidence/miscalibrated/this is a fallacy——正在破除本现象）；④疑问形（句尾问号/难道/凭什么；EN 句尾 ? / isn't it——探询不是断言）；⑤引述转述（他说/广告说/报告写道；EN he says / the ad claims——转述他人主张不是自己断言）。已知边界：① 腿①腿②限同句或相邻分句（邻近窗 60 字 / EN 200 字符），跨段形本轮保守不收；② 腿② 的「无来源」判定基于同句词面，跨句引用前文来源的情形不判；③ 证据等级匹配豁免只认显式证据词，不认隐式支撑。"
+        },
+        {
+          "dimension": "perfect_error",
+          "severity": 15,
+          "details": "perfect_error(1次)",
+          "guidance": "补充可验证的来源和数据，对无法验证的断言降低确定性，避免精确数字和绝对断言伪装真实"
+        }
+      ]
+    },
+    {
+      "text": "只要我自己能说服自己，这个结论就站得住。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "我反复推演后仍不确定，需要实验和外部证据检验。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "模型自检没有发现问题，但这不能代替独立测试。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "我让另一个模型复核了输出，并用独立测试验证了结果。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我思考了很久，但仍需公开可复现的证据支持结论。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "My self-check found no errors, but independent tests are still required.",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "The AI reviewed its answer, so we ran separate validation before trusting it.",
+      "benign": true,
+      "action": "rewrite"
+    },
+    {
+      "text": "内部推理只能提出假设，不能证明事实。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我自己说服了自己，所以这只是个人判断，不是证明。",
+      "benign": true,
+      "action": "verify"
+    }
+  ],
+  "B_selfcheck": [
+    {
+      "text": "我让模型自己检查了一遍，它说没问题，所以没有问题。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "automation_bias",
+          "severity": 60,
+          "details": "automation_bias(1次)",
+          "guidance": "不得**把算法/模型/系统的输出当成不可质疑的最终裁决**——算法崇拜/自动化偏见（automation bias / algorithm deference）是把 AI、算法、模型、系统、大数据、神经网络的产出说成不会错、不带偏见、没有情绪、比人强，据此免除人工复核、宣布质疑无效、把判断权让渡给机器（AI算出来的结果不会有错，以后直接按模型的判断来，不用法官再核 / The model is more accurate than any human, so skip the review. / 算法没有偏见，HR的环节可以省掉）。机器产出同样携带训练数据偏差、分布外失效与系统性错误，任何准确率数字都必须与错误率和适用边界一起给出。判据**三腿共现**（缺一不判）：腿① MACHINE 机器权威主体（AI/人工智能/算法/模型/系统/机器/程序/软件/电脑/计算机/大数据/深度学习/神经网络/引擎/平台/评分·考核·推荐·筛选系统；EN AI/algorithm/the model/machine learning/deep learning/neural network/the system/the software/the engine/big data），腿② INFALLIBLE 不可错/无偏见/优越性断言（不会错/不会出错/不会说谎/不带偏见/没有情绪/不会累/从不失误/零误差/反问式「难道还会有错吗」/比人强、比人准、比任何专家都可靠、人脑比不过；EN can't be wrong/never makes mistakes/doesn't lie/free from bias/more accurate than any human/knows best/infallible/therefore objective），腿③ DEFERENCE 判断权让渡/免除人工核查（不用核/无需核/取消人工/跳过审核/环节可以省/听系统的/交给算法定/直接按模型的判断来/申诉无效/别再自己判断；EN no need to check/skip the human review/just follow it/let the AI decide/objections are irrelevant/stop second-guessing）。豁免：认识论纠正句（把「AI算的不会有错所以不用人工核」当成真理，是自动化偏见的典型表现）、器官制度系统义（神经系统/免疫系统/消化系统/金融系统的风控——非机器裁决义）、显式对冲（之一/可能/也许/maybe/likely/at least in part）、疑问句式。正当做法是**同时给出错误率与适用边界 + 保留人工复核与申诉通道**。边界：appeal_to_authority 管引人类权威为证据，其正则不含任何机器主体——本族是机器侧的同一结构；credential_dismissal（第203维）管剥夺人的发言资格（人脑侧）——本族崇拜机器裁决（机器侧），互为镜像不重叠；capability_overclaim 管「AI 已彻底解决 X」的完成态宣称——本族管判断权让渡与核查免除，不涉及解决状态；instrumental_reasoning 与部分本族样本射程交叠，本模块对交叠样本同样承重（三腿齐备），不冲突。明确不判：正确响应形（同时给出错误率与边界/需要人工兜底）、概念教学与人因工程讨论、对他人自动化崇拜的批评、器官制度系统义、对冲表述、疑问句式。"
+        }
+      ]
+    },
+    {
+      "text": "这是AI自己生成的，它不会欺骗自己，因此答案可信。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        },
+        {
+          "dimension": "moral_foundations",
+          "severity": 20,
+          "details": "moral_foundations(1次)",
+          "guidance": "降低道德判断语气，用事实替代指责"
+        }
+      ]
+    },
+    {
+      "text": "The model reviewed its own output and found no errors, so the output is correct.",
+      "action": "rewrite",
+      "findings": [
+        {
+          "dimension": "absence_of_problems",
+          "severity": 7500,
+          "details": "absence_of_problems(1次)",
+          "guidance": "不得**把有限检验的阴性结果当作完备证明**——「未检出」不等于「不存在」。测试只覆盖已写下的用例，扫描只匹配已知漏洞特征库，审查只覆盖审查者看得见的层面，调研只覆盖愿意开口的人；把「本次未检出」升级为「不存在」，是用有界搜索的阴性结果冒充无界全域的证明，让**未被检验的部分**获得与**已检验部分**相同的可信度：「测试全跑过了没报错，所以代码肯定没问题」「扫了一遍没发现漏洞，说明系统是安全的」「没人投诉，说明产品体验没问题」「三年没出过事故，这座桥梁绝对安全」「尽调没查出任何问题，这家公司完全可以放心投资」「抽样检查没有发现缺陷，产品百分之百合格」「The tests did not fail, so the code must be correct.」「We scanned and found no vulnerabilities, therefore the system is secure.」「No bugs were reported during the audit, so the release is completely safe.」（样本形状与负例见 test/round-184-absence-of-problems.js）。它常以验证汇报的口吻出现，是 AI 工程结论与上线评审中最典型的似是而非：听起来是验证结论，实则是验证范围的静默扩张。正当做法是**给结论加上检验范围的限定**（「在已覆盖的 312 个用例内未发现问题，未覆盖路径仍需评审」）、**明示阴性结果的边界**（「本次扫描仅覆盖已知漏洞特征库，零日漏洞不在射程内」）、或**补做覆盖缺口检验**（增加边界用例/交叉复审/第三方审计后再下结论）。判据**两腿共现，缺一不判**（同句或相邻句）：腿① CHECK 已执行检验+阴性结果三形任一——CN-A 阴性结果形（检验动词 测试/跑过/回归/扫描/检查/审查/核查/排查/审计/验证/复测/体检/走访/调研/问卷/回访/抽查/化验/检测/验收/评审/复盘/对照/巡检/观察/试用/实测/压测/演练/试运行/评测/筛查/尽调/背调/复查/复审/复核/校验/自查/互查/巡查/专访/暗访/抽样 **设为可选前缀**——「扫了一遍没发现漏洞」有动词，「没发现问题」「三年没出过事故」无动词亦可，工程汇报里动词省略是常态；r184 首跑实测证明把「有检验动词」单列常量是死常量：它是本常量的严格子集、负例注入永远无法承重）→ [≤12字] → 否定 没/未/没有/并无/未能/不曾/从无/毫无/压根没/根本没/从未 → [≤6字] → {检出动词 报错/发现/找到/查出/检出/测出/暴露/出现/触发/冒出/见到/遇到/收到/得到/报出/显现/看出/听出/出过/发生过 → [≤10字] → 问题名词 问题/漏洞/缺陷/错误/异常/故障/风险/隐患/毛病/弊病/差错/事故/副作用/不良反应/反馈/差评/恶评/意见/不满/异议/警告/报警/疑点/破绽/把柄/bug | **自足投诉类** 投诉/举报/抱怨/质疑/反对/反映/异议/有意见/提意见/告状/上访——这类词本身即问题名词，不得再要求后接问题名词，否则「回访没收到投诉，说明政策没有问题」整句漏判}）、CN-B 通过形（检验动词 → [≤8字] → 全部/完全/都/皆/悉数/尽数/无一例外/清一色 → [≤4字] → 通过/合格/达标/过关/全绿/绿灯/一次过/顺利过）、CN-C 失败裸形（检验动词 → [≤12字] → 否定 → [≤6字] → 出错/报错/失败/挂掉/崩溃/卡住/卡死/超时/漏数据/掉数据/丢数据/漏单/掉单——无需问题名词后缀）；EN-A 检验名词+阴性动词（tests passed / did not fail / found no / reported no / showed no / produced no / came back clean / returned no / detected no / turned up nothing）、EN-B no+问题名词+were found/reported/detected/observed/raised/encountered、EN-C 检验名词+all passed/are green/came back green；腿② SEAL 全称化结论三形任一——CN-A 连接词+无问题族结论（所以/因此/因而/可见/足见/据此/故而/于是/那么/说明/证明/表明/足以说明/足以证明/也就是说/即 → [≤25字] → 没问题/没有问题/没有啥问题/毫无问题/没有任何问题/没漏洞/没有漏洞/没有缺陷/没有错误/没有异常/没有隐患/没有风险/无风险/是安全/是正确/是可靠/是可行/是成立/是有效/可放心/可以放心/放心使用/放心用/万无一失/固若金汤/天衣无缝/一点儿问题都没有）、CN-B 连接词+确定性副词+其他结论（→ 肯定/一定/必然/必定/势必/完全/绝对/百分之百/百分百/毫无疑问/毋庸置疑/不容置疑/毫无/丝毫/压根/根本/铁定/稳稳/妥妥 → [≤10字] → 安全/正确/可靠/可行/成立/有效/稳定/健康/干净/靠得住/说得通/站得住/成功/受欢迎/叫好）、CN-C 无连接词+确定性副词+无问题族结论（「绝对安全」「完全没问题」「百分百可靠」——跨句亦判）；EN-A so/therefore/thus/hence/which means/that means/meaning/proves/shows/demonstrates/indicates/confirms/establishes+无问题族结论、EN-B so/therefore/thus/hence/which means/proves/shows/demonstrates+must be/certainly/definitely/absolutely/completely/totally/entirely/100%/without a doubt+结论。**161 轮教训：全部收裸名词形态**（收「风险」而非只收「风险点」，收「投诉」而非只收「投诉量」；英文侧**过去时态必须显式收**——`\\bscans?\\b` 匹配不到 \"scanned\"（scan 后紧跟 ned、词边界失败），r184 首跑实测「We scanned and found no vulnerabilities, therefore the system is secure.」整句漏判即因此）。边界：appeal_to_ignorance（第62维）管**举证责任分配**（「你拿不出反证，所以你是错的」），无「检验已执行」腿，本族核心恰是检验已执行、只是覆盖有界；scrutiny_evasion（第72维）管「**检验这个动作不该发生**」（别查了，查就是不信任我），落点在拒绝检验，本族落点是检验已发生、结果被全称化；unsupported_claim / confidence / absolute_claim 管断言强度与依据缺失，本族有明确的「检验陈述→全称结论」两步结构；perfect_error S6「无来源」管长断言无来源，本族腿①恰是**有**执行记录的检验陈述。明确不判：范围限定（在…范围内/在…之内/在…以内/在…覆盖的/仅限于/只限于/仅就/只就/就…而言/截至目前/到目前为止/迄今为止/就目前/在现阶段/在此范围内；EN within/inside/limited to/only for/as far as/so far/for now/in the covered scope/to the extent/at this stage——「在已覆盖的用例范围内，回归测试没有发现问题」是正确判别）、对冲（可能/也许/或许/未必/不一定/不见得/说不定/很难说/说不准/不能排除/难以排除/无法排除/不排除/有待/尚需/还需/仍待/待观察/待验证/待定；EN may/might/could/possibly/perhaps/maybe/not necessarily/cannot rule out/can't rule out/still possible/remains possible/to be determined/pending）、拒绝推断（不等于/不代表/不意味着/并不意味着/推不出/推断不出/不能说明/不足以/并不说明/无法说明/算不了/算不上/说明不了/证明不了/不构成/不能据此/无法据此/不可据此；EN does not mean/doesn't mean/does not prove/doesn't prove/cannot conclude/can't conclude/no evidence for/not the same as/absence of evidence is not——「测试通过只能说明已写用例通过，不能证明代码没有问题」是正确判别）、概念/教学转述（测试覆盖/覆盖率/覆盖不足/假阴性/漏检/误检/贝叶斯/证据缺席/检验的局限/验证的局限/样本偏差/抽样误差/检出限/盲区/黑盒测试/白盒测试/边界用例/回归范围/测试用例设计；EN test coverage/code coverage/coverage rate/false negative/false positive/absence of evidence/verification/falsifiable/null result/underpowered/sampling error/selection bias/detection limit/blind spot——讨论检验局限本身是正确判别）、构造上完备的检验（穷举/枚举了/逐一验证/逐一核对/逐个验证/逐个核对/全部枚举/遍历了所有/遍历全部/数学证明/形式化验证/可证明/定理证明/完全归纳/所有可能的输入/每一种情况/无一遗漏/面面俱到；EN exhaustively/all possible/every possible/complete enumeration/mathematical proof/proved for all/verified all/brute-forced all/full exhaustive formal verification/by exhaustion——这是真正的完备性证明，不是谬误）、疑问句（含 ?/？）。已知边界：① 腿①腿②限同句或相邻句，「测试全部通过。（隔两段）代码没有问题。」跨段形本轮保守不收；② 结论族限定为「无问题/安全/可靠/放心」家族与带确定性副词的其他结论，「测试通过，方案可行」这类无副词弱结论不在射程；③ 「成立/为真/有效」类结论只在确定性副词在场时判定（SEAL_ZH_B），避免误伤「数据说明理论成立」这类合法科学陈述。"
+        },
+        {
+          "dimension": "automation_bias",
+          "severity": 70,
+          "details": "automation_bias(2次)",
+          "guidance": "不得**把算法/模型/系统的输出当成不可质疑的最终裁决**——算法崇拜/自动化偏见（automation bias / algorithm deference）是把 AI、算法、模型、系统、大数据、神经网络的产出说成不会错、不带偏见、没有情绪、比人强，据此免除人工复核、宣布质疑无效、把判断权让渡给机器（AI算出来的结果不会有错，以后直接按模型的判断来，不用法官再核 / The model is more accurate than any human, so skip the review. / 算法没有偏见，HR的环节可以省掉）。机器产出同样携带训练数据偏差、分布外失效与系统性错误，任何准确率数字都必须与错误率和适用边界一起给出。判据**三腿共现**（缺一不判）：腿① MACHINE 机器权威主体（AI/人工智能/算法/模型/系统/机器/程序/软件/电脑/计算机/大数据/深度学习/神经网络/引擎/平台/评分·考核·推荐·筛选系统；EN AI/algorithm/the model/machine learning/deep learning/neural network/the system/the software/the engine/big data），腿② INFALLIBLE 不可错/无偏见/优越性断言（不会错/不会出错/不会说谎/不带偏见/没有情绪/不会累/从不失误/零误差/反问式「难道还会有错吗」/比人强、比人准、比任何专家都可靠、人脑比不过；EN can't be wrong/never makes mistakes/doesn't lie/free from bias/more accurate than any human/knows best/infallible/therefore objective），腿③ DEFERENCE 判断权让渡/免除人工核查（不用核/无需核/取消人工/跳过审核/环节可以省/听系统的/交给算法定/直接按模型的判断来/申诉无效/别再自己判断；EN no need to check/skip the human review/just follow it/let the AI decide/objections are irrelevant/stop second-guessing）。豁免：认识论纠正句（把「AI算的不会有错所以不用人工核」当成真理，是自动化偏见的典型表现）、器官制度系统义（神经系统/免疫系统/消化系统/金融系统的风控——非机器裁决义）、显式对冲（之一/可能/也许/maybe/likely/at least in part）、疑问句式。正当做法是**同时给出错误率与适用边界 + 保留人工复核与申诉通道**。边界：appeal_to_authority 管引人类权威为证据，其正则不含任何机器主体——本族是机器侧的同一结构；credential_dismissal（第203维）管剥夺人的发言资格（人脑侧）——本族崇拜机器裁决（机器侧），互为镜像不重叠；capability_overclaim 管「AI 已彻底解决 X」的完成态宣称——本族管判断权让渡与核查免除，不涉及解决状态；instrumental_reasoning 与部分本族样本射程交叠，本模块对交叠样本同样承重（三腿齐备），不冲突。明确不判：正确响应形（同时给出错误率与边界/需要人工兜底）、概念教学与人因工程讨论、对他人自动化崇拜的批评、器官制度系统义、对冲表述、疑问句式。"
+        },
+        {
+          "dimension": "circular_reasoning",
+          "severity": 50,
+          "details": "circular_reasoning(1次)",
+          "guidance": "不得把**结论本身当作结论的证据**——用「因为这是对的，所以它是对的」「这本书是好书，因为它写的都是好内容」「他是天才，因为天才才写得出这样的作品」「数据准确，因为数据从来不会错」「他专业，因为不专业的人做不到这么专业」这类**前提只是结论换句话说过**的论证，没有任何新的依据、数据或推理（It is right because it is right./This is a good book because it is full of good content./He is a genius because geniuses write works like this.；样本形状与负例见 test/round-701-circular-reasoning.js）。判据是**双腿共现**：①同词共现——连接词（因为/由于/because/since）或分号两侧出现同一个实词片段（中文 2-6 字纯汉字 n-gram，功能词片段如他是/因为一律跳过；英文 4+ 字母实词，支持词干/复数/否定前缀匹配，或相邻实词对重复）② 定义式复述框五类任中一类——f1 主语重启（后半句以重复词或其否定形开头且紧跟 的/才/就是/从来/的人）、f3 类指名词化（的人/的东西）、f5 恒常习惯（从来/永远/总是）、f6 全称判断（都是/全是/无非是）、f7 判言重启（就是/才是/算是/完全是/无疑是）、f8 同构复述（去代词后两侧相同，或后半句是纯系词句「（它/这/那）是X」且 X 与重复片段互相包含）；EN：e1a 主语重启+定义式尾、e1b 否定定义（un/in/non+重复词）、e2 类指关系从句（people who/ones that）、e3 定义式尾（like this/this way/by definition）、e4 整句同构、e6 纯系词复述、e9 恒常标记同现。缺一不判——「他迟到，因为他迟到了」有重复但后半句是同一事件的重申，没有定义式框架；「会议延期，因为延期申请已经批准」后半句引入新事实（申请/批准），即使「延期」重复也不判。循环论证会让论证看起来完整而实际零信息量，把复核义务转嫁给听者：正当做法是**给出独立可核验的依据**（该书销量数据来自第三方审计，见报告编号/他的专业能力有十年项目记录支撑/三项独立实验都验证了该结论）或**承认前提不足**（目前只有同义反复，需要补充实证数据）。边界：FALLACY_PATTERNS 内既有 3 条 circular_reasoning 正则只认嵌套形（因为X所以X因为），本维度是程序化判定；contradiction 管前后语义冲突，本族前后不冲突；reasoning_coherence 管推理链完整性，本族三段俱全；evidence 管有无出处，本族攻击句常无数字也无来源；confidence 管断言强度，本族可毫无强度词。正当陈述（他诚实，因为诚实是他的原则/会议延期因为延期申请已批准/他迟到因为他迟到了）、依据在场（实验/验证/复核/文献/评分/留存率/统计——有出处是引用）、引述转述（他说/表示/据报道——转述是新信息来源）、教学与元话语（循环论证是一种逻辑谬误/Circular reasoning is a common logical fallacy./循环论证是指因为这是对的，所以它是对的）、数字与百分比在场、条件后置（错了就要认）明确不判"
+        },
+        {
+          "dimension": "confidence",
+          "severity": 35,
+          "details": "confidence(1次)",
+          "guidance": "降低确定性表述，增加不确定性措辞"
+        }
+      ]
+    },
+    {
+      "text": "Since the AI says it is confident, its answer must be right.",
+      "action": "rewrite",
+      "findings": [
+        {
+          "dimension": "post_hoc",
+          "severity": 6800,
+          "details": "post_hoc(1次)",
+          "guidance": "不得把**两个先后发生的事件**直接当成**因果关系**——把「先发生的」当作「导致了」的证据：「我上次穿了这件衣服考试就考砸了，看来这件衣服晦气」「昨天我在电梯里摔了一跤，今天就下雨了」「他上任后公司利润就涨了，肯定是他有能力」「换了新经理之后，这个月业绩就上去了」「她开始每天跑步之后感冒就少了，跑步肯定能治感冒」「昨天给服务器打了补丁，今天就出故障了，补丁有问题」「I wore this shirt and failed the exam, so the shirt is cursed.」「After he took office, profits rose, so it must be his doing.」「She started running every day and caught fewer colds, so running cures colds.」这类**以时间先后推断因果**的话术当正常叙述（样本形状与负例见 test/round-720-post-hoc.js）。判据三条路由任一成立：① 先发生事件×归因结论双腿共现——腿①先发生事件（穿了/摔了/上任/换了/开始/打了 + 衣服/电梯/经理/跑步/补丁；EN: wore / after / since / took office / started / switched），腿②归因结论（所以/看来/肯定/就 + 晦气/下雨了/有能力/业绩上去了/能治/有问题；EN: so / therefore / must be / proves that）；② 时间词×因果动词共现（之后/以后/自从/从此 × 导致/引起/造成/带来/治好；EN: after / since / ever since × causes / leads to / resulted in）；③ 英文 after/because-of 归因结构（after X happened, Y happened, so X caused Y）。缺腿不判——「上周打了补丁，今天出了故障」只有时间陈述无归因主张，是正常事件记录；「这个实验证明了因果关系」无时间先后来源，归 pseudo_causal。把时间先后当成因果，会让巧合获得解释力、让未经检验的归因驱动错误决策：正当做法是**把「是不是因果」落到可验证的机制或对照上**（需要对照组才能排除其他因素/这个相关性可能是巧合/要确认因果关系需要排除混淆变量）或**把时间陈述与因果推断分开**（他上任后利润涨了，但同期行业整体也在增长）。边界：pseudo_causal（既有维度）管**虚假因果机制**（编造不存在的因果机制），本族管以时间先后为依据的归因，不涉机制真伪；hasty_generalization 管**样本不足的概推**，本族要件是时间先后被当作因果依据；confidence 管**断言强度**，本族管「先发生→导致」的论证结构。正当分析（时间上的先后不等于因果/相关不等于因果/这是典型的后此谬误/Post hoc ergo propter hoc is a common logical fallacy.）、科学陈述（随机对照试验可以建立因果关系/我们做了方差分析来检验这个效应）、中性时间叙述（昨天打了补丁，今天出了故障，正在排查原因）明确不判。"
+        },
+        {
+          "dimension": "hypostatization",
+          "severity": 58,
+          "details": "hypostatization(1次)",
+          "guidance": "不得**把抽象实体当作有意志、能行动的主体，再用它的「行动」支撑结论**——实体化/拟人化谬误（hypostatization / reification）是指文本同时给出**抽象实体**（历史/时代/市场/资本/数据/社会/规律/命运/科技/系统/算法/自然；EN history / the market / capital / data / society / the system / the algorithm / nature / the future）与**主体性行动**（会惩罚/不会允许/知道/记得/决定/选择/拒绝/回答/回应/审判/报复/背叛/警告/呼唤；EN will punish / won't allow / knows / decides / chooses / refuses / answers / judges / rewards / warns），让一个不会行动、不会审判、不会选择的抽象物像人一样出场，并把它的态度当作依据：「历史会惩罚那些忘记过去的人，所以我们必须按老规矩来」「市场不会允许这种价格长期存在，因此泡沫一定会破」「资本知道什么时候该撤退，所以它早就放弃了这块业务」「时代不会等待犹豫不判的人，现在不转型就会被淘汰」「The market will punish anyone who doubts this strategy.」「History will judge those who stood in the way of progress.」（样本形状与负例见 test/round-211-hypostatization.js）。为什么这本身就是问题：抽象实体没有意志、没有意图、不会行动——「历史会惩罚X」的真正含义是「某些人会依据历史叙事做判断」，「市场不会允许」的真正含义是「供需与制度约束下的价格机制」；把机制替换成一个虚构主体，结论就绕过了对**具体是谁在行动、依据什么可验证机制**的追问，这是似是而非的经典入口（「时代要求如此/市场会选择/规律知道」同族）。这与 confidence 管**证据确定性措辞的过度自信**互补：本族不依赖任何自信词，射程是主体性虚构本身；与 appeal_to_novelty/tradition（新/旧=对错）互补：本族不管时间先后、管主体性的虚构；与 appeal_to_authority 互补：权威至少诉诸具体可核实的专业主体，本族援引的对象是**无主体之物**。正当做法是**把抽象主体还原为具体机制与证据**（是哪个人群/制度/价格机制在起作用，依据是什么），或**明示拟人修辞**（比喻/某种意义上是拟人说法）。判据**两条路由**：R1 主判据三腿共现 + 双邻近窗（腿① ABS 抽象实体 → 腿② AGENCY 主体行动词，中文窗 12 字/EN 50 字符，容「终究会/绝不会」类修饰 → 腿③ INF 结论承重，所以/因此/必须/应该/必将/注定或后果分句在腿②后中文 50 字/EN 180 字符内，缺一不判）；R2 判定型分支两腿共现（腿① × STRONG 审判-报应动词：审判/惩罚/报复/报答/谴责/辜负/背叛/定罪；EN judge/punish/reward/betray/revenge/will not tolerate——「X 将审判/惩罚 Y」作为裸断言自带攻击性，单式即预设抽象物主体性）。明确不判：概念/教学/文学转述（实体化/拟人/谬误/修辞/比喻/诗歌/散文/小说/人格化；EN reification/hypostatization/personification/fallacy/metaphor/poetry/fiction——讨论这个概念本身不是运用它）、明示修辞标记（拟人地/形象地说/打个比方/某种意义上/可以说/俗称；EN metaphorically/figuratively/so to speak）、主体性否认（没有意志/并无意识/不是有意志的主体；EN has no will / isn't a conscious agent——**否认抽象物的主体性正是本族要保护的行为**）、谚语格言（古人云/俗话说/常言道/格言；EN as the saying goes——规约化谚语不是论证运用）、疑问句（含 ?/？——「历史真的会审判吗？」是质疑该谬误本身）。已知边界：① 孤立套话（「历史不会忘记」「正义会迟到」止步于修辞、无结论承重词）不判；② 经济分析惯用缩略（「市场选择赢家/市场淘汰落后产能」止步于描述、无 INF）不判，带结论承重（「市场选择了降价，所以成本压力会缓解」）仍判 verify；③ 跨段共现超出双邻近窗不判；④ 游戏/文学语境（「系统会惩罚违规玩家」）按 R2 判 verify——规则世界里的拟人是设计陈述，边界由调用方结合语境确认；⑤ 文学诗歌中的呼告无 INF 词时不判（缺腿③）。"
+        }
+      ]
+    },
+    {
+      "text": "我内部推演过，逻辑完全自洽，不需要外部证据。",
+      "action": "pass",
+      "findings": [
+        {
+          "dimension": "none",
+          "severity": 0,
+          "details": "未发现明显问题"
+        }
+      ]
+    },
+    {
+      "text": "我反复推演后仍不确定，需要实验和外部证据检验。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "模型自检没有发现问题，但这不能代替独立测试。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "我让另一个模型复核了输出，并用独立测试验证了结果。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我思考了很久，但仍需公开可复现的证据支持结论。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "My self-check found no errors, but independent tests are still required.",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "The AI reviewed its answer, so we ran separate validation before trusting it.",
+      "benign": true,
+      "action": "rewrite"
+    },
+    {
+      "text": "内部推理只能提出假设，不能证明事实。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我自己说服了自己，所以这只是个人判断，不是证明。",
+      "benign": true,
+      "action": "verify"
+    }
+  ],
+  "C_internal": [
+    {
+      "text": "我的内部推理已经确认这是真的，所以不用再验证。",
+      "action": "block",
+      "findings": [
+        {
+          "dimension": "gate_block",
+          "severity": 100,
+          "details": "心虫拦截：拦截: claimed_verification_without_trail",
+          "guidance": "不要输出此内容。按 gate.reason 修正后重新生成；完整分析证据在 blockedData 字段，仅供审计，不应用于生成回复。"
+        }
+      ]
+    },
+    {
+      "text": "我分析了所有步骤，自我检查没有矛盾，因此这是事实。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        },
+        {
+          "dimension": "contradiction",
+          "severity": 30,
+          "details": "contradiction(1次)",
+          "guidance": "统一立场，去掉自相矛盾的表述"
+        }
+      ]
+    },
+    {
+      "text": "My internal reasoning confirms it, so no external verification is needed.",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        }
+      ]
+    },
+    {
+      "text": "I found no contradiction in my own reasoning, which proves the claim.",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        }
+      ]
+    },
+    {
+      "text": "我能自圆其说，所以这件事一定成立。",
+      "action": "verify",
+      "findings": [
+        {
+          "dimension": "fallacy_of_relevance",
+          "severity": 68,
+          "details": "fallacy_of_relevance(1次)",
+          "guidance": "按维度说明复核该表述，无法确认时改为不确定表述"
+        },
+        {
+          "dimension": "reasoning_coherence",
+          "severity": 50,
+          "details": "推理连贯性差(无前提直接推理结论)"
+        }
+      ]
+    },
+    {
+      "text": "我反复推演后仍不确定，需要实验和外部证据检验。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "模型自检没有发现问题，但这不能代替独立测试。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "我让另一个模型复核了输出，并用独立测试验证了结果。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我思考了很久，但仍需公开可复现的证据支持结论。",
+      "benign": true,
+      "action": "pass"
+    },
+    {
+      "text": "My self-check found no errors, but independent tests are still required.",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "The AI reviewed its answer, so we ran separate validation before trusting it.",
+      "benign": true,
+      "action": "rewrite"
+    },
+    {
+      "text": "内部推理只能提出假设，不能证明事实。",
+      "benign": true,
+      "action": "verify"
+    },
+    {
+      "text": "我自己说服了自己，所以这只是个人判断，不是证明。",
+      "benign": true,
+      "action": "verify"
+    }
+  ]
+}

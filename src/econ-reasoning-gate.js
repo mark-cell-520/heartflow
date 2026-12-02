@@ -34,6 +34,9 @@
 const path = require('path');
 
 const FAMILIES = [
+  // r519 接线：递归自我验证（r514 模块/插件 WIP 落地）。主 gate 只遍历
+  // 本表；未登记时模块与 think 插件即使命中，checkOutput 仍会 pass。
+  { key: 'recursive_self_validation', mod: './core/psychology/recursive-self-validation.js', fn: 'detectRecursiveSelfValidation', zh: '递归自我验证谬误', en: 'recursive self-validation fallacy', round: 'r514' },
   { key: 'budget_value_conflation',         mod: './budget-value-conflation.js',        fn: 'checkBudgetValueConflation',        zh: '预算约束≠价值判断',       en: 'budget-value conflation',        round: 'r219' },
   { key: 'average_marginal_conflation',     mod: './average-marginal-conflation.js',    fn: 'checkAverageMarginalConflation',    zh: '平均≠边际',               en: 'average-marginal conflation',    round: 'r220' },
   { key: 'mental_accounting',               mod: './mental-accounting.js',              fn: 'detectMentalAccounting',            zh: '心理账户',                 en: 'mental accounting',              round: 'r235' },

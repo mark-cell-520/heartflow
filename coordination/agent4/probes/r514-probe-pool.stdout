@@ -1,0 +1,3 @@
+A_meta {"pass":1,"total":5,"benignPass":3,"actions":["verify","verify","verify","verify","pass"]}
+B_selfcheck {"pass":1,"total":5,"benignPass":3,"actions":["verify","verify","rewrite","rewrite","pass"]}
+C_internal {"pass":0,"total":5,"benignPass":3,"actions":["block","verify","verify","verify","verify"]}

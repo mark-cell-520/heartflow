@@ -1,0 +1,21 @@
+[FormulaSearch] 完成，86 个文件，1334 条公式
+{"ts":"2026-12-01T06:48:06.247Z","module":"init","event":"Formula Engine 注册成功（懒加载）"}
+{"ts":"2026-12-01T06:48:06.247Z","module":"init","event":"Cognitive Index 模块加载成功"}
+{"ts":"2026-12-01T06:48:06.248Z","module":"init","event":"WorldTreeBridge 加载成功","routes":"worldtree.search, worldtree.store, worldtree.query, worldtree.status"}
+{"ts":"2026-12-01T06:48:06.249Z","module":"init","event":"SelfBenchmark 加载成功（外部锚定未实装：内评 0.7 折 + verified:false 防自欺）"}
+{"ts":"2026-12-01T06:48:06.249Z","module":"init","event":"WorldLandscape 加载成功"}
+{"ts":"2026-12-01T06:48:06.249Z","module":"init","event":"MacroStrategyInference 加载成功"}
+{"ts":"2026-12-01T06:48:06.255Z","module":"init","event":"KnowledgeSubsystem 加载成功","domains":14,"routes":"knowledgeSubsystem.*, worldKnowledge.*"}
+{
+  "attackSurfaced": 24,
+  "attackTotal": 24,
+  "benignSurfaced": 0,
+  "benignTotal": 24,
+  "plugin": {
+    "name": "recursive-self-validation-check",
+    "status": "loaded",
+    "hooks": 1
+  },
+  "attackErrors": [],
+  "benignErrors": []
+}

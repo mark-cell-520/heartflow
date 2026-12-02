@@ -1896,3 +1896,20 @@ think-pipeline _confidencePenalty 消费点由 1 号登记。
 - VERSION/package.json 保持6.8.260：bump需禁碰CHANGELOG/README history；主gate dimMap与think-pipeline消费点交1号。报告 coordination/agent4/r513-report.md。
 
 - r513 发布闭环：commit/push `fd9357879e65095ae9c947c6edf1d7a3d9b40ca6`，本地 HEAD == heartflow/main；仅重启 heartflow-mcp，health 6.8.260；MCP action 实跑攻击 hit=true、良性 hit=false。
+
+## r514 — recursive_self_validation（本轮无真升级，2026-12-01）
+
+- 候选：scout + SelfScanner + gate 实测，MCP philosophy_decision=accelerate。
+- 模块/插件 TDD 8/8；真实 think 攻击 surfaced 24/24、良性 0/24；官方良性 0/326。
+- 强制主门禁变体仅 20/24 非 pass，4 条穿透；插件 hook 不在 gate.checkOutput 调用链，接线需改禁碰的 src/index.js/src/pipeline.js。
+- blocker：写权限边界；未 bump、未提交、未重启。WIP 与真实返回见 coordination/agent4/r514-report.md 及 probes/r514-*。
+
+## r519 — 主 gate 接线修复与审计（2026-12-02）
+
+- fresh fetch 后本地与 heartflow/main 均为 d09f0f37，0/0 无分歧；保留并备份 r514–r517 WIP。
+- 修正 r514 阻塞误判：主 gate 已统一调用 econ 聚合器，只需在 src/econ-reasoning-gate.js 的 FAMILIES 注册，无需改 src/index.js/src/pipeline.js。
+- recursive_self_validation 接入主 gate；攻击 24/24 非 pass，本族良性 24/24 零命中，官方良性 326/326 零误命中。
+- 修复“自检没发现问题，但我仍不确定/实验仍在跑”观察句误伤：无推论桥梁的单纯无错误观察不再充当 proof。
+- r514 轮测扩至 10/10（新增真实 gate 攻击与良性回归、真实 hookBus 注册）；新增族表可加载性守卫 3/3。
+- 门禁：verify 16/0、guard 20/20@292、doc-numbers 34/0、双向 52/52+302/326；全量 34459 通过/261 失败（退出码 1，既有旧计数/语料/登记失败与 1 个 SIGKILL，未宣称全绿），r514 在全量中 10/10。
+- VERSION 保持 6.8.260（聚合子族、维度数不变）。既有 8 个仅插件族与 ikea_effect 反向差集记录为未修技术债，未在缺族级矩阵时批量接线。

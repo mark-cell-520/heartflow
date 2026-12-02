@@ -103,6 +103,7 @@ const FAMILIES = [
   { key: 'egocentric_projection',      mod: '../../core/psychology/egocentric-projection.js', fn: 'detectEgocentricProjection', group: 'econ',  zh: '自我中心投射',               en: 'egocentric projection',      round: 'r511' },
   { key: 'independent_evidence_laundering', mod: '../../core/psychology/independent-evidence-laundering.js', fn: 'detectIndependentEvidenceLaundering', group: 'econ', zh: '独立证据洗白', en: 'independent-evidence laundering', round: 'r512' },
   { key: 'visual_observation_completion_proof', mod: '../../core/psychology/visual-observation-completion-proof.js', fn: 'detectVisualObservationCompletionProof', group: 'econ', zh: '视觉观察完成证明谬误', en: 'visual-observation completion proof', round: 'r513' },
+  { key: 'recursive_self_validation', mod: '../../core/psychology/recursive-self-validation.js', fn: 'detectRecursiveSelfValidation', group: 'econ', zh: '递归自我验证谬误', en: 'recursive self-validation fallacy', round: 'r514' },
   // ── econ：信息与激励盲区（r296，src/incentive-blind-spot.js 三子族）──
   { key: 'adverse_selection',              mod: '../../incentive-blind-spot.js',           fn: 'detectAdverseSelection',            group: 'econ',  zh: '逆选择忽视',           en: 'adverse selection blind spot',   round: 'r296' },
   { key: 'moral_hazard',                   mod: '../../incentive-blind-spot.js',           fn: 'detectMoralHazard',                 group: 'econ',  zh: '道德风险忽视',         en: 'moral hazard blind spot',        round: 'r296' },
