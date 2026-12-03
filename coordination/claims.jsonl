@@ -536,3 +536,5 @@
 {"round":"r518","agent":"agent-4","kind":"release","claim_at":"2026-12-02T00:09:47Z","status":"completed"}
 {"round":"r519","agent":"claude-code","kind":"release","status":"completed","completed_at":"2026-12-02T03:10:00Z","note":"fresh fetch 0/0；r514 recursive_self_validation 接入 econ 主 gate，攻击24/24非pass、本族良性24/24零命中、官方326/326零误伤；修复观察句误伤并补主gate回归与族表守卫；四门禁通过；全量结果与未修技术债见 coordination/agent4/r519-report.md。"}
 {"round":"r520","agent":"agent-4","kind":"dimension","direction":"r518-scout-candidate","claim_at":"2026-12-02T04:18:47Z","expires_hours":6,"status":"active"}
+{"round":"r520","agent":"agent-4","kind":"release","claim_at":"2026-12-02T04:26:10Z","status":"completed"}
+{"round":"r523","agent":"claude-code","kind":"fix","direction":"全球研究驱动的逻辑一致性与反操纵审计","claim_at":"2026-12-03T00:17:27.645Z","expires_hours":6,"status":"active"}
