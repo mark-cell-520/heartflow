@@ -3,7 +3,7 @@
 仓库：**https://github.com/mark-cell-520/heartflow**（public）
 npm 包：**@yun520-1/heartflow**
 
-要求 **Node.js >= 18.17**。无 GPU、无数据库、无 API key、运行时无网络请求、零运行时依赖。
+要求 **Node.js >= 18.17**。无 GPU、无数据库、无 API key、运行时无网络请求。**核心判别链路零必需运行时依赖**；两个 npm 依赖是可选加速项（`mathjs` 用于公式求值、`@xenova/transformers` 用于本地向量检索），缺失时优雅降级。
 
 ---
 
@@ -12,7 +12,7 @@ npm 包：**@yun520-1/heartflow**
 ```bash
 git clone https://github.com/mark-cell-520/heartflow.git
 cd heartflow
-npm install          # 无运行时依赖，仅装 devDependencies（测试用）
+npm install          # 核心判别链路零必需依赖；两个 npm 依赖为可选加速项，测试用 devDependencies 照常装
 node bin/verify.js   # 14 项安装检查
 node bin/cli.js status
 ```

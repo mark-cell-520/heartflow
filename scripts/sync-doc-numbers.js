@@ -243,6 +243,16 @@ const TARGETS = [
   // doc-numbers 只查横幅/规格表，这两处行内数字没人守，已腐化到 58/68。
   { num: 'dims', re: /(scope-check, premise-check,\s*)(\d+)(\s*dimensions, error memory)/, docs: ['README.md'] },
   { num: 'dims', re: /(premise-check -> discriminate \()(\d+)( dimensions\) -> gate)/, docs: ['README.md'] },
+  // [AUDIT-FIX 2026-12-14] AGENTS.md 的 API reference 段有一处维度数：
+  //   `discriminate (208\ndimensions) -> gate` —— 数字与「dimensions)」**跨行**。
+  // 原清单里只有 README.md 的同一形状（单行），AGENTS.md 因此从未被记账，
+  // 停在 208 而引擎是 292。形状没登记 = 视为无漂移（r414/r415 同类盲区）。
+  // 登记时用 \s+ 兼容跨行；同时把 README 的形状也改成 \s+（单行同样命中）。
+  { num: 'dims', re: /(premise-check -> discriminate \()(\d+)(\s+dimensions\) -> gate)/, docs: ['README.md', 'AGENTS.md'] },
+  // [AUDIT-FIX 2026-12-14] IDENTITY.md 顶部「N 个模块真实加载」是模块数的
+  // 第二处宣称（实 169，文档写 129）。原清单只登记了 AGENTS/README/SKILL 的
+  // 英文形状，中文「个模块」从未被记账。登记后由本脚本自动同步。
+  { num: 'modules', re: /(不是概念，是代码。)(\d+)( 个模块真实加载)/, docs: ['IDENTITY.md'] },
   // ── 测试数（规格表行 + README 横幅，全部归本脚本；finish ①.5 的
   //    syncReadmeTestCount 保留为兼容冗余，两者幂等） ──
   { num: 'tests', re: /(\| Test suite \|\s*)([\d,]+)(\s+passing)/, docs: ['README.md', 'SKILL.md'] },
@@ -427,7 +437,10 @@ function main() {
   // （46→112→115→120），每次都要人工发现并手改。
   // versionSync() 现在也会校验它，但「只拦不修」会让 cron 每轮卡在门禁上，
   // 所以这里必须能自动改。
-  for (const f of ['AGENTS.md', 'README.md', 'SKILL.md', 'package.json']) {
+  // [AUDIT-FIX 2026-12-14] 补 IDENTITY.md：TARGETS 里登记了它的模块数形状，
+  // 但本循环是硬编码列表 —— 文件不在列表里 = 登记的形状是死代码 =
+  // 脚本报绿而文档照样漂移（r414 给 package.json 修过同一类）。
+  for (const f of ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'package.json']) {
     if (f === 'package.json') {
       const r = syncPackageJson(want, checkOnly);
       if (r.hits.length) {
@@ -488,7 +501,10 @@ function main() {
     // 每轮报告记录**当时的**维度/工具数（如「第 713 轮 v6.8.59 143 维」），mtime 新
     // 但内容是历史快照，无「Version history」标题可截断。兜底扫描会把它们全量
     // 误报成漂移噪声。加入 KNOWN 排除（它们由各轮次报告自身保证一致性）。
-    const KNOWN = ['AGENTS.md', 'README.md', 'SKILL.md', 'package.json', 'UPGRADE_LOG.md', 'CHANGELOG.md'];
+    // [AUDIT-FIX 2026-12-14] CURRENT_STATE.md 开头自我声明「v6.0.65 时代的历史快照，
+  // 不是活文档」并「刻意保留旧值」—— 它的旧数字是有意保留的，不是漂移，
+  // 兜底扫描每轮都报它是噪声。登记进 KNOWN 与 UPGRADE_LOG/CHANGELOG 同理。
+  const KNOWN = ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'package.json', 'UPGRADE_LOG.md', 'CHANGELOG.md', 'CURRENT_STATE.md'];
     const out = [];
     (function walk(dir) {
       let es;

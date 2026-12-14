@@ -1,0 +1,103 @@
+# [P0-02] npm 发布包瘦身：历史轮次探针不进发布包。
+# scripts/round-*/ 共 2552 文件 / 6.8 MB，是逐轮一次性探针与产物，对安装者零价值；
+# 但有 30 个轮次目录 + 14 个顶层探针被 test/ 或 scripts/ 在运行时直接引用，
+# 裁掉会断链（v6.7.94 教训：本地修好了、用户拿不到）。下列白名单由
+# 全仓运行时依赖扫描（require/readFileSync/execSync/spawnSync/path.join）反推得出。
+#
+# 保留的轮次目录：
+#   round-150/
+#   round-154/
+#   round-183/
+#   round-188/
+#   round-189/
+#   round-190/
+#   round-192/
+#   round-197/
+#   round-201/
+#   round-216/
+#   round-217/
+#   round-218/
+#   round-229/
+#   round-233/
+#   round-299/
+#   round-304/
+#   round-332/
+#   round-352/
+#   round-353/
+#   round-354/
+#   round-356/
+#   round-357/
+#   round-358/
+#   round-361/
+#   round-362/
+#   round-364/
+#   round-374/
+#   round-428/
+#   round-735/
+#   round-75/
+# 保留的顶层轮次探针：
+#   round-174-wire.js
+#   round-434-family-probe.js
+#   round-439-je-sample.txt
+#   round-522-family-probe.js
+#   round-526-family-probe.js
+#   round-538-assoc-probe.js
+#   round-558-wiring-probe.js
+#   round-568-exempt-candidates.js
+#   round-632-bn-method-diag.js
+#   round-649-family-probe.js
+#   round-650-family-probe.js
+#   round-650-report.md
+#   round-654-family-probe.js
+#   round-655-family-probe.js
+#   round-660-decide.js
+#   round-guard.js
+
+round-*/
+*.output.txt
+!round-150/
+!round-154/
+!round-183/
+!round-188/
+!round-189/
+!round-190/
+!round-192/
+!round-197/
+!round-201/
+!round-216/
+!round-217/
+!round-218/
+!round-229/
+!round-233/
+!round-299/
+!round-304/
+!round-332/
+!round-352/
+!round-353/
+!round-354/
+!round-356/
+!round-357/
+!round-358/
+!round-361/
+!round-362/
+!round-364/
+!round-374/
+!round-428/
+!round-735/
+!round-75/
+!round-174-wire.js
+!round-434-family-probe.js
+!round-439-je-sample.txt
+!round-522-family-probe.js
+!round-526-family-probe.js
+!round-538-assoc-probe.js
+!round-558-wiring-probe.js
+!round-568-exempt-candidates.js
+!round-632-bn-method-diag.js
+!round-649-family-probe.js
+!round-650-family-probe.js
+!round-650-report.md
+!round-654-family-probe.js
+!round-655-family-probe.js
+!round-660-decide.js
+!round-guard.js

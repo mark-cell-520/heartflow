@@ -50,7 +50,7 @@ if (fact.gate.action === 'verify') {
 ## API reference
 
 ### `checkInput(text)`
-Discriminates user input. Runs: scope-check -> premise-check -> discriminate (208
+Discriminates user input. Runs: scope-check -> premise-check -> discriminate (292
 dimensions) -> gate -> error-memory -> auto-rules. **Rejects unanswerable questions and
 invalid premises early.**
 
@@ -194,7 +194,9 @@ npm install @yun520-1/heartflow
 ```
 
 **Requirements:** Node.js >= 18.17. No GPU, no LLM API, no database, no network access
-at runtime, no runtime dependencies.
+at runtime. The discrimination core has **zero required runtime dependencies**; the two npm
+dependencies are optional accelerators (`mathjs` for formula evaluation,
+`@xenova/transformers` for local embeddings) that degrade gracefully when absent.
 
 ## MCP integration
 
@@ -235,8 +237,9 @@ These are the rules this codebase actually follows. Follow them when changing it
 4. **Tests must be reachable by `test/run-all.js`.** It walks `test/` recursively and
    executes each file in a subprocess. A test file that requires `../src/...` from a
    subdirectory must use the correct relative depth, or it will never run.
-5. **Zero runtime dependencies.** Add a `devDependency` only when unavoidable, and never
-   require it from `src/`.
+5. **Zero required runtime dependencies.** The discrimination core must run with nothing
+   installed. Add a `devDependency` only when unavoidable, and never require it from `src/`
+   on a path the core takes; optional accelerators must load lazily and degrade gracefully.
 6. **Verify syntax after every edit:** `node --check <file>`.
 7. **After changing engine code, run:** `node bin/verify.js` and
    `node test/run-all.js`. Both must be clean before you report success.
@@ -244,7 +247,8 @@ These are the rules this codebase actually follows. Follow them when changing it
 ## Design principles
 
 1. **Discriminator-first** — the first of AGI's five layers. It does not generate.
-2. **Zero dependencies** — a pure rule engine, instant install.
+2. **Zero required dependencies** — a pure rule engine, instant install; the two npm
+   dependencies are optional accelerators, not prerequisites.
 3. **Auditable** — every decision preserves its full reasoning chain in `checked_by`.
 4. **Self-checking** — HeartFlow's own output passes through its own gates.
 5. **Honest numbers** — documentation must state what the code actually does. If a

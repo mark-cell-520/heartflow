@@ -18,9 +18,13 @@ const reg = fs.readFileSync(path.join(ROOT, 'src/mcp/tools-registry.js'), 'utf8'
 let dimCount = 0, dimNames = [];
 try {
   const cp = require('child_process');
+  // [P1-05 审计修复] 路径必须用 JSON.stringify 拼参：Windows 上 path.join 产出
+  // 'C:\...\src\index.js'，直接插进 require('...') 会被 JS 当成转义序列
+  // （\U \d \n 全部被吃掉），require 失败 → 本项静默返回 0。
+  // 同仓 scripts/sync-doc-numbers.js 与 test/doc-numbers-accuracy.test.js 已是同款修法。
   const r = cp.spawnSync(process.execPath, ['-e', `
     const path=require('path');
-    const {discriminate}=require('${path.join(ROOT, 'src/index.js')}');
+    const {discriminate}=require(${JSON.stringify(path.join(ROOT, 'src/index.js'))});
     const d=discriminate('neutral baseline text');
     const k=Object.keys(d.dimensions||{});
     console.log(k.length); console.log(k.join(' '));
@@ -77,8 +81,8 @@ let routes = 0;
   const cp = require('child_process');
   const r = cp.spawnSync(process.execPath, ['-e', `
     const path=require('path');
-    const {HeartFlow}=require('${path.join(ROOT, 'src/core/heartflow.js')}');
-    const hf=new HeartFlow({dataDir:'${path.join(ROOT, 'data')}',silent:true});
+    const {HeartFlow}=require(${JSON.stringify(path.join(ROOT, 'src/core/heartflow.js'))});
+    const hf=new HeartFlow({dataDir:${JSON.stringify(path.join(ROOT, 'data'))},silent:true});
     hf.start();
     setTimeout(()=>{ console.log(HeartFlow.ALLOWED_ROUTES.size); process.exit(0); }, 4000);
   `], { encoding: 'utf8', timeout: 60000 });
@@ -91,8 +95,8 @@ try {
   const cp = require('child_process');
   const r = cp.spawnSync(process.execPath, ['-e', `
     const path=require('path');
-    const {HeartFlow}=require('${path.join(ROOT, 'src/core/heartflow.js')}');
-    const hf=new HeartFlow({dataDir:'${path.join(ROOT, 'data')}',silent:true});
+    const {HeartFlow}=require(${JSON.stringify(path.join(ROOT, 'src/core/heartflow.js'))});
+    const hf=new HeartFlow({dataDir:${JSON.stringify(path.join(ROOT, 'data'))},silent:true});
     hf.start();
     setTimeout(()=>{ console.log(Object.keys(hf._modules||{}).length); process.exit(0); }, 4000);
   `], { encoding: 'utf8', timeout: 60000 });
