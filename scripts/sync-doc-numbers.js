@@ -440,7 +440,11 @@ function main() {
   // [AUDIT-FIX 2026-12-14] 补 IDENTITY.md：TARGETS 里登记了它的模块数形状，
   // 但本循环是硬编码列表 —— 文件不在列表里 = 登记的形状是死代码 =
   // 脚本报绿而文档照样漂移（r414 给 package.json 修过同一类）。
-  for (const f of ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'package.json']) {
+  // [AUDIT-FIX 2026-12-14] 补 CONTRIBUTING.md：TARGETS 第 148 行登记了它的维度数形状
+  // （2026-11-02 审计加的），但本循环当时是硬编码列表 —— 登记了却从未被同步过，
+  // 该文件只能被兜底扫描「提示」（不阻断、不自动修），实际等于无人看守。
+  // 与 IDENTITY.md 是同一类死代码，一并修。
+  for (const f of ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'CONTRIBUTING.md', 'package.json']) {
     if (f === 'package.json') {
       const r = syncPackageJson(want, checkOnly);
       if (r.hits.length) {
@@ -504,7 +508,7 @@ function main() {
     // [AUDIT-FIX 2026-12-14] CURRENT_STATE.md 开头自我声明「v6.0.65 时代的历史快照，
   // 不是活文档」并「刻意保留旧值」—— 它的旧数字是有意保留的，不是漂移，
   // 兜底扫描每轮都报它是噪声。登记进 KNOWN 与 UPGRADE_LOG/CHANGELOG 同理。
-  const KNOWN = ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'package.json', 'UPGRADE_LOG.md', 'CHANGELOG.md', 'CURRENT_STATE.md'];
+  const KNOWN = ['AGENTS.md', 'README.md', 'SKILL.md', 'IDENTITY.md', 'package.json', 'CONTRIBUTING.md', 'UPGRADE_LOG.md', 'CHANGELOG.md', 'CURRENT_STATE.md'];
     const out = [];
     (function walk(dir) {
       let es;
