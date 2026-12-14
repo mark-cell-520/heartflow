@@ -25,6 +25,8 @@
     "SKILL.md",
     "SECURITY.md",
     "LICENSE",
+    "CHANGELOG.md",
+    "data/test-count.json",
     "src/",
     "bin/",
     "test/",
